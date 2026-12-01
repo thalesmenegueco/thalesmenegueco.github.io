@@ -582,4 +582,32 @@ export const MANDARIN_WORDS: readonly MandarinWord[] = [
   { zh: '别的', traditional: '別的', pinyin: 'biéde', meaning: 'outros; outra coisa' },
   { zh: '试', traditional: '試', pinyin: 'shì', meaning: 'experimentar; tentar' },
   { zh: '井底之蛙', traditional: '井底之蛙', pinyin: 'jǐng dǐ zhī wā', meaning: 'alguém de visão estreita; quem acha que seu mundo é o mundo' },
+
+  // ---------- Reading 21 · HSK 2 · expressões — 活到老学到老 ----------
+  // O primeiro 谚语, e o bloco é a frase que o provérbio inteiro é. 三克油 entra
+  // como palavra porque é o que a senhora diz de fato; o gloss avisa que é uma
+  // transliteração brincalhona, não vocabulário.
+  { zh: '学', traditional: '學', pinyin: 'xué', meaning: 'estudar; aprender' },
+  { zh: '错', traditional: '錯', pinyin: 'cuò', meaning: 'errado; errar' },
+  { zh: '奶奶', traditional: '奶奶', pinyin: 'nǎinai', meaning: 'vovó (avó paterna; também uma senhora idosa)' },
+  { zh: '英语', traditional: '英語', pinyin: 'yīngyǔ', meaning: 'inglês (língua)' },
+  { zh: '三克油', traditional: '三克油', pinyin: 'sānkèyóu', meaning: 'thank you, em transliteração brincalhona (“três gramas de óleo”)' },
+  { zh: '听', traditional: '聽', pinyin: 'tīng', meaning: 'ouvir' },
+  { zh: '七十', traditional: '七十', pinyin: 'qīshí', meaning: 'setenta' },
+  { zh: '岁', traditional: '歲', pinyin: 'suì', meaning: 'anos (de idade)' },
+  { zh: '次', traditional: '次', pinyin: 'cì', meaning: 'vez (classificador)' },
+  { zh: '活到老学到老', traditional: '活到老學到老', pinyin: 'huó dào lǎo xué dào lǎo', meaning: 'nunca é tarde para aprender' },
+
+  // ---------- Reading 22 · HSK 2 · humor — 最后一块蛋糕 ----------
+  // 一 + 块/杯/次 é o paralelismo da piada: o classificador muda, a promessa não.
+  // 点 e 一点 ficam de fora de propósito (homógrafo — ver o README).
+  { zh: '星期二', traditional: '星期二', pinyin: "xīngqī'èr", meaning: 'terça-feira' },
+  { zh: '星期三', traditional: '星期三', pinyin: 'xīngqīsān', meaning: 'quarta-feira' },
+  { zh: '蛋糕', traditional: '蛋糕', pinyin: 'dàngāo', meaning: 'bolo' },
+  { zh: '奶茶', traditional: '奶茶', pinyin: 'nǎichá', meaning: 'chá com leite' },
+  { zh: '火锅', traditional: '火鍋', pinyin: 'huǒguō', meaning: 'hotpot (cozido na mesa)' },
+  { zh: '明天', traditional: '明天', pinyin: 'míngtiān', meaning: 'amanhã' },
+  { zh: '减肥', traditional: '減肥', pinyin: 'jiǎnféi', meaning: 'emagrecer; fazer dieta' },
+  { zh: '块', traditional: '塊', pinyin: 'kuài', meaning: 'classificador (pedaço, fatia)' },
+  { zh: '小雨', traditional: '小雨', pinyin: 'Xiǎo Yǔ', meaning: 'Xiaoyu (nome)' },
 ];

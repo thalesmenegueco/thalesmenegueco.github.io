@@ -91,7 +91,7 @@ export const MANDARIN_EXPRESSIONS: readonly MandarinExpression[] = [
   { zh: '三个臭皮匠，胜过诸葛亮', traditional: '三個臭皮匠，勝過諸葛亮', pinyin: 'sān ge chòu píjiàng, shèngguò Zhūgě Liàng', meaning: 'Duas cabeças pensam melhor que uma', category: 'proverbio', region: 'ambos', status: 'pendente' },
   { zh: '种瓜得瓜，种豆得豆', traditional: '種瓜得瓜，種豆得豆', pinyin: 'zhòng guā dé guā, zhòng dòu dé dòu', meaning: 'Cada um colhe o que planta', category: 'proverbio', region: 'ambos', status: 'pendente' },
   { zh: '眼不见为净', traditional: '眼不見為淨', pinyin: 'yǎn bú jiàn wéi jìng', meaning: 'O que os olhos não veem, o coração não sente', category: 'proverbio', region: 'ambos', status: 'pendente' },
-  { zh: '活到老学到老', traditional: '活到老學到老', pinyin: 'huó dào lǎo xué dào lǎo', meaning: 'Nunca é tarde para aprender', category: 'proverbio', region: 'ambos', status: 'pendente' },
+  { zh: '活到老学到老', traditional: '活到老學到老', pinyin: 'huó dào lǎo xué dào lǎo', meaning: 'nunca é tarde para aprender', category: 'proverbio', region: 'ambos', status: 'escrito', textId: 'hsk2-huo-dao-lao' },
   { zh: '不入虎穴，焉得虎子', traditional: '不入虎穴，焉得虎子', pinyin: 'bú rù hǔ xué, yān dé hǔ zǐ', meaning: 'Quem não arrisca não petisca', category: 'proverbio', region: 'ambos', status: 'pendente' },
   // ---------- Expressões modernas — registro de internet, voz jovem ----------
   { zh: '躺平', traditional: '躺平', pinyin: 'tǎng píng', meaning: 'Desistir da competição, deixar a vida levar', category: 'moderno', region: 'continente', status: 'pendente' },

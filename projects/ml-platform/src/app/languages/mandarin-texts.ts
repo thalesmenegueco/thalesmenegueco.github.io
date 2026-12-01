@@ -521,4 +521,61 @@ export const MANDARIN_TEXT_SOURCES: readonly MandarinTextSource[] = [
       '井 = poço · 底 = fundo · 之 = partícula literária (= “de”) · 蛙 = sapo. Ao pé da letra: “o sapo do fundo do poço”.',
     note: 'O 成语 vem do 庄子 (século IV a.C.): um sapo que vive num poço conta a uma tartaruga do mar como o poço dele é maravilhoso; a tartaruga não cabe na entrada e, ao falar do oceano, faz o sapo descobrir que ele tomava o próprio mundo pelo mundo. É um julgamento sobre o horizonte de alguém, então pode soar duro: na fala costuma vir amaciado com 有点 (“有点井底之蛙” — “um pouco sapo de poço”). E o 软件 deste texto é 軟件 no continente e 軟體 em Taiwan: a conversão 简/繁 é feita palavra a palavra e não dá conta dessa variação — ela cabe na nota, não no botão.',
   },
+  // ---------- Expressões · HSK 2 · 谚语 — 活到老学到老 ----------
+  // O primeiro 谚语, e o formato é outro: um provérbio é conselho que se diz, não
+  // imagem que se mostra, então não há fábula nem ponte. A ordem é a de quem
+  // aconselha — alguém travado (1–4), o mais velho diz a frase uma vez (5), e o
+  // que a pessoa faz depois (6). O narrador é o próprio aprendiz que lê.
+  {
+    id: 'hsk2-huo-dao-lao',
+    level: 2,
+    focus: 'expressoes',
+    title: 'Mais uma vez',
+    titleZh: '活到老学到老',
+    teaser: 'Um aprendiz desanimado, uma senhora no parque e uma frase que ela diz uma vez só.',
+    paragraphs: [
+      '我 学 汉语 一 年 了 ， 可是 我 还 说 不 好 。 “ 四 ” 和 “ 死 ” ， 我 常常 说 错 。',
+      '那 天 ， 我 很 难过 。 我 一 个 人 去 公园 。',
+      '公园 里 有 一位 奶奶 。 她 在 学 英语 ， 对 手机 说 ： “ 三克油 ！ 三克油 ！ ”',
+      '她 问 我 ： “ 你 为什么 不 高兴 ？ ” 我 说 ： “ 我 说 四 ， 别人 听 成 死 。 ” 奶奶 笑 了 。',
+      '奶奶 说 ： “ 我 七十 岁 了 ， 每天 说 错 。 活到老学到老 。 ”',
+      '我 说 ： “ 四 。 ” 奶奶 说 ： “ 再 说 一 次 。 ” 我 又 说 了 一 次 。',
+    ],
+    translation: [
+      'Faz um ano que estudo chinês, mas ainda não falo bem. “Quatro” (sì) e “morrer” (sǐ): eu sempre erro.',
+      'Naquele dia, eu estava triste. Fui sozinho ao parque.',
+      'No parque havia uma senhora. Ela estava estudando inglês e dizia ao celular: “Sān kè yóu! Sān kè yóu!”',
+      'Ela me perguntou: “Por que você está desanimado?” Eu disse: “Eu digo ‘quatro’ e os outros ouvem ‘morrer’.” A vovó riu.',
+      'A vovó disse: “Tenho setenta anos e erro todos os dias. Nunca é tarde para aprender.”',
+      'Eu disse: “Sì.” A vovó disse: “Mais uma vez.” Eu disse mais uma vez.',
+    ],
+    literal:
+      '活 = viver · 到 = até · 老 = velho · 学 = aprender. Ao pé da letra: “viver até ficar velho, aprender até ficar velho” — são duas metades paralelas, e a segunda repete a primeira.',
+    note: 'Um 谚语 é um provérbio, e quem o diz costuma ser alguém mais velho: aqui a frase vale porque vem de uma senhora de setenta anos que também erra, e não de um professor. Ela não manda o narrador estudar mais; só mostra que errar não tem idade, e por isso a cena termina no recomeço, sem o erro corrigido. Duas coisas que a tradução não mostra. Primeiro, 奶奶 é a avó paterna, mas na rua se diz a qualquer senhora de idade, como um “vovó” carinhoso. Segundo, 三克油 é como muita gente escreve “thank you” em caracteres, e quer dizer, ao pé da letra, “três gramas de óleo”: é um jeito brincalhão de imitar o som, não uma palavra do chinês.',
+  },
+  // ---------- Humor · HSK 2 ----------
+  // Piada estrutural: três parágrafos quase idênticos, e o leitor percebe o padrão
+  // antes da piada chegar. A deflação é do próprio narrador, não de um terceiro.
+  {
+    id: 'hsk2-ultimo-bolo',
+    level: 2,
+    focus: 'humor',
+    title: 'O último pedaço de bolo',
+    titleZh: '最后一块蛋糕',
+    teaser: 'Amanhã eu começo a dieta. Sempre amanhã.',
+    paragraphs: [
+      '星期一 ， 我 吃 蛋糕 。 我 说 ： “ 明天 开始 减肥 。 这 是 最后 一 块 。 ”',
+      '星期二 ， 我 喝 奶茶 。 我 说 ： “ 明天 开始 减肥 。 这 是 最后 一 杯 。 ”',
+      '星期三 ， 我 吃 火锅 。 我 说 ： “ 明天 开始 减肥 。 这 是 最后 一 次 。 ”',
+      '星期五 ， 小雨 看 着 我 。 她 问 ： “ 你 不 是 说 明天 开始 吗 ？ ”',
+      '我 想 了 想 ， 说 ： “ 是 ， 明天 。 ” 她 笑 了 。 我 也 笑 了 ， 说 ： “ 星期一 开始 。 ”',
+    ],
+    translation: [
+      'Na segunda-feira, comi bolo. Disse: “Amanhã começo a dieta. Este é o último pedaço.”',
+      'Na terça-feira, tomei chá com leite. Disse: “Amanhã começo a dieta. Este é o último copo.”',
+      'Na quarta-feira, comi hotpot. Disse: “Amanhã começo a dieta. Esta é a última vez.”',
+      'Na sexta-feira, a Xiaoyu ficou me olhando. Perguntou: “Você não disse que ia começar amanhã?”',
+      'Pensei um pouco e disse: “Disse, sim. Amanhã.” Ela riu. Eu também ri e disse: “Começo na segunda.”',
+    ],
+  },
 ];
