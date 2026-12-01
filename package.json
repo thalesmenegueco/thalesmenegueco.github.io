@@ -36,8 +36,6 @@
     "@angular/forms": "^20.1.0",
     "@angular/platform-browser": "^20.1.0",
     "@angular/router": "^20.1.0",
-    "@huggingface/transformers": "^3.8.1",
-    "@mlc-ai/web-llm": "^0.2.84",
     "arquero": "^8.0.3",
     "echarts": "^6.1.0",
     "katex": "^0.18.4",
