@@ -9,6 +9,7 @@ import {
   LANGUAGE_TRACKS,
   MANDARIN_FOCUS_ORDER,
 } from '../languages/language-catalog';
+import { LAB_EXPERIMENT_TYPES } from '../lab/lab.types';
 import { HeroMotionComponent } from './hero-motion.component';
 import { STUDY_SUBJECTS } from './study-catalog';
 
@@ -57,6 +58,12 @@ export class StudiesComponent {
 
   /** How many focus filters the languages hub offers. */
   readonly focusCount = MANDARIN_FOCUS_ORDER.length;
+
+  /**
+   * Experimentos is described from `lab.types` alone, never from its modules: like the
+   * languages card, the front door must not pull the content into the hub's chunk.
+   */
+  readonly labExperimentCount = LAB_EXPERIMENT_TYPES.length;
 
   private readonly progress = inject(ProgressStore);
 

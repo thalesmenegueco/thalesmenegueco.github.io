@@ -87,7 +87,7 @@ const languageRoutes: Routes = [
       import('./languages/language-hub.component').then(
         (m) => m.LanguageHubComponent,
       ),
-    title: 'VisuaLab — Lab das Palavras',
+    title: 'VisuaLab — Línguas',
   },
   {
     path: 'linguas/mandarim/:textId',
@@ -99,6 +99,26 @@ const languageRoutes: Routes = [
   },
 ];
 
+/**
+ * The Experimentos section's routes, written by hand for the same reason as the
+ * languages ones: a module is a JSON file, not a `StudySubject`, so it has no
+ * catalogue entry to generate an address from (see `lab/README.md`). The lesson
+ * route resolves its `:moduleId` / `:lessonId` from the store at load.
+ */
+const labRoutes: Routes = [
+  {
+    path: 'experimentos',
+    loadComponent: () => import('./lab/lab-hub.component').then((m) => m.LabHubComponent),
+    title: 'VisuaLab — Experimentos',
+  },
+  {
+    path: 'experimentos/:moduleId/:lessonId',
+    loadComponent: () =>
+      import('./lab/lab-lesson.component').then((m) => m.LabLessonComponent),
+    title: 'Experimento · VisuaLab',
+  },
+];
+
 export const routes: Routes = [
   // The hub is eager on purpose: it is the landing surface, and lazy-loading it
   // would only add a round trip before first paint. It pulls in no course
@@ -106,9 +126,10 @@ export const routes: Routes = [
   {
     path: '',
     component: StudiesComponent,
-    title: 'VisuaLab — Aprender visualmente',
+    title: 'VisuaLab — Aprender explorando',
   },
   ...moduleRoutes,
   ...languageRoutes,
+  ...labRoutes,
   { path: '**', redirectTo: '' },
 ];

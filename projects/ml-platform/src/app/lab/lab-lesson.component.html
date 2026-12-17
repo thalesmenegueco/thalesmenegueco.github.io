@@ -1,0 +1,92 @@
+<section class="lab-lesson">
+  <nav class="breadcrumb" aria-label="Navegação">
+    <a class="back" routerLink="/experimentos">← Experimentos</a>
+  </nav>
+
+  @if (module(); as mod) {
+    @if (lesson(); as les) {
+      <p class="eyebrow">{{ mod.title }} / Lição {{ index() + 1 }} de {{ mod.lessons.length }}</p>
+
+      <ol class="steps" aria-label="Lições do módulo">
+        @for (item of mod.lessons; track item.id; let i = $index) {
+          <li>
+            <a
+              class="step"
+              [class.step--current]="item.id === les.id"
+              [class.step--done]="store.isDone(mod.id, item.id)"
+              [routerLink]="['/experimentos', mod.id, item.id]"
+              [attr.aria-current]="item.id === les.id ? 'step' : null"
+              [attr.title]="item.title"
+              >{{ store.isDone(mod.id, item.id) ? '✓' : i + 1 }}</a
+            >
+          </li>
+        }
+      </ol>
+
+      <h1>{{ les.title }}</h1>
+      <p class="lead">{{ les.question }}</p>
+      <p>{{ les.intro }}</p>
+
+      <section class="panel">
+        <p class="eyebrow">01 / Experimento</p>
+        <h2>{{ les.experiment.label }}</h2>
+        <app-lab-experiment [experiment]="les.experiment" />
+        <p class="observe">{{ les.observe }}</p>
+      </section>
+
+      <h2>02 / A matemática por trás</h2>
+      <div class="formula">{{ les.formula }}</div>
+      <p>{{ les.explain }}</p>
+      <details class="bridge">
+        <summary>Ponte de conhecimento</summary>
+        <p>{{ les.bridge }}</p>
+      </details>
+
+      <section class="panel">
+        <p class="eyebrow">03 / Verifique sua intuição</p>
+        <h3>{{ les.quiz.question }}</h3>
+        @for (option of les.quiz.options; track $index) {
+          <button
+            type="button"
+            class="option"
+            [class.option--chosen]="chosen() === $index"
+            [attr.aria-pressed]="chosen() === $index"
+            (click)="choose($index)"
+          >
+            {{ option }}
+          </button>
+        }
+        <p class="feedback" aria-live="polite">
+          @if (answered()) {
+            {{
+              correct()
+                ? 'Correto! ' + les.quiz.feedback
+                : 'Ainda não. Volte ao experimento e tente novamente.'
+            }}
+          }
+        </p>
+      </section>
+
+      <h2>04 / Próxima conexão</h2>
+      <p>{{ les.connection }}</p>
+
+      <footer class="footer">
+        @if (previousId(); as previous) {
+          <a class="btn" [routerLink]="['/experimentos', mod.id, previous]">← Anterior</a>
+        } @else {
+          <span></span>
+        }
+        <button type="button" class="btn btn--primary" [disabled]="!canContinue()" (click)="complete()">
+          {{ alreadyDone() ? 'Continuar →' : 'Concluir e continuar →' }}
+        </button>
+      </footer>
+    } @else {
+      <p class="missing">Lição não encontrada neste módulo.</p>
+    }
+  } @else {
+    <p class="missing">
+      Módulo não encontrado. Módulos importados ficam salvos só no navegador em que
+      foram importados.
+    </p>
+  }
+</section>

@@ -1,11 +1,12 @@
 <div class="studies-shell">
   <header class="hero">
-    <p class="hero-kicker">VisuaLab · Lab das Formas</p>
+    <p class="hero-kicker">VisuaLab · Laboratório de aprendizagem</p>
     <h1>Primeiro você vê. Depois você nomeia.</h1>
     <p class="hero-lead">
-      Um gráfico que se move, um caractere que se monta: nos dois casos existe um
-      símbolo e existe um significado. Aqui você entende o significado primeiro —
-      em matemática e em idiomas, pelo mesmo método.
+      Um laboratório para aprender temas diversos: matemática, línguas, forma e
+      design. O método é o mesmo para todos: você experimenta, observa o que muda e
+      só depois dá nome ao que viu. A teoria da informação é o fio condutor, não um
+      limite do que entra.
     </p>
   </header>
 
@@ -26,8 +27,8 @@
     <div class="path-step">
       <span class="path-step__number">2</span>
       <div class="path-step__body">
-        <strong>Matemática aplicada</strong>
-        <p>Use o que aprendeu para resolver problemas reais e fixar o conteúdo.</p>
+        <strong>Aplicação</strong>
+        <p>Use o que aprendeu em problemas reais e fixe o conteúdo.</p>
       </div>
     </div>
   </section>
@@ -90,9 +91,9 @@
     }
   </main>
 
-  <section class="languages" aria-label="Lab das Palavras">
+  <section class="languages" aria-label="Línguas">
     <header class="subject-header">
-      <h2>Lab das Palavras</h2>
+      <h2>Línguas</h2>
       <p>
         Um caractere chinês é um desenho que carrega sentido e uma história. Aqui
         você aprende a ler as palavras - e seus caracteres - com histórias.
@@ -120,6 +121,38 @@
           <a class="module-cta" [routerLink]="track.route">Ler textos →</a>
         </article>
       }
+    </div>
+  </section>
+
+  <section class="lab" aria-label="Experimentos">
+    <header class="subject-header">
+      <h2>Experimentos</h2>
+      <p>
+        Temas soltos, sem compromisso de curso. Cada módulo parte de uma pergunta,
+        deixa você mexer num experimento e só depois dá nome à fórmula.
+      </p>
+    </header>
+
+    <div class="module-grid">
+      <article class="module-card">
+        <div class="module-card__top">
+          <span class="module-kind module-kind--applied">Laboratório livre</span>
+        </div>
+
+        <h3 class="module-title">Módulos de bolso</h3>
+        <p class="module-desc">
+          Comece pela natureza da informação, da surpresa à entropia, e traga os seus
+          próprios módulos: cada um é um arquivo JSON que você cria numa conversa e
+          importa aqui.
+        </p>
+
+        <ul class="module-meta">
+          <li>{{ labExperimentCount }} tipos de experimento</li>
+          <li>Importe o seu</li>
+        </ul>
+
+        <a class="module-cta" routerLink="/experimentos">Explorar →</a>
+      </article>
     </div>
   </section>
 </div>

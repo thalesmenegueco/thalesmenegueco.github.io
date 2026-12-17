@@ -1,0 +1,51 @@
+# Experimentos do VisuaLab — Especificação de módulos v1
+
+A seção Experimentos (`/experimentos`) roda no navegador. Módulos são arquivos JSON UTF-8, sem código executável, HTML ou dependências. Importe pelo botão Importar módulo, na própria página `/experimentos`. O motor cria a interface e salva o conteúdo localmente, na chave `visualab-lab-v1`. IDs devem ser únicos e conter apenas letras minúsculas ASCII, números e hífens (1–60 caracteres). Um ID não pode repetir o de um módulo incluído no site (hoje: `natureza`) nem o de um módulo já importado. Limite de 2 MB e 100 lições por módulo. Cada campo de texto deve ter menos de 20.000 caracteres.
+
+Um módulo que fuja desta especificação é rejeitado por inteiro na importação. A mensagem aponta a lição e o campo, e nada é importado pela metade.
+
+## Estrutura obrigatória
+```json
+{
+  "version": 1,
+  "id": "funcoes",
+  "title": "Funções e informação",
+  "description": "Uma breve descrição do módulo.",
+  "lessons": [
+    {
+      "id": "primeira-funcao",
+      "title": "Título da lição",
+      "question": "Pergunta inicial?",
+      "intro": "Explicação intuitiva antes da fórmula.",
+      "experiment": {"type": "function", "label": "Explore a função", "initial": 50, "coefficients": [0, 2]},
+      "observe": "Desafio para observar no experimento.",
+      "formula": "f(x) = 2x",
+      "explain": "Explique as variáveis, domínio e unidades.",
+      "bridge": "Explique um pré-requisito sem perder o contexto.",
+      "quiz": {"question": "Quanto vale f(2)?", "options": ["2", "4", "8"], "correct": 1, "feedback": "Substituindo x por 2, temos 2 × 2 = 4."},
+      "connection": "Conexão com a próxima lição."
+    }
+  ]
+}
+```
+Todos os campos são obrigatórios, exceto coefficients (obrigatório apenas no tipo function). Textos simples, Unicode permitido; não use HTML/Markdown/LaTeX esperando renderização. Use notação Unicode legível. correct é índice inteiro iniciado em zero. Cada exercício tem de 2 a 8 opções e uma resposta correta.
+
+## Experimentos disponíveis
+| type | initial | Comportamento |
+|---|---|---|
+| entropy | 0–100 | Entropia binária H(p), gráfico e probabilidades |
+| surprise | 1–100 | Autoinformação −log₂(p), incremento 0,5% |
+| bits | 1–6 inteiro | Busca binária de uma célula secreta entre 2ᵇ opções |
+| rle | 1–16 inteiro | 32 símbolos em blocos alternados; custo didático de dois itens por bloco |
+| log | 1–10 inteiro | Potências de 2 e seus logaritmos |
+| function | 0–100 | Polinômio no domínio −5 a 5; x = initial/10 − 5. coefficients contém 1 a 5 números finitos de módulo ≤1000, em ordem crescente de grau. [1,2,3] = 1+2x+3x² |
+
+`initial` precisa ficar dentro da faixa do tipo indicada acima. Fora da faixa (ou, nos tipos inteiros, com fração), o módulo é rejeitado. O motor não ajusta o valor em silêncio, porque o aluno veria um número diferente do que o módulo pediu.
+
+O motor não executa simuladores arbitrários. Se o tema exigir um experimento novo, solicite uma atualização do motor com um novo tipo, preservando os seis tipos existentes, o armazenamento `visualab-lab-v1` e a compatibilidade JSON v1. Não simule compatibilidade inventando um tipo. Um tipo novo exige código: um componente de experimento, a entrada em `LAB_EXPERIMENT_TYPES` e a faixa em `LAB_EXPERIMENT_RANGES` (em `lab.types.ts`), a validação em `lab-validator.ts` e o ramo correspondente em `lab-experiment.component`. Para guardar um módulo no repositório, o JSON vai em `src/app/lab/modules/` e o import entra em `lab-catalog.ts`. A especificação não é um mecanismo de verificação científica: confira o conteúdo e teste a importação.
+
+## Pedagogia
+Curiosidade → intuição → experimento → descoberta → formalização → ponte de conhecimento → exercício → conexão. Prefira 3–6 lições curtas por módulo, uma ideia central por lição. Relacione explicitamente cada assunto à informação, sem forçar equivalências entre entropia física, estatística, semântica ou de Shannon. Mostre hipóteses, domínio e unidades; diferencie analogia de definição. A pergunta de observação deve poder ser respondida manipulando o experimento escolhido. Dê feedback que explique o raciocínio. Recicle conceitos anteriores e indique o próximo passo. A interface visual é gerada automaticamente pelo motor.
+
+## Currículo inicial
+Módulo natureza (incluído no site): informacao, bit, surpresa, entropia, redundancia, log. Os assuntos incluem autoinformação, representação binária, probabilidade, entropia, RLE e logaritmos. Caminhos futuros: funções, limites, derivadas, codificação, ruído, linguagem, caos e Fourier.

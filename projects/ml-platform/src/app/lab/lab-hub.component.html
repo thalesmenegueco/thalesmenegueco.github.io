@@ -1,0 +1,66 @@
+<section class="lab-hub">
+  <nav class="breadcrumb" aria-label="Navegação">
+    <a class="back" routerLink="/">← VisuaLab</a>
+  </nav>
+
+  <header class="hub-head">
+    <p class="eyebrow">VisuaLab · Experimentos</p>
+    <h1>Um tema por vez, sem compromisso de curso</h1>
+    <p class="lead">
+      Cada módulo parte de uma pergunta, deixa você mexer num experimento e só
+      depois dá nome à fórmula. Pode ter três lições ou trinta, e nasce de um
+      arquivo JSON: crie um novo em qualquer conversa e importe aqui.
+    </p>
+  </header>
+
+  @if (store.storageFailed()) {
+    <p class="notice" role="alert">
+      Não foi possível salvar o progresso neste navegador.
+    </p>
+  }
+
+  <div class="module-grid">
+    @for (module of store.modules(); track module.id) {
+      <article class="card">
+        <span class="badge">{{ store.isBundled(module.id) ? 'Incluído' : 'Importado' }}</span>
+        <h2 class="card__title">{{ module.title }}</h2>
+        <p class="card__desc">{{ module.description }}</p>
+        <ul class="meta">
+          <li>{{ module.lessons.length }} lições</li>
+          <li [class.meta__done]="store.doneCount(module) === module.lessons.length">
+            {{ store.doneCount(module) }}/{{ module.lessons.length }} concluídas
+          </li>
+        </ul>
+        <div class="card__actions">
+          <a
+            class="cta"
+            [routerLink]="['/experimentos', module.id, store.nextLesson(module).id]"
+          >
+            {{ store.doneCount(module) === 0 ? 'Começar →' : 'Continuar →' }}
+          </a>
+          @if (!store.isBundled(module.id)) {
+            <button type="button" class="link" (click)="remove(module.id, module.title)">
+              Remover
+            </button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <section class="import" aria-labelledby="import-title">
+    <h2 id="import-title">Importar módulo</h2>
+    <p>
+      Escolha um arquivo <code>.json</code> no formato v1 (até 2 MB). Ele fica salvo
+      só neste navegador. Os tipos de experimento aceitos são
+      {{ experimentTypes.join(', ') }}.
+    </p>
+    <label class="cta cta--ghost">
+      Escolher arquivo
+      <input type="file" accept=".json,application/json" hidden (change)="onFileChosen($event)" />
+    </label>
+    @if (importError(); as message) {
+      <p class="notice" role="alert">{{ message }}</p>
+    }
+  </section>
+</section>

@@ -1,0 +1,217 @@
+@use 'plot-tokens' as plot;
+
+:host {
+  display: block;
+  min-height: 100vh;
+
+  @include plot.color-tokens();
+
+  background:
+    radial-gradient(circle at 15% 0%, rgba(79, 179, 166, 0.08), transparent 35%),
+    var(--color-bg);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.lab-lesson {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px clamp(20px, 5vw, 44px) 80px;
+  line-height: 1.65;
+}
+
+.back {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.eyebrow {
+  margin: 24px 0 8px;
+  color: var(--color-accent-warm);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-study-teal);
+    color: var(--color-text);
+  }
+
+  &--done {
+    color: var(--color-study-teal);
+  }
+
+  &--current {
+    border-color: var(--color-study-teal);
+    color: var(--color-text);
+    background: rgba(79, 179, 166, 0.16);
+  }
+}
+
+h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 30px 0 10px;
+  font-size: 1.35rem;
+}
+
+.lead {
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+}
+
+.panel {
+  margin: 22px 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: rgba(24, 32, 35, 0.75);
+
+  .eyebrow {
+    margin-top: 0;
+  }
+
+  h2,
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.observe {
+  margin: 16px 0 0;
+  color: var(--color-text-muted);
+}
+
+.formula {
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--color-study-teal);
+  background: rgba(79, 179, 166, 0.1);
+  font: 1.35rem/1.5 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.bridge {
+  margin: 20px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--color-study-teal);
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+}
+
+.option {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-study-teal);
+  }
+
+  &--chosen {
+    border-color: var(--color-study-teal);
+    background: rgba(79, 179, 166, 0.16);
+  }
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  color: var(--color-study-teal);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-study-teal);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &--primary {
+    border: 0;
+    color: #16100a;
+    background: var(--color-accent-warm);
+    font-weight: 900;
+  }
+}
+
+.missing {
+  margin-top: 32px;
+  color: var(--color-text-muted);
+}

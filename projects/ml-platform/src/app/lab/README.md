@@ -1,0 +1,215 @@
+# lab — a seção de Experimentos
+
+Um tema por vez, sem compromisso de curso. Cada módulo é um conjunto de lições que parte de uma
+pergunta, deixa o aluno mexer num experimento e só depois dá nome à fórmula: pergunta → experimento
+→ fórmula. Módulos são soltos, não há ordem entre eles e nenhum deles cobra conclusão para o
+próximo. Um módulo nasce de um arquivo JSON escrito numa conversa (ver `MODULE_SPEC.md`) e entra no
+site por importação em `/experimentos`, ou por inclusão no repositório. Nada aqui passa pelo
+pipeline de lições de ML: o conteúdo é autorado, e o gate dele são os specs, não `validate:manifests`.
+
+## A decisão: seção própria, fora do catálogo e fora do pipeline (2026-12-17)
+
+O hub de matérias (`studies/`) lista `StudySubject`s, e o contrato deles vem de `@shared/learning`:
+um `ModuleKind` com o vocabulário das exatas e chaves de progresso em `@shared/progress`. Um módulo
+de Experimentos não tem livro-fonte, não tem manifesto e não tem o mesmo critério de conclusão.
+
+Três saídas estavam na mesa:
+
+| | O que é | O que custava |
+| :--- | :--- | :--- |
+| (a) Esticar o catálogo | um `StudySubject` por módulo, ou um "Experimentos" com módulos dentro | a etiqueta de `kind` mentiria, e o progresso teria de caber numa chave de lição que não foi feita para módulos importados |
+| (b) Entrar no pipeline | o módulo vira manifesto e passa por `validate:manifests` | o pipeline pede `sourceRefs` num livro, e um módulo de Experimentos é JSON autorado em chat: não há fonte para citar |
+| **(c) Seção própria** ← **escolhida** | pasta `src/app/lab/`, rotas próprias, catálogo local `lab-catalog.ts` | rotas escritas à mão (ver abaixo) |
+
+**Por que (c):** o módulo é um JSON autorado num chat, sem livro-fonte, e o que pode dar errado é
+outra coisa: um índice de resposta fora do lugar, um `initial` fora da faixa, um experimento que
+não existe. O gate para isso é `lab-content.spec.ts`, que roda todo módulo incluído pelo mesmo
+validador usado na importação. A seção também não toca `@shared/*`: ela tem o próprio contrato
+(`lab.types.ts`) e o próprio armazenamento (`visualab-lab-v1`).
+
+**Custo aceito:** as duas rotas (`/experimentos` e `/experimentos/:moduleId/:lessonId`) são escritas
+à mão em `app.routes.ts`. Não há geração a partir do catálogo, porque um módulo não tem endereço
+próprio antes de existir: o `:moduleId` é resolvido no store, no carregamento da página.
+
+## O formato
+
+O formato v1 está descrito em [`MODULE_SPEC.md`](MODULE_SPEC.md), que é a especificação para quem
+autora (estrutura obrigatória, limites, os seis tipos de experimento e suas faixas, pedagogia). A
+mesma regra existe em forma de tipos em [`lab.types.ts`](lab.types.ts), e
+[`lab-validator.ts`](lab-validator.ts) é quem a aplica em tempo de execução. Se a spec e o validador
+divergirem, o validador é o que a página aceita, e a spec está velha.
+
+## Como criar um módulo
+
+1. **Gerar.** Abra um chat novo, anexe `MODULE_SPEC.md` e use o texto de [`PROMPT.md`](PROMPT.md),
+   trocando `[TEMA]`. O resultado é um arquivo `.json` UTF-8.
+2. **Importar para testar.** Em `/experimentos`, clique em **Importar módulo** e escolha o arquivo.
+   Se algo estiver fora do contrato, a página diz qual lição e qual campo, e nada é salvo. O módulo
+   importado fica só neste navegador.
+3. **Guardar no repositório (opcional).** Coloque o JSON em `modules/` e acrescente o import em
+   `lab-catalog.ts`, no array `BUNDLED_LAB_MODULES`. Não há mais nada a registrar: a rota e o hub
+   leem essa lista. Rode `npm run test:headless` da raiz, porque `lab-content.spec.ts` é quem
+   confirma que o módulo incluído cumpre o contrato.
+
+Um experimento que o módulo pede e que não está na lista de tipos não se resolve com JSON. Ele exige
+código no motor (ver a seção de armadilhas).
+
+## Como trazer um experimento novo
+
+Há dois caminhos, e a diferença é o custo. O ponto de entrada é a caixa de entrada
+[`lab-inbox/`](../../../lab-inbox/README.md), fora de `src/` e fora do bundle: solte o arquivo lá e
+peça `/portar-experimento <nome>`. A skill mora em `.claude/skills/` na raiz do monorepo
+([`SKILL.md`](../../../../../.claude/skills/portar-experimento/SKILL.md)) e classifica a entrada
+antes de mexer em código.
+
+| O que você traz | O que acontece | Custo |
+| :--- | :--- | :--- |
+| **Módulo JSON** que usa só os seis tipos | o JSON vai para `modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
+| **Experimento novo** (um tipo que não existe) | vira um tipo no motor: matemática pura em `lab-math.ts`, spec, componente e um módulo que o use | médio, é código Angular |
+
+Um módulo que pede um `type` fora da lista é rejeitado na importação; o caminho para ele é o segundo
+caso. Para gerar o JSON, use `MODULE_SPEC.md` e `PROMPT.md`, como na seção acima.
+
+**Limite do motor.** Um experimento é um slider, mais no máximo botões de ação. Curvas,
+distribuições, sequências, grades e contagens cabem. Vários controles independentes, arrastar com o
+mouse, animação contínua, áudio e câmera **não cabem** hoje: a skill descreve o que o motor teria de
+ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](#ideias-para-o-futuro).
+
+## Mapa dos arquivos
+
+| Arquivo | Papel |
+| :--- | :--- |
+| `lab.types.ts` | o contrato v1 como tipos; `LAB_EXPERIMENT_TYPES` (a fronteira do que um módulo pode pedir), `LAB_EXPERIMENT_RANGES` (faixa e passo de cada tipo) e `LAB_LIMITS` |
+| `lab-validator.ts` | `validateLabModule` e `parseLabModule`: o único lugar que decide se um módulo entra. Usado na importação, no carregamento do store e no gate |
+| `lab-math.ts` | a aritmética dos experimentos, pura e sem DOM: H(p), autoinformação, polinômio, RLE e intervalo da busca binária |
+| `lab-store.ts` | `LabStore`: módulos importados e progresso, persistidos em `visualab-lab-v1`; `LAB_STORAGE_KEY` |
+| `lab-catalog.ts` | `BUNDLED_LAB_MODULES`, a lista dos módulos que vêm com o site |
+| `modules/natureza.json` | o módulo incluído: 6 lições sobre informação, bit, surpresa, entropia, redundância e log |
+| `testing/funcoes-exemplo.json` | fixture de importação (módulo de funções). Não é incluído; é o arquivo que os specs importam |
+| `lab-hub.component.*` | `/experimentos`: um card por módulo (incluído ou importado), botão Importar, remover módulo importado |
+| `lab-lesson.component.*` | `/experimentos/:moduleId/:lessonId`: pergunta, intro, experimento, observe, fórmula, explicação, ponte, exercício e conexão; "Continuar" só libera depois do acerto |
+| `lab-experiment.component.*` | o experimento: um slider sobre os seis tipos, com o gráfico ou a visualização de cada um |
+| `MODULE_SPEC.md` | a especificação de autoria, para anexar num chat |
+| `PROMPT.md` | o prompt de autoria que acompanha a spec |
+| `lab-math.spec.ts`, `lab-validator.spec.ts`, `lab-content.spec.ts`, `lab-store.spec.ts`, `lab.routing.spec.ts` | o gate (ver a seção de gate) |
+| `README.md` | este arquivo |
+
+## Persistência
+
+- A chave é **`visualab-lab-v1`** em `localStorage`. Ela não reutiliza a do protótipo avulso
+  (`information-lab-v1`), para que os dois nunca se sobrescrevam.
+- O que é salvo: **só os módulos importados** e o **mapa de lições concluídas** (chave
+  `módulo/lição`). Não há mais nada.
+- **Módulos incluídos nunca persistem.** Eles vêm de `BUNDLED_LAB_MODULES` a cada carregamento, então
+  uma correção no JSON do repositório chega sem migração.
+- Ao carregar, **cada módulo armazenado é validado de novo** com `validateLabModule`. Um módulo
+  corrompido ou editado à mão é descartado em silêncio, sem derrubar a página. Um módulo importado
+  com o ID de um incluído também é descartado.
+- Progresso que não seja `true` é ignorado no carregamento.
+- Remover um módulo importado apaga o módulo **e** o progresso dele. Remover um incluído não faz nada.
+- Se a escrita falhar (armazenamento cheio ou bloqueado), a página `/experimentos` mostra um aviso de
+  que o progresso não está sendo salvo neste navegador.
+
+## Segurança
+
+Todo texto de módulo é renderizado como **texto**, por interpolação do Angular (`{{ ... }}`). Não há
+`innerHTML`, não há `[innerHTML]` e não há `bypassSecurityTrust*` em `src/app/lab/`. Por isso um
+JSON importado não executa nada: uma `<script>` ou um `<img onerror>` dentro de `intro` aparece
+como os caracteres `<script>`, e só isso. A única coisa que um módulo pode pedir ao motor é um dos
+seis tipos da lista fechada.
+
+## Gate
+
+O que cada spec cobre:
+
+| Spec | O que cobre |
+| :--- | :--- |
+| `lab-math.spec.ts` | a aritmética: entropia (H(0,5) = 1, simetria, extremos), autoinformação (1 bit a cada metade), polinômio com coeficientes de grau crescente, mapeamento do slider para x ∈ [−5, 5], as 32 células do RLE e o intervalo da busca binária |
+| `lab-validator.spec.ts` | o contrato inteiro: cabeçalho, 1 a 100 lições com ID único, campos de texto, tipo de experimento desconhecido, faixa e inteiridade de `initial`, `coefficients` só no tipo function, 2 a 8 opções, `correct` como índice válido, JSON inválido e arquivo acima de 2 MB |
+| `lab-content.spec.ts` | todo módulo incluído passa por `validateLabModule`; os IDs incluídos são únicos; a fixture de funções é válida; e a fixture não colide com um ID incluído |
+| `lab-store.spec.ts` | estado inicial sem progresso; marcar lição como feita e persistir; importar, persistir e recusar ID repetido (inclusive o de um incluído); remover módulo com o progresso dele, nunca um incluído; descartar módulo corrompido; sobreviver a `localStorage` ilegível |
+| `lab.routing.spec.ts` | as duas rotas são lazy; o hub tem um card por módulo; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia |
+
+O que o gate **não** cobre: se o conteúdo está bem explicado, se a pergunta da lição é boa, se o
+feedback do exercício é didático, e se a fórmula está correta além do que a validação de estrutura
+enxerga. Número errado num `correct` é pego; uma fórmula errada num `formula` não é. Isso é revisão
+humana.
+
+## Fora de escopo: o que não foi portado do protótipo
+
+O protótipo avulso (`information-lab`, um `index.html` com o motor antigo) foi a fonte desta
+portagem. Ele **nunca foi versionado no git**: a pasta `ideia/` onde ele vivia foi removida do
+repositório, e não há cópia no histórico. A cópia que restou (byte a byte, conferida por sha256) está
+em `~/Documentos/information-lab-prototipo/`, fora do repositório. Estas funções dele **não** existem na seção:
+
+- **Backup e restauração em arquivo** ("Exportar progresso e módulos" / "Restaurar backup"). O
+  progresso e os módulos importados vivem só no `localStorage`. Não há exportação.
+- **Tema claro próprio** (o botão "Tema" do protótipo). A seção segue o tema da plataforma.
+- **Mapa lateral** com a lista de todas as lições e a barra "N de M concluídas", e a tela de
+  "horizontes de estudo". A navegação é o hub e o "Continuar" de cada módulo.
+
+## Armadilhas
+
+1. **Experimento novo exige código.** Um JSON não cria um tipo de experimento. Um módulo que pede
+   `"type": "fourier"` é rejeitado na importação, com a lista dos tipos aceitos na mensagem. Para
+   aceitar um tipo novo é preciso um componente, a entrada em `LAB_EXPERIMENT_TYPES`, a faixa em
+   `LAB_EXPERIMENT_RANGES`, a validação em `lab-validator.ts` e o ramo em
+   `lab-experiment.component`. Os seis existentes ficam, e o armazenamento e o JSON v1 não mudam.
+2. **`initial` fora da faixa é rejeitado.** Essa regra é mais estrita que o protótipo, que deixava o
+   navegador ajustar o slider em silêncio e mostrava ao aluno um número diferente do que o módulo
+   pediu. Um `bits` com `initial: 7` ou um `surprise` com `initial: 0` não entram.
+3. **O módulo importado vive só no navegador onde foi importado.** Não há sincronização entre
+   dispositivos, e limpar os dados do site apaga módulos e progresso. Para compartilhar um módulo,
+   compartilhe o arquivo JSON, não o navegador.
+4. **Um ID de módulo é também a chave do progresso.** Por isso ele não pode repetir o de um incluído
+   nem o de outro importado. Trocar o ID de um módulo faz dele outro módulo, sem o progresso do
+   anterior.
+5. **A home lê os tipos, não os módulos.** O card "Experimentos" da home mostra "N tipos de
+   experimento", derivado de `LAB_EXPERIMENT_TYPES`, e nunca importa `lab-catalog.ts`. Assim o JSON dos
+   módulos não entra no bundle da home, e a seção continua carregando só quando é aberta.
+6. **Texto longo é rejeitado.** Cada campo de texto tem menos de 20.000 caracteres. Um `intro` muito
+   longo não é truncado: o módulo inteiro falha na importação.
+
+## Registro
+
+Decisão sem registro é opinião. Cada mudança de desenho da seção fica aqui, com a data.
+
+| Data | Decisão | Onde está |
+| :--- | :--- | :--- |
+| 2026-12-17 | **Reposicionamento do site como laboratório.** Hero, metadados e README passam a dizer "aprender explorando". O card "Lab das Palavras" virou "Línguas". | `src/index.html`, `README.md`, `src/app/languages/README.md` |
+| 2026-12-17 | **Seção Experimentos criada**, em `src/app/lab/`, fora do catálogo e do pipeline. Escopo portado do protótipo: os seis tipos, o módulo `natureza` e o validador. O que ficou de fora está listado acima. | "A decisão" e "Fora de escopo" |
+| 2026-12-17 | **Validador mais estrito que o protótipo**: `initial` fora da faixa é rejeitado, em vez de o navegador ajustar o slider em silêncio. | "Armadilhas", item 2 |
+| 2026-12-17 | **`ideia/` removida do repositório.** O protótipo nunca tinha sido versionado. A cópia fica em `~/Documentos/information-lab-prototipo/` (sha256 de `index.html`: `2290bb96…`). | "Fora de escopo" |
+| 2026-12-17 | **Caixa de entrada e skill.** Criadas `lab-inbox/` (fora de `src/`, fora do bundle) e a skill `/portar-experimento`, em `.claude/skills/` na raiz do monorepo. | "Como trazer um experimento novo" |
+
+## Ideias para o futuro
+
+Ideias, não compromisso: nenhuma está planejada. Cada uma diz por que importa.
+
+- **(a) Backup em arquivo.** Exportar e restaurar módulos e progresso. O protótipo tinha; hoje o módulo
+  importado vive só no `localStorage`, e limpar os dados do site apaga os dois.
+- **(b) Mapa de módulos e percurso sugerido.** O protótipo tinha a tela de "Horizontes de estudo". Ajuda
+  quem não sabe por onde começar, sem voltar a impor ordem: o percurso seria sugestão, não bloqueio.
+- **(c) Tema claro, como o da seção de Línguas.** Só se a leitura em tela clara fizer falta. Hoje a
+  seção segue o tema escuro da plataforma.
+- **(d) Mais tipos de experimento.** Codificação de Huffman, ruído e correção de erro, lei de Zipf em
+  texto, derivada e inclinação sobre a curva de entropia, séries de Fourier, caos e mapa logístico,
+  geometria (transformações, projeção). Cada um é um tipo novo no motor, e é o que tira um módulo do
+  caso de JSON puro.
+- **(e) Ponte com a seção de Línguas.** Medir entropia e frequência de caracteres em um texto de
+  mandarim. Liga linguística e teoria da informação, que é o fio condutor da plataforma, e os textos de
+  `src/app/languages/` já servem de corpus.
+- **(f) Experimentos com mais de um controle ou animação.** Exige estender o motor: um campo `controls`
+  no JSON, ou um componente por arquivo de experimento. Sem isso, arrastar e animar ficam de fora.
+- **(g) Home com "um experimento por visita".** Hoje o card do Lab é um bloco isolado. Sugerir um
+  experimento por visita dá entrada sem exigir escolha, e a hero poderia mostrar um experimento vivo em
+  vez de uma animação fixa.
+- **(h) Etiquetas de tema.** Informação, linguagem, geometria, cálculo, para filtrar o hub quando houver
+  muitos módulos. Sem isso, a lista só cresce.
+- **(i) Compartilhar um módulo por link ou arquivo.** Hoje a única forma é mandar o JSON à mão. Um link
+  evita que cada aluno importe o arquivo separadamente.
+- **(j) Aproximar Cálculo e Lab.** Lições do Cálculo que já existem poderiam virar módulos de
+  Experimentos, sem o pipeline. Reaproveita conteúdo pronto e leva o método para fora de ML.
+- **(k) Conferência visual no navegador.** Ainda não foi feita. Os specs testam DOM e números, não o
+  visual: layout, contraste e texto sobreposto podem estar errados com a suíte toda verde.
+

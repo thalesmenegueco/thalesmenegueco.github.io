@@ -1,6 +1,6 @@
 # languages — a seção de Línguas (mandarim)
 
-A segunda forma de aprender do VisuaLab: leitura guiada em chinês mandarim, com pinyin ligável,
+Um dos temas do laboratório VisuaLab: leitura guiada em chinês mandarim, com pinyin ligável,
 caracteres simplificados ou tradicionais, espaço entre palavras e o significado de cada palavra ao
 passar o mouse. Nada aqui passa pelo pipeline de lições de ML — o conteúdo é autorado, e o gate dele
 são os specs, não `validate:manifests`.
@@ -27,6 +27,7 @@ isso cabe em `src/app/languages/` sem tocar em `@shared/*`.
 
 O custo aceito: a home agora tem duas seções, e o título do site deixou de dizer "exatas
 visualmente" para dizer "aprender visualmente".
+**Atualização (2026-12-17):** a home passou a ter também Experimentos (`src/app/lab/`), e o título do site agora diz "aprender explorando".
 
 ## O modelo de conteúdo: dicionário + parágrafos segmentados
 
@@ -358,3 +359,4 @@ sozinhos porque ambos leem `MANDARIN_TEXTS`.
 - **Um segundo idioma.** A rota já é `/linguas/:trackId/:textId` e `LANGUAGE_TRACKS` é a lista —
   adicionar outro idioma é um leitor novo (o de mandarim não é genérico) e mais um card.
 - **Áudio, busca, vocabulário salvo.** Fora do escopo desta primeira entrega.
+- **Ponte com a teoria da informação.** Medir entropia e frequência de caracteres de um texto de mandarim, via Experimentos (`src/app/lab/`), ligando linguística e teoria da informação. Ideia, não planejado.

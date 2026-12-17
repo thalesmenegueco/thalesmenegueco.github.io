@@ -1,0 +1,129 @@
+<div class="experiment">
+  <label class="experiment__label" [for]="sliderId">{{ label() }}</label>
+  <input
+    class="experiment__slider"
+    type="range"
+    [id]="sliderId"
+    [min]="range().min"
+    [max]="range().max"
+    [step]="range().step"
+    [value]="value()"
+    (input)="onSlide($event)"
+  />
+
+  @switch (type()) {
+    @case ('entropy') {
+      <ng-container *ngTemplateOutlet="probabilityTpl" />
+    }
+    @case ('surprise') {
+      <ng-container *ngTemplateOutlet="probabilityTpl" />
+    }
+
+    @case ('bits') {
+      <p class="big">{{ cells().length }} possibilidades</p>
+      <div class="tiles">
+        @for (cell of cells(); track cell) {
+          <span
+            class="tile"
+            [class.tile--out]="cell < interval().lo || cell >= interval().hi"
+            >{{ cell + 1 }}</span
+          >
+        }
+      </div>
+      <p>
+        @if (found()) {
+          Encontrado: célula {{ target() + 1 }}
+        } @else {
+          Restam {{ interval().hi - interval().lo }} possibilidades. A próxima pergunta
+          divide o grupo em duas metades.
+        }
+      </p>
+      <div class="row">
+        <button type="button" class="btn" [disabled]="found()" (click)="ask()">
+          Perguntar: está na metade superior?
+        </button>
+        <button type="button" class="btn" (click)="newTarget()">Novo alvo</button>
+      </div>
+      <p class="answer" aria-live="polite">{{ answer() }}</p>
+    }
+
+    @case ('rle') {
+      <div class="tiles">
+        @for (symbol of sequence(); track $index) {
+          <span class="tile" [class.tile--b]="symbol === 'B'">{{ symbol }}</span>
+        }
+      </div>
+      <p>Codificação: {{ runsText() }}</p>
+      <p class="big">32 → {{ runs().length * 2 }} unidades</p>
+      <small>
+        Modelo didático: cada símbolo e cada contador custam uma unidade. Não é uma
+        medida real em bytes.
+      </small>
+    }
+
+    @case ('log') {
+      <p class="big">2<sup>{{ value() }}</sup> = {{ power() }}</p>
+      <p>log₂({{ power() }}) = {{ value() }}</p>
+      <div class="tiles">
+        @for (d of duplications(); track $index) {
+          <span class="tile">×2</span>
+        }
+      </div>
+      <svg viewBox="0 0 390 200" role="img" aria-label="Gráfico de N = 2ᵇ">
+        <polyline class="curve" [attr.points]="logCurve().points" />
+        <circle class="marker" [attr.cx]="logCurve().cx" [attr.cy]="logCurve().cy" r="5" />
+        <path class="axis" d="M30 20V175H350" />
+        <text x="30" y="192" class="tick">0</text>
+        <text x="340" y="192" class="tick">10</text>
+        <text x="35" y="15" class="tick">N = 2ᵇ</text>
+      </svg>
+    }
+
+    @case ('function') {
+      <p class="big">f({{ x().toFixed(1) }}) = {{ fxText() }}</p>
+      <svg viewBox="0 0 390 220" role="img" aria-label="Gráfico da função">
+        <path class="axis axis--faint" d="M30 110H350 M190 15V205" />
+        <polyline class="curve" [attr.points]="functionCurve().points" />
+        <circle
+          class="marker"
+          [attr.cx]="functionCurve().cx"
+          [attr.cy]="functionCurve().cy"
+          r="5"
+        />
+        <text x="30" y="210" class="tick">−5</text>
+        <text x="350" y="210" class="tick" text-anchor="end">5</text>
+      </svg>
+    }
+  }
+</div>
+
+<ng-template #probabilityTpl>
+  <div class="bar" aria-hidden="true">
+    <span class="bar__a" [style.width.%]="value()"></span>
+    <span class="bar__b" [style.width.%]="100 - value()"></span>
+  </div>
+  <div class="row row--spread">
+    <small>Resultado A · {{ value() }}%</small>
+    <small>Resultado B · {{ 100 - value() }}%</small>
+  </div>
+  <p class="big">{{ measure() }} bits</p>
+  <small>{{ type() === 'entropy' ? 'Entropia média' : 'Autoinformação de A' }}</small>
+  <svg viewBox="0 0 390 215" role="img" aria-label="Gráfico do experimento">
+    @for (line of gridlines(); track line.y) {
+      <line class="grid" x1="40" x2="360" [attr.y1]="line.y" [attr.y2]="line.y" />
+      <text class="tick" x="32" text-anchor="end" [attr.y]="line.y + 4">{{ line.label }}</text>
+    }
+    <polyline class="curve" [attr.points]="curve().points" />
+    <line
+      class="drop"
+      [attr.x1]="curve().cx"
+      [attr.x2]="curve().cx"
+      [attr.y1]="curve().cy"
+      y2="180"
+    />
+    <circle class="marker" [attr.cx]="curve().cx" [attr.cy]="curve().cy" r="5" />
+    <text class="tick" x="40" y="200">0</text>
+    <text class="tick" x="200" y="200" text-anchor="middle">0,5</text>
+    <text class="tick" x="360" y="200" text-anchor="end">1</text>
+  </svg>
+</ng-template>

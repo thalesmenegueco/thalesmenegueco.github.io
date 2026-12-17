@@ -13,9 +13,11 @@ lá — se este arquivo divergir de um deles, o outro está certo.
 
 ## TL;DR
 
-- VisuaLab é um hub de cursos interativos de exatas; **este app é o do Machine Learning**, e o
-  Cálculo é a matéria irmã que já está no ar. Além das exatas, há uma **seção de Línguas**
+- VisuaLab é um laboratório para aprender temas diversos: você experimenta antes de nomear, e a
+  teoria da informação é o fio condutor, não um limite do que entra. **Este app é o do Machine
+  Learning**, e o Cálculo é a matéria irmã que já está no ar. Há também uma **seção de Línguas**
   (`/linguas`): leitura em mandarim com pinyin, simplificado/tradicional e glosas por palavra.
+- Há também uma **seção de Experimentos** (`/experimentos`): módulos soltos em JSON, sem compromisso de curso.
 - A parte difícil não é a UI: é o **pipeline de conteúdo gerado** — fonte imutável → contrato →
   geração → auditoria. Três camadas, descritas abaixo em cinco linhas.
 - **Nenhum comando roda desta pasta.** `package.json` e `angular.json` estão na **raiz do
@@ -25,9 +27,12 @@ lá — se este arquivo divergir de um deles, o outro está certo.
 
 ## O que é
 
-Um site onde se aprende exatas **explorando antes de nomear**: o aluno mexe numa widget, lê um
-número, e só no último passo da lição a fórmula ganha nome. O hub (`studies/`) lista as matérias;
-cada módulo é uma página.
+Um laboratório para aprender temas diversos **explorando antes de nomear**: o aluno mexe numa
+widget, lê um número, e só no último passo da lição a fórmula ganha nome. Matemática, línguas,
+forma e design são assuntos que passam por aqui; o que os une é o método, não uma ponte entre
+disciplinas, e a teoria da informação é o fio condutor, não um limite do que entra. Um tema pode
+ter três lições ou trinta, e os cursos são só uma das formas de entrar. O hub (`studies/`) lista
+os temas; cada módulo é uma página.
 
 O catálogo tem cinco matérias: **Cálculo** (no ar, com três módulos) e os **quatro cursos de ML** —
 Fundamentos Matemáticos para ML, Aprendizado Supervisionado, Redes Neurais do Zero e Aprendizado
@@ -35,7 +40,7 @@ Não-Supervisionado. Só o primeiro deles tem lições contratadas; os outros tr
 na tela, e a fonte deles (NNDL) ainda está vazia de propósito. Ver
 [`content-source/README.md`](content-source/README.md).
 
-**A seção de Línguas é a segunda forma de aprender da plataforma** — mesma ideia ("explore antes de
+**A seção de Línguas é um dos temas do laboratório** — mesma ideia ("explore antes de
 nomear"), outro material. Em `/linguas` ficam textos curtos em mandarim organizados por nível HSK
 (1–5) e por foco (histórias, cultura, humor, expressões), com quatro controles de leitura: pinyin que
 liga e desliga, caracteres simplificados ou tradicionais, espaço entre as palavras e tradução; ao
@@ -46,6 +51,15 @@ testado, não uma lista de desejos. A seção tem tema claro/escuro
 próprio (o resto da plataforma continua escuro) e a escolha fica salva neste navegador. O conteúdo é **original e autorado**,
 não gerado — e por isso o gate dele são os specs de conteúdo, não o pipeline de lições. Ver
 [`src/app/languages/README.md`](src/app/languages/README.md).
+
+**A seção de Experimentos é outro tema do laboratório**, com a mesma regra de método: módulos
+soltos, sem compromisso de curso. Cada um parte de uma pergunta, deixa o aluno mexer num
+experimento e só depois dá nome à fórmula. Um módulo é um arquivo JSON autorado numa conversa;
+entra no site por importação em `/experimentos` ou fica incluído no repositório. Como a de Línguas,
+essa seção fica fora do pipeline de lições, e o gate dela é `src/app/lab/lab-content.spec.ts`.
+Material novo entra pela caixa de entrada `lab-inbox/`; a skill `/portar-experimento`, que mora em
+`.claude/skills/` na raiz do monorepo, faz o porte. Ver
+[`src/app/lab/README.md`](src/app/lab/README.md).
 
 Duas coisas definem a arquitetura:
 
@@ -139,6 +153,8 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 | [`src/app/lessons/runtime/README.md`](src/app/lessons/runtime/README.md) | "como o aluno é impedido de avançar de graça?" — o protocolo do snapshot, os três tipos de checagem, a fixture de bindings |
 | [`src/app/ml-engine/README.md`](src/app/ml-engine/README.md) | "por que os specs do motor não moram no motor?" — a restrição do Karma que explica a pasta |
 | [`src/app/languages/README.md`](src/app/languages/README.md) | "como funciona a seção de Línguas?" — por que é seção e não curso, o dicionário + parágrafos segmentados, os quatro controles e o gate de conteúdo |
+| [`src/app/lab/README.md`](src/app/lab/README.md) | "como funciona a seção de Experimentos?" — o que é um módulo, o contrato JSON v1, como criar um, o registro de decisões e as ideias para o futuro |
+| [`lab-inbox/README.md`](lab-inbox/README.md) | "quero trazer um experimento novo, como faço?" — a caixa de entrada, os dois casos (módulo JSON ou experimento novo) e a skill `/portar-experimento` |
 | [`brand/README.md`](brand/README.md) | "de onde veio o ícone?" — arte de origem, os dois sha256, e por que o PNG não vai para `public/` |
 
 ## O que tem aqui dentro
@@ -151,6 +167,7 @@ projects/ml-platform/
 │   ├── mml/ nndl/          ← um arquivo por capítulo do livro
 │   ├── prompts/            ← execuções da Camada 3 (não são fonte: citam headings de propósito)
 │   └── PIPELINE.md CAMADA3.md
+├── lab-inbox/              ← caixa de entrada dos Experimentos (material de origem, fora do bundle)
 ├── manifests/              ← Camada 2: 12 contratos + schema + registries + book-sections
 ├── syllabus-content/       ← o dump bruto do NotebookLM, origem da Camada 1
 ├── public/                 ← favicon.ico e os ícones das matérias
@@ -161,6 +178,7 @@ projects/ml-platform/
         ├── app.routes.ts   ← liga módulo do catálogo → componente; gera as rotas
         ├── studies/        ← o hub e o catálogo (dados, não código)
         ├── languages/      ← Línguas: hub de leitura, dicionário e leitor de mandarim
+        ├── lab/            ← Experimentos: hub, lição, experimentos e validador
         ├── lessons/        ← lição gerada + runtime escrito à mão + player
         ├── widgets/        ← as widgets que os manifestos contratam
         ├── ml-engine/      ← specs do motor (o motor é lib — ver o README da pasta)
@@ -170,25 +188,27 @@ projects/ml-platform/
 
 ## Estado atual
 
-Medido em **2026-10-09**, pelos comandos acima, não de memória:
+Cada número abaixo traz a data em que foi medido; o gate é a fonte:
 
-- **12 manifestos, 0 erros** no gate (7 do módulo teoria, 5 do aplicada). A saída traz 2 avisos e
+- **12 manifestos, 0 erros** (2026-10-09) no gate (7 do módulo teoria, 5 do aplicada). A saída traz 2 avisos e
   1 nota conhecidos, cada um nomeado em [`manifests/README.md`](manifests/README.md) — nenhum é
   surpresa.
-- **57 headings** endereçáveis na fonte, todos conferidos contra o sumário do livro (52 IDs de
+- **57 headings** (2026-10-09) endereçáveis na fonte, todos conferidos contra o sumário do livro (52 IDs de
   seção + 5 de capítulo). O número sai do próprio gate.
-- **1 de 12 lições** tem conteúdo: `fundamentos-teoria-01`, `status: "audited"`, jogável de ponta
+- **1 de 12 lições** (2026-10-09) tem conteúdo: `fundamentos-teoria-01`, `status: "audited"`, jogável de ponta
   a ponta. As outras 11 são contratos sem derivado, e é por isso que o módulo anuncia "1 de 7".
-- **2 widgets implementadas** (`VectorSpaceWidget`, da lição 01, e `ProjectionWidget`, da lição
+- **2 widgets implementadas** (2026-10-09) (`VectorSpaceWidget`, da lição 01, e `ProjectionWidget`, da lição
   02 — esta ainda sem conteúdo gerado); as outras 33 são nomes registrados em
   `manifests/registries.json`, à espera de uma lição que as contrate.
-- Só o Curso 1 (Fundamentos) tem lições contratadas. Cálculo está no ar com três módulos; as
+- Só o Curso 1 (Fundamentos) tem lições contratadas. Cálculo está no ar com três módulos (2026-10-09); as
   outras três matérias de ML estão em `coming-soon`, e os limites delas estão declarados em
   [`content-source/README.md`](content-source/README.md).
-- A seção de Línguas está no ar em `/linguas`: **10 textos** (2 por nível HSK, de 1 a 5) cobrindo
-  histórias, cultura e humor, com dicionário de 273 palavras (cada entrada com simplificado,
+- A seção de Experimentos está no ar em `/experimentos`: o módulo incluído `natureza` (6 lições) e
+  **6 tipos de experimento** (2026-12-17). Os specs de `src/app/lab/` entram na mesma suíte.
+- A seção de Línguas está no ar em `/linguas`: **22 textos** (contados em `mandarin-texts.ts` em 2026-12-17: HSK 1 a 5 com 4, 6, 6, 4 e 2) cobrindo
+  histórias, cultura, humor e expressões, com dicionário próprio (o "273 palavras" de 2026-11-09 está velho e não foi remedido; cada entrada com simplificado,
   tradicional, pinyin e glosa pt-BR) e tema claro/escuro persistido por seção. O gate é
-  `npm run test:headless` — a suíte inteira passou com ela (`149 SUCCESS` em 2026-11-09, mais os
+  `npm run test:headless` — a suíte inteira passou com ela (`208 SUCCESS (1 ignorado)` em 2026-12-17, mais os
   specs do tema), e o build de produção gera os dois chunks lazy
   (`mandarin-reader-component`, `language-hub-component`).
 
@@ -204,6 +224,8 @@ Medido em **2026-10-09**, pelos comandos acima, não de memória:
   são os specs de conteúdo (`src/app/languages/mandarin-content.spec.ts`), e o modelo de dados
   (dicionário + parágrafos segmentados) não é compartilhado com as lições de ML. Ver
   [`src/app/languages/README.md`](src/app/languages/README.md).
+- **A seção de Experimentos também não é pipeline.** Os módulos são JSON autorado; o gate dela é
+  `src/app/lab/lab-content.spec.ts`. Ver [`src/app/lab/README.md`](src/app/lab/README.md).
 - **O portfolio** (`../portfolio/`) é o outro app do workspace.
 
 ## Armadilhas conhecidas
@@ -245,3 +267,17 @@ de alguém lembrar de rodar o gate.
 - **Decisão sem registro é opinião.** As escolhas deste projeto estão datadas e justificadas nos
   READMEs, com o que foi medido e o que ficou em aberto. Ao mudar uma delas, mude o registro —
   e mova as pendências que ela fecha.
+
+## Próximos passos
+
+Em linguagem de produto. A lista completa, com o motivo de cada item, está em
+[`src/app/lab/README.md`](src/app/lab/README.md#ideias-para-o-futuro).
+
+- **Backup de módulos e progresso em arquivo.** Hoje o que o aluno importa some se os dados do
+  navegador forem limpos.
+- **Mais experimentos.** Huffman, Zipf, Fourier, caos e geometria, cada um como tipo novo no motor.
+- **Ponte entre Línguas e teoria da informação.** Entropia e frequência de caracteres num texto de
+  mandarim.
+- **Conferência visual da seção Experimentos no navegador.** Os specs testam DOM e números, não o
+  visual, e isso ainda não foi feito.
+- **Percurso sugerido entre módulos.** Um mapa para quem não sabe por onde começar, sem obrigar ordem.

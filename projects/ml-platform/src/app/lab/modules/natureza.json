@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "id": "natureza",
+  "title": "A natureza da informação",
+  "description": "Da surpresa à entropia, com a matemática como ferramenta de investigação.",
+  "lessons": [
+    {
+      "id": "informacao",
+      "title": "O que é informação?",
+      "question": "Uma mensagem previsível pode trazer novidade?",
+      "intro": "Imagine que você recebe uma mensagem sobre uma lâmpada. Se já sabia com certeza que estava acesa, a mensagem não reduz sua incerteza. Se havia duas possibilidades, descobrir o estado elimina uma delas.",
+      "experiment": {
+        "type": "surprise",
+        "label": "Explore a probabilidade de uma mensagem",
+        "initial": 50
+      },
+      "observe": "Compare uma mensagem com probabilidade de 100% e outra com 1%. Qual delas é mais surpreendente?",
+      "formula": "I(x) = −log₂ p(x)",
+      "explain": "I é a autoinformação de um resultado; p é sua probabilidade antes de observá-lo. Essa medida não representa o significado ou a importância humana da mensagem.",
+      "bridge": "Uma probabilidade de 1/2 dá 1 bit. Uma de 1/4 dá 2 bits. Cada divisão por dois acrescenta um bit.",
+      "quiz": {
+        "question": "Qual resultado tem maior autoinformação?",
+        "options": [
+          "Um resultado certo",
+          "Um resultado com 1% de probabilidade",
+          "Um resultado com 50% de probabilidade"
+        ],
+        "correct": 1,
+        "feedback": "Quanto mais raro o resultado, maior sua autoinformação."
+      },
+      "connection": "A seguir, veremos como perguntas binárias podem identificar possibilidades."
+    },
+    {
+      "id": "bit",
+      "title": "O bit como unidade",
+      "question": "Quantas perguntas de sim ou não são necessárias para localizar um objeto?",
+      "intro": "Uma pergunta binária pode dividir um conjunto de possibilidades em dois. Quando os resultados são equiprováveis e as divisões equilibradas, cada resposta elimina metade das opções.",
+      "experiment": {
+        "type": "bits",
+        "label": "Encontre a célula secreta",
+        "initial": 3
+      },
+      "observe": "Aumente o número de bits e descubra como o espaço de possibilidades cresce.",
+      "formula": "N = 2ᵇ   ;   b = log₂ N",
+      "explain": "N é o número de possibilidades e b é a quantidade de bits. Para um código fixo com N símbolos, arredondamos log₂ N para cima quando necessário.",
+      "bridge": "Potenciação: 2³ = 2 × 2 × 2 = 8. O logaritmo inverte essa operação.",
+      "quiz": {
+        "question": "Quantas possibilidades podem ser distinguidas com 4 bits?",
+        "options": [
+          "8",
+          "16",
+          "32"
+        ],
+        "correct": 1,
+        "feedback": "Cada bit duplica as possibilidades: 2⁴ = 16."
+      },
+      "connection": "O próximo laboratório relaciona probabilidade à quantidade de informação."
+    },
+    {
+      "id": "surpresa",
+      "title": "Probabilidade e surpresa",
+      "question": "Por que um acontecimento raro carrega mais informação?",
+      "intro": "Se uma fonte emite um símbolo quase sempre, recebê-lo surpreende pouco. Já um símbolo raro muda bastante o que sabemos sobre o resultado.",
+      "experiment": {
+        "type": "surprise",
+        "label": "Modifique a probabilidade do símbolo",
+        "initial": 25
+      },
+      "observe": "Compare 50%, 25% e 12,5%. A diferença de informação é constante quando a probabilidade cai pela metade?",
+      "formula": "I(p/2) = I(p) + 1",
+      "explain": "Para p > 0, reduzir a probabilidade à metade aumenta a autoinformação em um bit. Um evento de probabilidade zero não ocorre no modelo.",
+      "bridge": "O logaritmo de um produto é a soma dos logaritmos. Essa propriedade explica por que informações de eventos independentes se somam.",
+      "quiz": {
+        "question": "Qual é a autoinformação de um evento com probabilidade 1/8?",
+        "options": [
+          "3 bits",
+          "8 bits",
+          "0,125 bit"
+        ],
+        "correct": 0,
+        "feedback": "Como 2³ = 8, −log₂(1/8) = 3."
+      },
+      "connection": "E se quisermos medir a surpresa média de uma fonte inteira?"
+    },
+    {
+      "id": "entropia",
+      "title": "Entropia de Shannon",
+      "question": "Quando uma moeda produz a maior incerteza?",
+      "intro": "Em vez de medir a surpresa de um único resultado, calculamos a média ponderada de todos os resultados possíveis. Essa é a entropia de Shannon.",
+      "experiment": {
+        "type": "entropy",
+        "label": "Probabilidade de cara",
+        "initial": 50
+      },
+      "observe": "Procure o máximo da curva. Compare também 20% e 80%: o que acontece?",
+      "formula": "H(p) = −p log₂ p − (1−p) log₂(1−p)",
+      "explain": "p é a probabilidade de cara; 1−p é a de coroa. H é a informação média por lançamento. Nos extremos, usamos a convenção 0 log₂ 0 = 0.",
+      "bridge": "A curva é uma função. Sua inclinação é uma derivada; no máximo interior, a inclinação é zero. Isso abre caminho para o cálculo diferencial.",
+      "quiz": {
+        "question": "Em qual caso a entropia é máxima?",
+        "options": [
+          "p = 0%",
+          "p = 90%",
+          "p = 50%"
+        ],
+        "correct": 2,
+        "feedback": "Uma moeda equilibrada tem entropia de 1 bit por lançamento."
+      },
+      "connection": "Agora veremos como a previsibilidade pode ajudar a representar dados de maneira mais econômica."
+    },
+    {
+      "id": "redundancia",
+      "title": "Entropia e redundância",
+      "question": "É possível representar uma mensagem usando menos símbolos?",
+      "intro": "Uma sequência com longas repetições pode ser descrita por pares de símbolo e quantidade. Esse é um exemplo de codificação por comprimento de sequência (RLE).",
+      "experiment": {
+        "type": "rle",
+        "label": "Explore padrões de repetição",
+        "initial": 4
+      },
+      "observe": "Compare sequências alternadas e sequências com repetições longas. A codificação sempre diminui o tamanho?",
+      "formula": "R = 1 − H/Hmáx",
+      "explain": "R é a redundância relativa de uma fonte com alfabeto fixo; Hmáx = log₂ N. RLE explora repetições consecutivas, mas sua eficiência não é determinada apenas pela frequência dos símbolos.",
+      "bridge": "Uma sequência determinística alternada pode ter frequências iguais e ainda ser previsível. Entropia marginal e taxa de entropia são conceitos diferentes.",
+      "quiz": {
+        "question": "Quando RLE tende a ser mais útil?",
+        "options": [
+          "Quando há muitas repetições consecutivas",
+          "Quando todo símbolo alterna",
+          "Em qualquer sequência, sempre"
+        ],
+        "correct": 0,
+        "feedback": "Representar uma longa repetição por um par pode economizar espaço, dependendo do formato."
+      },
+      "connection": "Vamos estudar a função que aparece por trás das medidas de informação."
+    },
+    {
+      "id": "log",
+      "title": "Logaritmos: a matemática da informação",
+      "question": "Como transformar crescimento exponencial em uma medida linear?",
+      "intro": "Uma sequência de bits pode representar um número exponencial de possibilidades. O logaritmo revela quantas duplicações foram necessárias para chegar a esse número.",
+      "experiment": {
+        "type": "log",
+        "label": "Explore a escala de possibilidades",
+        "initial": 4
+      },
+      "observe": "Ao aumentar o expoente em uma unidade, o que acontece com N e com log₂ N?",
+      "formula": "log₂(2ᵇ) = b",
+      "explain": "A base 2 indica que estamos contando duplicações. A potência cresce exponencialmente, enquanto seu logaritmo cresce linearmente em relação ao expoente.",
+      "bridge": "Próximos passos: gráficos de funções, domínio, limites, inclinação e derivadas. Todos podem ser explorados a partir da curva de entropia.",
+      "quiz": {
+        "question": "Qual é log₂ 64?",
+        "options": [
+          "8",
+          "6",
+          "32"
+        ],
+        "correct": 1,
+        "feedback": "2⁶ = 64; portanto o logaritmo é 6."
+      },
+      "connection": "Você concluiu o módulo inicial. Experimente importar um módulo sobre funções, derivadas ou codificação."
+    }
+  ]
+}

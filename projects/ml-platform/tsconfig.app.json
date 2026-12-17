@@ -10,7 +10,8 @@
     // TypeScript from inferring a `rootDir` that does not contain those files
     // (TS6059) and silences the "common source directory" warning on TS 6+.
     "rootDir": "../..",
-    "types": []
+    "types": [],
+    "resolveJsonModule": true
   },
   "include": [
     "src/**/*.ts"

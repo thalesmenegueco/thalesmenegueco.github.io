@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+.experiment__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.experiment__slider {
+  width: 100%;
+  margin: 0 0 14px;
+  accent-color: var(--color-study-teal);
+}
+
+.big {
+  margin: 8px 0;
+  color: var(--color-study-teal);
+  font-size: 1.9rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+small {
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+
+  &--spread {
+    justify-content: space-between;
+  }
+}
+
+.btn {
+  padding: 8px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    border-color: var(--color-study-teal);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.answer {
+  min-height: 1.5em;
+  color: var(--color-study-teal);
+}
+
+.bar {
+  display: flex;
+  height: 18px;
+  margin: 14px 0 8px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--color-border);
+
+  span {
+    transition: width 150ms;
+  }
+
+  &__a {
+    background: var(--color-study-teal);
+  }
+
+  &__b {
+    background: var(--color-accent-secondary);
+  }
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  color: var(--color-text);
+  background: rgba(79, 179, 166, 0.16);
+  font-weight: 700;
+
+  &--out {
+    opacity: 0.2;
+  }
+
+  &--b {
+    border-color: transparent;
+    color: #171222;
+    background: var(--color-accent-secondary);
+  }
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-text-muted);
+}
+
+.curve {
+  fill: none;
+  stroke: var(--color-study-teal);
+  stroke-width: 3;
+}
+
+.marker {
+  fill: var(--color-accent-warm);
+}
+
+.drop {
+  stroke: var(--color-accent-warm);
+  stroke-dasharray: 4 4;
+}
+
+.grid {
+  stroke: currentColor;
+  opacity: 0.2;
+}
+
+.axis {
+  fill: none;
+  stroke: currentColor;
+
+  &--faint {
+    opacity: 0.5;
+  }
+}
+
+.tick {
+  fill: currentColor;
+  font-size: 11px;
+}

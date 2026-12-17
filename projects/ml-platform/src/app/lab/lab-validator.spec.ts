@@ -1,0 +1,115 @@
+import { LabValidationError, parseLabModule, validateLabModule } from './lab-validator';
+import type { LabModule } from './lab.types';
+
+const lesson = (overrides: Record<string, unknown> = {}) => ({
+  id: 'l1',
+  title: 'Título',
+  question: 'Pergunta?',
+  intro: 'Intro.',
+  experiment: { type: 'entropy', label: 'Explore', initial: 50 },
+  observe: 'Observe.',
+  formula: 'H(p)',
+  explain: 'Explica.',
+  bridge: 'Ponte.',
+  quiz: { question: 'Q?', options: ['a', 'b'], correct: 1, feedback: 'Porque sim.' },
+  connection: 'Conexão.',
+  ...overrides,
+});
+
+const module = (overrides: Record<string, unknown> = {}) => ({
+  version: 1,
+  id: 'meu-modulo',
+  title: 'Meu módulo',
+  description: 'Descrição.',
+  lessons: [lesson()],
+  ...overrides,
+});
+
+const rejects = (value: unknown, fragment: string) => {
+  expect(() => validateLabModule(value))
+    .withContext(fragment)
+    .toThrowMatching(
+      (e) => e instanceof LabValidationError && e.message.includes(fragment),
+    );
+};
+
+describe('validateLabModule', () => {
+  it('accepts a minimal valid module and returns it', () => {
+    const value = module();
+    expect(validateLabModule(value) as unknown as LabModule).toBe(value as unknown as LabModule);
+  });
+
+  it('rejects a bad header', () => {
+    rejects(null, 'não é um objeto');
+    rejects(module({ version: 2 }), 'cabeçalho');
+    rejects(module({ id: 'Maiúscula' }), 'cabeçalho');
+    rejects(module({ id: 'a'.repeat(61) }), 'cabeçalho');
+    rejects(module({ title: '  ' }), 'cabeçalho');
+  });
+
+  it('requires 1 to 100 lessons with unique ids', () => {
+    rejects(module({ lessons: [] }), 'lições');
+    rejects(module({ lessons: Array.from({ length: 101 }, (_, i) => lesson({ id: `l${i}` })) }), 'lições');
+    rejects(module({ lessons: [lesson(), lesson()] }), 'duplicado');
+  });
+
+  it('names the lesson and the missing text field', () => {
+    rejects(module({ lessons: [lesson({ bridge: '' })] }), 'campo "bridge"');
+  });
+
+  it('rejects unknown experiment types instead of pretending to support them', () => {
+    rejects(
+      module({ lessons: [lesson({ experiment: { type: 'fourier', label: 'x', initial: 1 } })] }),
+      'experimento inválido',
+    );
+  });
+
+  it('keeps `initial` inside the slider range of its kind', () => {
+    const withExperiment = (experiment: unknown) => module({ lessons: [lesson({ experiment })] });
+    rejects(withExperiment({ type: 'bits', label: 'x', initial: 7 }), 'entre 1 e 6');
+    rejects(withExperiment({ type: 'bits', label: 'x', initial: 2.5 }), 'inteiro');
+    rejects(withExperiment({ type: 'surprise', label: 'x', initial: 0 }), 'entre 1 e 100');
+    rejects(withExperiment({ type: 'rle', label: 'x', initial: 17 }), 'entre 1 e 16');
+    expect(() => validateLabModule(withExperiment({ type: 'surprise', label: 'x', initial: 12.5 }))).not.toThrow();
+  });
+
+  it('checks polynomial coefficients only for the function experiment', () => {
+    const fn = (coefficients: unknown) =>
+      module({ lessons: [lesson({ experiment: { type: 'function', label: 'x', initial: 50, coefficients } })] });
+    expect(() => validateLabModule(fn([1, 2, 3]))).not.toThrow();
+    rejects(fn(undefined), 'coefficients');
+    rejects(fn([]), 'coefficients');
+    rejects(fn([1, 2, 3, 4, 5, 6]), 'coefficients');
+    rejects(fn([1001]), 'coefficients');
+    rejects(fn([1, Number.NaN]), 'coefficients');
+  });
+
+  it('requires 2 to 8 options and a real answer index', () => {
+    const quiz = (q: Record<string, unknown>) =>
+      module({ lessons: [lesson({ quiz: { question: 'Q?', options: ['a', 'b'], correct: 0, feedback: 'f', ...q } })] });
+    rejects(quiz({ options: ['a'] }), 'opções');
+    rejects(quiz({ options: Array.from({ length: 9 }, (_, i) => `o${i}`) }), 'opções');
+    rejects(quiz({ correct: 2 }), '"correct"');
+    rejects(quiz({ correct: -1 }), '"correct"');
+    rejects(quiz({ correct: 0.5 }), '"correct"');
+    rejects(quiz({ feedback: '' }), 'feedback');
+  });
+});
+
+describe('parseLabModule', () => {
+  it('rejects text that is not JSON', () => {
+    expect(() => parseLabModule('{nope')).toThrowMatching(
+      (e) => e instanceof LabValidationError && e.message.includes('JSON válido'),
+    );
+  });
+
+  it('rejects files over 2 MB before parsing', () => {
+    expect(() => parseLabModule('{}', 2_000_001)).toThrowMatching(
+      (e) => e instanceof LabValidationError && e.message.includes('2 MB'),
+    );
+  });
+
+  it('parses a valid file', () => {
+    expect(parseLabModule(JSON.stringify(module())).id).toBe('meu-modulo');
+  });
+});

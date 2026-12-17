@@ -1,0 +1,85 @@
+/**
+ * The module format of the Experimentos section (JSON v1).
+ *
+ * A module is plain data — no code, no HTML — so it can be written in any chat
+ * and imported here. `README.md` in this folder is the human spec; this file is
+ * the same contract as types, and `lab-validator.ts` enforces it at runtime.
+ */
+
+/**
+ * The experiment kinds the engine can render. A new kind needs a component, so
+ * this list is the boundary of what a module may ask for.
+ */
+export const LAB_EXPERIMENT_TYPES = [
+  'entropy',
+  'surprise',
+  'bits',
+  'rle',
+  'log',
+  'function',
+] as const;
+
+export type LabExperimentType = (typeof LAB_EXPERIMENT_TYPES)[number];
+
+export interface LabExperiment {
+  type: LabExperimentType;
+  label: string;
+  /** Starting position of the slider; its allowed range depends on `type`. */
+  initial: number;
+  /** Polynomial coefficients, lowest degree first. Only for `type: 'function'`. */
+  coefficients?: number[];
+}
+
+export interface LabQuiz {
+  question: string;
+  options: string[];
+  /** Zero-based index into `options`. */
+  correct: number;
+  feedback: string;
+}
+
+export interface LabLesson {
+  id: string;
+  title: string;
+  question: string;
+  intro: string;
+  experiment: LabExperiment;
+  observe: string;
+  formula: string;
+  explain: string;
+  bridge: string;
+  quiz: LabQuiz;
+  connection: string;
+}
+
+export interface LabModule {
+  version: 1;
+  id: string;
+  title: string;
+  description: string;
+  lessons: LabLesson[];
+}
+
+/** Hard limits from the spec. */
+export const LAB_LIMITS = {
+  maxLessons: 100,
+  maxFileBytes: 2_000_000,
+  maxTextLength: 20_000,
+  minOptions: 2,
+  maxOptions: 8,
+  maxCoefficients: 5,
+  maxCoefficientMagnitude: 1000,
+} as const;
+
+/** Slider range per experiment kind. `step` is the slider increment. */
+export const LAB_EXPERIMENT_RANGES: Record<
+  LabExperimentType,
+  { min: number; max: number; step: number; integer: boolean }
+> = {
+  entropy: { min: 0, max: 100, step: 1, integer: false },
+  surprise: { min: 1, max: 100, step: 0.5, integer: false },
+  bits: { min: 1, max: 6, step: 1, integer: true },
+  rle: { min: 1, max: 16, step: 1, integer: true },
+  log: { min: 1, max: 10, step: 1, integer: true },
+  function: { min: 0, max: 100, step: 1, integer: false },
+};

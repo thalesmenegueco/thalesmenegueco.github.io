@@ -1,0 +1,4 @@
+# Prompt reutilizável — Experimentos do VisuaLab
+Anexe MODULE_SPEC.md (e, se quiser continuar um módulo específico, seu JSON) a uma nova conversa e envie:
+
+> Crie um novo módulo para a seção Experimentos do VisuaLab seguindo integralmente a especificação anexa. Assunto: [TEMA]. Nível atual: [OPCIONAL]. Módulo anterior: [OPCIONAL]. Relacione o tema à ciência da informação. Crie de 3 a 6 lições progressivas, com curiosidade, intuição visual, experimentação, formalização, ponte de conhecimento, exercício com feedback e conexão. Use somente experimentos suportados e gere um arquivo JSON UTF-8 válido e importável. Verifique os cálculos, os índices das respostas e a compatibilidade. Se precisar de um experimento inexistente, explique a limitação e proponha uma atualização retrocompatível do motor, sem inventar suporte. Não altere o motor sem solicitação.

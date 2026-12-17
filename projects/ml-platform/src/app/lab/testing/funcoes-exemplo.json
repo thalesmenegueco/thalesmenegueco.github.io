@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "funcoes-exemplo",
+  "title": "Funções: uma primeira exploração",
+  "description": "Módulo extra para testar a expansão e relacionar funções à informação.",
+  "lessons": [
+    {
+      "id": "crescimento",
+      "title": "Entrada, saída e crescimento",
+      "question": "Como a quantidade de informação cresce quando dobramos as possibilidades repetidamente?",
+      "intro": "Considere uma quantidade de possibilidades N = 4ˣ. Seu logaritmo de base 2 é 2x. No modelo matemático, x pode variar continuamente, embora uma contagem real de duplicações seja inteira e não negativa.",
+      "experiment": {
+        "type": "function",
+        "label": "Explore f(x) = 2x",
+        "initial": 70,
+        "coefficients": [
+          0,
+          2
+        ]
+      },
+      "observe": "Mova x de 1 para 2 e depois para 3. Quanto a saída cresce em cada passo?",
+      "formula": "f(x) = log₂(4ˣ) = 2x",
+      "explain": "x é a entrada; f(x) é a saída em bits no modelo. Cada aumento unitário de x multiplica N por quatro. A interpretação em número de alternativas equiprováveis vale para contagens inteiras positivas de N.",
+      "bridge": "Uma função associa a cada entrada de seu domínio uma única saída. A inclinação desta reta é 2.",
+      "quiz": {
+        "question": "Quando x aumenta de 2 para 3, quanto f(x) aumenta?",
+        "options": [
+          "1 bit",
+          "2 bits",
+          "4 bits"
+        ],
+        "correct": 1,
+        "feedback": "f(3) − f(2) = 6 − 4 = 2 bits."
+      },
+      "connection": "A inclinação constante desta reta prepara o estudo das derivadas."
+    }
+  ]
+}

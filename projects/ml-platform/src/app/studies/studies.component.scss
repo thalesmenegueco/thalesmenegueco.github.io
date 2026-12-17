@@ -282,13 +282,15 @@ h3 {
 // (same shape, same CTA) with its own top rule and badge colour, so it reads as
 // part of the hub — while `.subject` stays exactly the exatas catalogue, which
 // is what `studies.component.spec.ts` asserts.
-.languages {
+.languages,
+.lab {
   margin-top: 54px;
   padding-top: 40px;
   border-top: 1px solid var(--color-border);
 }
 
-.languages .subject-header p {
+.languages .subject-header p,
+.lab .subject-header p {
   max-width: 680px;
   line-height: 1.6;
 }
