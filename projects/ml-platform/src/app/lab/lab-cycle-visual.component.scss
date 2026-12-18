@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  --sine-color: var(--color-study-teal);
+  --cosine-color: var(--color-accent-secondary);
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+
+  > div {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.cycle-plots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-text-muted);
+}
+
+.circle-plot {
+  max-width: 220px;
+}
+
+.wave-plot {
+  flex: 1 1 310px;
+  min-width: 0;
+}
+
+.parameter-plot {
+  max-width: 640px;
+  margin: auto;
+}
+
+.axis, .circle-outline, .grid, .projection, .cursor, .angle-arc, .radius-line,
+.sine-curve, .cosine-curve, .reference-curve {
+  fill: none;
+}
+
+.axis, .circle-outline {
+  stroke: currentColor;
+  opacity: 0.65;
+}
+
+.grid {
+  stroke: currentColor;
+  opacity: 0.18;
+}
+
+.projection, .cursor {
+  stroke: currentColor;
+  stroke-dasharray: 3 4;
+}
+
+.angle-arc, .radius-line {
+  stroke: var(--color-accent-warm);
+  stroke-width: 1.5;
+}
+
+.angle-point {
+  fill: var(--color-accent-warm);
+}
+
+.sine-curve, .sine-segment {
+  stroke: var(--sine-color);
+  stroke-width: 2.5;
+}
+
+.cosine-curve, .cosine-segment {
+  stroke: var(--cosine-color);
+  stroke-width: 2.3;
+}
+
+.cosine-curve, .reference-curve {
+  stroke-dasharray: 5 4;
+}
+
+.reference-curve {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  opacity: 0.65;
+}
+
+.sine-dot { fill: var(--sine-color); }
+.cosine-dot { fill: var(--cosine-color); }
+.sine-text { color: var(--sine-color); }
+.cosine-text { color: var(--cosine-color); }
+
+.tick {
+  fill: currentColor;
+  font-size: 10px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.swatch {
+  display: inline-block;
+  width: 22px;
+  border-top: 3px solid currentColor;
+
+  &.dashed { border-top-style: dashed; }
+}
+
+.start-value {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+@media (min-width: 600px) {
+  .readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .circle-plot { flex: 0 1 180px; }
+}

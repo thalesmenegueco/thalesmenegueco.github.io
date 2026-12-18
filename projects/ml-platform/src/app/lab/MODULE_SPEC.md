@@ -1,6 +1,6 @@
 # Experimentos do VisuaLab — Especificação de módulos v1
 
-A seção Experimentos (`/experimentos`) roda no navegador. Módulos são arquivos JSON UTF-8, sem código executável, HTML ou dependências. Importe pelo botão Importar módulo, na própria página `/experimentos`. O motor cria a interface e salva o conteúdo localmente, na chave `visualab-lab-v1`. IDs devem ser únicos e conter apenas letras minúsculas ASCII, números e hífens (1–60 caracteres). Um ID não pode repetir o de um módulo incluído no site (hoje: `natureza`) nem o de um módulo já importado. Limite de 2 MB e 100 lições por módulo. Cada campo de texto deve ter menos de 20.000 caracteres.
+A seção Experimentos (`/experimentos`) roda no navegador. Módulos são arquivos JSON UTF-8, sem código executável, HTML ou dependências. Importe pelo botão Importar módulo, na própria página `/experimentos`. O motor cria a interface e salva o conteúdo localmente, na chave `visualab-lab-v1`. IDs devem ser únicos e conter apenas letras minúsculas ASCII, números e hífens (1–60 caracteres). Um ID não pode repetir o de um módulo incluído no site (hoje: `natureza`, `natureza-das-funcoes`, `matematica-dos-ciclos` e `da-ordem-ao-caos`) nem o de um módulo já importado. Limite de 2 MB e 100 lições por módulo. Cada campo de texto deve ter menos de 20.000 caracteres.
 
 Um módulo que fuja desta especificação é rejeitado por inteiro na importação. A mensagem aponta a lição e o campo, e nada é importado pela metade.
 
@@ -28,7 +28,7 @@ Um módulo que fuja desta especificação é rejeitado por inteiro na importaç�
   ]
 }
 ```
-Todos os campos são obrigatórios, exceto coefficients (obrigatório apenas no tipo function). Textos simples, Unicode permitido; não use HTML/Markdown/LaTeX esperando renderização. Use notação Unicode legível. correct é índice inteiro iniciado em zero. Cada exercício tem de 2 a 8 opções e uma resposta correta.
+Todos os campos são obrigatórios, exceto os parâmetros específicos: coefficients (obrigatório apenas no tipo function), waveParameter (obrigatório apenas no tipo wave) e logisticView (obrigatório apenas no tipo logistic-map). Textos simples, Unicode permitido; não use HTML/Markdown/LaTeX esperando renderização. Use notação Unicode legível. correct é índice inteiro iniciado em zero. Cada exercício tem de 2 a 8 opções e uma resposta correta.
 
 ## Experimentos disponíveis
 | type | initial | Comportamento |
@@ -39,13 +39,21 @@ Todos os campos são obrigatórios, exceto coefficients (obrigatório apenas no 
 | rle | 1–16 inteiro | 32 símbolos em blocos alternados; custo didático de dois itens por bloco |
 | log | 1–10 inteiro | Potências de 2 e seus logaritmos |
 | function | 0–100 | Polinômio no domínio −5 a 5; x = initial/10 − 5. coefficients contém 1 a 5 números finitos de módulo ≤1000, em ordem crescente de grau. [1,2,3] = 1+2x+3x² |
+| unit-circle | 0–720 inteiro | Círculo unitário, ângulo em graus, radianos, voltas e curvas de seno e cosseno sincronizadas (duas voltas) |
+| wave | 0–100 inteiro | Onda senoidal em 0–4 segundos comparada a uma referência, com `waveParameter` obrigatório: `amplitude`, `frequency` ou `phase` |
+| logistic-iteration | 0–60 inteiro | Iterações do mapa logístico com r fixo em 2,8, x₀ = 0,21, diagrama em teia e estados atual/próximo |
+| logistic-map | 100–400 inteiro | Mapa logístico com r = initial/100, x₀ = 0,21 e `logisticView` obrigatório: `orbit`, `bifurcation` ou `sensitivity` |
+
+No tipo `wave`, o slider modifica somente o parâmetro escolhido: amplitude = 0,5 + initial/50; frequência (Hz) = 0,5 + initial/50; fase (graus) = initial × 3,6. Os demais ficam em amplitude 1, frequência 1 Hz e fase 0°. A onda de referência usa esses mesmos valores fixos. O motor converte a fase para radianos em s(t) = A sen(2πft + φ), e calcula o período T = 1/f. Por exemplo, `{"type":"wave","label":"Altere a frequência","initial":25,"waveParameter":"frequency"}` começa em 1 Hz.
+
+Os novos tipos logísticos aplicam xₙ₊₁ = r xₙ(1 − xₙ). Em `logistic-map`, `orbit` mostra 60 passos e 48 estados após descartar 600 iterações; `bifurcation` mostra amostras desses estados para r de 1 a 4 (passo 0,005), mais a coluna selecionada (passo 0,01); `sensitivity` compara as primeiras 60 iterações para x₀ = 0,21 e y₀ = 0,21001. Por exemplo, `{"type":"logistic-map","label":"Compare trajetórias","initial":390,"logisticView":"sensitivity"}` começa em r = 3,90. As amostras são numéricas e não constituem uma prova de caos ou de convergência.
 
 `initial` precisa ficar dentro da faixa do tipo indicada acima. Fora da faixa (ou, nos tipos inteiros, com fração), o módulo é rejeitado. O motor não ajusta o valor em silêncio, porque o aluno veria um número diferente do que o módulo pediu.
 
-O motor não executa simuladores arbitrários. Se o tema exigir um experimento novo, solicite uma atualização do motor com um novo tipo, preservando os seis tipos existentes, o armazenamento `visualab-lab-v1` e a compatibilidade JSON v1. Não simule compatibilidade inventando um tipo. Um tipo novo exige código: um componente de experimento, a entrada em `LAB_EXPERIMENT_TYPES` e a faixa em `LAB_EXPERIMENT_RANGES` (em `lab.types.ts`), a validação em `lab-validator.ts` e o ramo correspondente em `lab-experiment.component`. Para guardar um módulo no repositório, o JSON vai em `src/app/lab/modules/` e o import entra em `lab-catalog.ts`. A especificação não é um mecanismo de verificação científica: confira o conteúdo e teste a importação.
+O motor não executa simuladores arbitrários. Se o tema exigir um experimento novo, solicite uma atualização do motor com um novo tipo, preservando os tipos existentes, o armazenamento `visualab-lab-v1` e a compatibilidade JSON v1. Não simule compatibilidade inventando um tipo. Um tipo novo exige código: um componente de experimento, a entrada em `LAB_EXPERIMENT_TYPES` e a faixa em `LAB_EXPERIMENT_RANGES` (em `lab.types.ts`), a validação em `lab-validator.ts` e o ramo correspondente em `lab-experiment.component`. Para guardar um módulo no repositório, o JSON vai em `src/app/lab/modules/` e o import entra em `lab-catalog.ts`. A especificação não é um mecanismo de verificação científica: confira o conteúdo e teste a importação.
 
 ## Pedagogia
 Curiosidade → intuição → experimento → descoberta → formalização → ponte de conhecimento → exercício → conexão. Prefira 3–6 lições curtas por módulo, uma ideia central por lição. Relacione explicitamente cada assunto à informação, sem forçar equivalências entre entropia física, estatística, semântica ou de Shannon. Mostre hipóteses, domínio e unidades; diferencie analogia de definição. A pergunta de observação deve poder ser respondida manipulando o experimento escolhido. Dê feedback que explique o raciocínio. Recicle conceitos anteriores e indique o próximo passo. A interface visual é gerada automaticamente pelo motor.
 
 ## Currículo inicial
-Módulo natureza (incluído no site): informacao, bit, surpresa, entropia, redundancia, log. Os assuntos incluem autoinformação, representação binária, probabilidade, entropia, RLE e logaritmos. Caminhos futuros: funções, limites, derivadas, codificação, ruído, linguagem, caos e Fourier.
+Módulo natureza (incluído no site): informacao, bit, surpresa, entropia, redundancia, log. Os assuntos incluem autoinformação, representação binária, probabilidade, entropia, RLE e logaritmos. Módulo natureza-das-funcoes (incluído no site): entrada e saída, domínio e imagem, crescimento linear, raízes, simetria e extremos, crescimento não linear. Módulo matematica-dos-ciclos (incluído no site): radianos, seno e cosseno, periodicidade, amplitude, frequência e fase. Módulo da-ordem-ao-caos (incluído no site): iteração, pontos fixos, ciclos, bifurcações, comportamento caótico e sensibilidade às condições iniciais. Caminhos futuros: limites, derivadas, codificação, ruído, linguagem e Fourier.

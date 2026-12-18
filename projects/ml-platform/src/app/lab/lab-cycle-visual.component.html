@@ -1,0 +1,73 @@
+@if (mode() === 'unit-circle') {
+  <div class="readouts" aria-live="polite">
+    <div><span>Radianos</span><strong>{{ format(circle().radians) }} rad</strong></div>
+    <div><span>Voltas</span><strong>{{ format(circle().turns) }}</strong></div>
+    <div class="sine-text"><span>Seno · eixo y</span><strong>{{ format(circle().sin) }}</strong></div>
+    <div class="cosine-text"><span>Cosseno · eixo x</span><strong>{{ format(circle().cos) }}</strong></div>
+  </div>
+
+  <div class="cycle-plots">
+    <svg class="circle-plot" viewBox="0 0 180 180" role="img" aria-label="Círculo unitário com raio, ângulo e projeções horizontal e vertical">
+      <circle cx="90" cy="90" r="65" class="circle-outline" />
+      <path d="M12 90H168 M90 12V168" class="axis" />
+      <text x="169" y="85" class="tick">x</text>
+      <text x="97" y="12" class="tick">y</text>
+      <text x="155" y="104" class="tick" text-anchor="middle">1</text>
+      <text x="25" y="104" class="tick" text-anchor="middle">−1</text>
+      <text x="81" y="22" class="tick" text-anchor="end">1</text>
+      <text x="81" y="162" class="tick" text-anchor="end">−1</text>
+      <polyline [attr.points]="circle().arc" class="angle-arc" />
+      <path [attr.d]="'M' + circle().x + ' 90 V' + circle().y + ' H90'" class="projection" />
+      <line x1="90" y1="90" [attr.x2]="circle().x" y2="90" class="cosine-segment" />
+      <line x1="90" y1="90" x2="90" [attr.y2]="circle().y" class="sine-segment" />
+      <line x1="90" y1="90" [attr.x2]="circle().x" [attr.y2]="circle().y" class="radius-line" />
+      <circle [attr.cx]="circle().x" [attr.cy]="circle().y" r="4.5" class="angle-point" />
+    </svg>
+
+    <svg class="wave-plot" viewBox="0 0 370 162" role="img" aria-label="Seno e cosseno em duas voltas, com marcadores sincronizados com o círculo">
+      <path d="M32 24H348 M32 130H348" class="grid" />
+      @for (tick of angleTicks; track tick.degrees) {
+        <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="15" y2="139" class="grid" />
+        <text [attr.x]="tick.x" y="153" text-anchor="middle" class="tick">{{ tick.degrees }}°</text>
+      }
+      <path d="M32 15V139 M32 77H348" class="axis" />
+      <text x="23" y="28" text-anchor="end" class="tick">1</text>
+      <text x="23" y="81" text-anchor="end" class="tick">0</text>
+      <text x="23" y="134" text-anchor="end" class="tick">−1</text>
+      <polyline [attr.points]="circleCurves.sine" class="sine-curve" />
+      <polyline [attr.points]="circleCurves.cosine" class="cosine-curve" />
+      <line [attr.x1]="circle().markerX" [attr.x2]="circle().markerX" y1="15" y2="139" class="cursor" />
+      <circle [attr.cx]="circle().markerX" [attr.cy]="circle().sinY" r="4" class="sine-dot" />
+      <circle [attr.cx]="circle().markerX" [attr.cy]="circle().cosY" r="4" class="cosine-dot" />
+    </svg>
+  </div>
+  <div class="legend">
+    <span class="sine-text"><i class="swatch"></i> Seno</span>
+    <span class="cosine-text"><i class="swatch dashed"></i> Cosseno</span>
+  </div>
+} @else {
+  <div class="readouts" aria-live="polite">
+    <div><span>Amplitude</span><strong>{{ format(wave().amplitude) }}</strong></div>
+    <div><span>Frequência</span><strong>{{ format(wave().frequency) }} Hz</strong></div>
+    <div><span>Período</span><strong>{{ format(wave().period) }} s</strong></div>
+    <div><span>Fase</span><strong>{{ format(wave().phaseDegrees) }}°</strong></div>
+  </div>
+  <svg class="parameter-plot" viewBox="0 0 370 189" role="img" aria-label="Onda senoidal modificada e onda de referência, ao longo de quatro segundos">
+    @for (tick of valueTicks; track tick.value) {
+      <line x1="32" x2="348" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+      <text x="22" [attr.y]="tick.y + 4" text-anchor="end" class="tick">{{ tick.value }}</text>
+    }
+    @for (tick of timeTicks; track tick.time) {
+      <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="14" y2="160" class="grid" />
+      <text [attr.x]="tick.x" y="176" text-anchor="middle" class="tick">{{ tick.time }} s</text>
+    }
+    <path d="M32 14V160 M32 87H348" class="axis" />
+    <polyline [attr.points]="referenceCurve" class="reference-curve" />
+    <polyline [attr.points]="selectedCurve()" class="sine-curve" />
+  </svg>
+  <div class="legend">
+    <span class="sine-text"><i class="swatch"></i> Onda atual</span>
+    <span><i class="swatch dashed"></i> Referência (1 Hz, A = 1, fase 0°)</span>
+  </div>
+  <p class="start-value">Valor em t = 0 s: <strong>{{ format(waveAtZero()) }}</strong></p>
+}

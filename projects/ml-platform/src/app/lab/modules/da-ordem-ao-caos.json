@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "id": "da-ordem-ao-caos",
+  "title": "Da ordem ao caos",
+  "description": "Repita uma regra simples e descubra pontos fixos, ciclos, bifurcações e sensibilidade às condições iniciais.",
+  "lessons": [
+    {
+      "id": "iteracao",
+      "title": "Quando a saída se torna a entrada",
+      "question": "O que acontece quando usamos repetidamente o resultado de uma função como sua próxima entrada?",
+      "intro": "Imagine uma máquina com memória de apenas um número: ela recebe um estado, calcula o próximo e guarda o resultado para a rodada seguinte. Aqui o estado é um número entre 0 e 1 e a regra é sempre a mesma. O botão deslizante não altera a regra; ele avança ou retrocede a quantidade de aplicações.",
+      "experiment": {
+        "type": "logistic-iteration",
+        "label": "Percorra a trajetória passo a passo",
+        "initial": 1
+      },
+      "observe": "Comece em zero iterações e aumente para uma, duas e três. Compare o estado atual com o próximo. Na teia, subimos ou descemos verticalmente até a parábola e seguimos horizontalmente até a diagonal para reutilizar o resultado como entrada.",
+      "formula": "xₙ₊₁ = f(xₙ) = r xₙ(1 − xₙ)",
+      "explain": "xₙ é o estado depois de n aplicações; x₀ = 0,21 é o estado inicial; r = 2,8 é fixo nesta lição. O mapa logístico é uma função que mantém as entradas em [0, 1] dentro desse intervalo para 0 ≤ r ≤ 4. A diagonal y = x ajuda a copiar a saída para o eixo da entrada. Não há tempo contínuo: cada aplicação é um passo discreto.",
+      "bridge": "No pré-cálculo, compor uma função consigo mesma significa aplicar a mesma transformação várias vezes. Na computação, isso corresponde a atualizar uma variável em um laço.",
+      "quiz": {
+        "question": "Qual é o estado aproximadamente após uma aplicação da regra, partindo de 0,21?",
+        "options": ["0,4645", "0,21", "0,79"],
+        "correct": 0,
+        "feedback": "x₁ = 2,8 × 0,21 × (1 − 0,21) = 0,46452. A próxima aplicação usará esse valor como entrada."
+      },
+      "connection": "A trajetória parece caminhar para um valor especial. Vamos investigar quais estados permanecem os mesmos."
+    },
+    {
+      "id": "pontos-fixos",
+      "title": "Quando a mudança desaparece",
+      "question": "Uma sequência de transformações pode terminar sempre perto do mesmo número?",
+      "intro": "Uma regra pode produzir muitas mudanças no começo e, depois, quase nenhuma. Para perceber esse comportamento, compare as primeiras aplicações com as últimas amostras, após deixar a regra agir centenas de vezes.",
+      "experiment": {
+        "type": "logistic-map",
+        "logisticView": "orbit",
+        "label": "Busque estados de equilíbrio",
+        "initial": 280
+      },
+      "observe": "Experimente r = 2,00 e r = 2,80. Leia os últimos quatro estados e compare a trajetória inicial com a tardia. Para r = 3,20, o estado ainda converge para um único valor?",
+      "formula": "f(x*) = x*; x* = 0 ou x* = 1 − 1/r (r > 0)",
+      "explain": "Um ponto fixo é um estado que a regra não altera. Para r = 2, o ponto fixo não nulo é 0,5; para r = 2,8, é aproximadamente 0,642857. Nesses exemplos, a trajetória iniciada em 0,21 se aproxima do ponto fixo não nulo: ele é atrativo. Nem todo ponto fixo é atrativo. O que observamos é uma aproximação numérica.",
+      "bridge": "Podemos encontrar pontos fixos resolvendo r x(1 − x) = x, sem precisar de cálculo diferencial. Em modelos iterativos de dados, um estado de equilíbrio é uma possível condição de parada.",
+      "quiz": {
+        "question": "Qual é o ponto fixo não nulo quando r = 2?",
+        "options": ["1", "0,5", "2"],
+        "correct": 1,
+        "feedback": "Substituindo r = 2 na expressão 1 − 1/r, obtemos 0,5. Aplicar a regra a 0,5 devolve 0,5."
+      },
+      "connection": "Um equilíbrio pode perder estabilidade à medida que o parâmetro muda, dando lugar a ciclos."
+    },
+    {
+      "id": "ciclos",
+      "title": "De um estado a vários estados",
+      "question": "E se a trajetória não se fixar em um número, mas repetir uma sequência?",
+      "intro": "Uma regra que se repete não precisa produzir sempre a mesma saída. Ela pode alternar entre dois estados ou percorrer uma lista de estados repetidamente. Observe a parte tardia da trajetória para que o comportamento inicial não esconda o padrão.",
+      "experiment": {
+        "type": "logistic-map",
+        "logisticView": "orbit",
+        "label": "Compare ciclos de um, dois e quatro estados",
+        "initial": 320
+      },
+      "observe": "Compare r = 2,80, r = 3,20 e r = 3,50. Conte quantos estados diferentes são percorridos antes de a sequência tardia se repetir. O que muda entre esses três valores?",
+      "formula": "fᵏ(x) = x; fᵏ = k aplicações sucessivas de f",
+      "explain": "Um ciclo de período k retorna ao estado inicial depois de k aplicações, sem retornar antes disso. Para a condição inicial usada, os três parâmetros do desafio produzem aproximações a ciclos de períodos 1, 2 e 4, respectivamente. Um ciclo atrativo recebe trajetórias que começam suficientemente perto dele. As amostras exibidas são arredondadas.",
+      "bridge": "Diferentemente do módulo sobre ondas, a periodicidade aqui é medida em número de passos e não em segundos. O período depende da regra e não de um relógio externo.",
+      "quiz": {
+        "question": "Qual valor de r apresenta uma sequência tardia que alterna entre dois estados?",
+        "options": ["2,80", "3,50", "3,20"],
+        "correct": 2,
+        "feedback": "Em r = 3,20, a trajetória se aproxima de dois estados alternados. Em r = 3,50, observamos quatro."
+      },
+      "connection": "O que veremos se reunirmos em um único gráfico o comportamento de muitas escolhas de r?"
+    },
+    {
+      "id": "bifurcacoes",
+      "title": "Um mapa de muitos futuros",
+      "question": "Como uma pequena alteração na regra pode mudar a estrutura de uma trajetória?",
+      "intro": "Em vez de desenhar uma trajetória por vez, vamos colocar lado a lado os estados tardios de centenas de regras. Cada coluna corresponde a um valor de r. Linhas estreitas sugerem poucos estados recorrentes; regiões com muitos pontos mostram uma estrutura mais complexa.",
+      "experiment": {
+        "type": "logistic-map",
+        "logisticView": "bifurcation",
+        "label": "Percorra o diagrama de bifurcação",
+        "initial": 300
+      },
+      "observe": "Mova o parâmetro de r = 2,80 para 3,20 e 3,50. Compare a quantidade de ramos na coluna selecionada com a sequência abaixo. Depois investigue a região ao redor de r = 3,90.",
+      "formula": "r ↦ { estados amostrados após muitas aplicações de fᵣ }",
+      "explain": "Uma bifurcação é uma mudança qualitativa no comportamento de um sistema quando um parâmetro varia. No mapa logístico, o ponto fixo não nulo perde estabilidade em r = 3; logo acima disso aparece um ciclo atrativo de período 2. Outros desdobramentos produzem ciclos mais longos. O gráfico é uma amostragem numérica: descarta 600 passos e desenha os 48 seguintes para cada r, não é uma classificação exata de todos os parâmetros.",
+      "bridge": "Um gráfico convencional de função associa entradas e saídas. Este diagrama reúne observações de muitas trajetórias diferentes, de modo que uma única coluna pode conter vários valores.",
+      "quiz": {
+        "question": "O que representam os dois ramos distintos próximos a r = 3,20?",
+        "options": ["Os dois estados de um ciclo de período 2", "Dois valores diferentes para o mesmo parâmetro r", "Duas leis aleatórias"],
+        "correct": 0,
+        "feedback": "Os dois ramos registram a alternância de estados na mesma trajetória tardia, sob a mesma regra."
+      },
+      "connection": "Nas regiões mais densas, a repetição simples pode dar lugar a dinâmicas muito mais difíceis de descrever."
+    },
+    {
+      "id": "comportamento-caotico",
+      "title": "A ordem escondida no caos",
+      "question": "Uma regra determinística pode gerar uma sequência que parece irregular?",
+      "intro": "Nas regiões em que o diagrama mostra muitos estados, a sequência tardia pode não apresentar uma repetição simples visível. A regra, porém, não contém sorteio: os mesmos valores de r e x₀ produzem a mesma sequência matemática.",
+      "experiment": {
+        "type": "logistic-map",
+        "logisticView": "bifurcation",
+        "label": "Investigue regiões densas e janelas periódicas",
+        "initial": 390
+      },
+      "observe": "Compare r = 3,50, r = 3,90 e r = 3,83. A sequência tardia apresenta repetição curta em todos os casos? Procure a região estreita em torno de 3,83 no diagrama.",
+      "formula": "xₙ₊₁ = r xₙ(1 − xₙ): a regra permanece determinística",
+      "explain": "O mapa logístico pode apresentar regimes caóticos, nos quais a previsão a longo prazo é sensível ao estado inicial. No exemplo r = 3,90, observamos uma trajetória irregular; em r = 3,83 surge uma janela periódica de período 3. Nem todo parâmetro acima da primeira cascata é caótico. Uma amostra finita irregular, por si só, não prova matematicamente a existência de caos.",
+      "bridge": "Uma sequência difícil de prever não é necessariamente gerada por aleatoriedade. Em ciência da informação, previsibilidade, aleatoriedade e medidas de entropia exigem hipóteses e definições próprias.",
+      "quiz": {
+        "question": "Qual afirmação descreve melhor o experimento?",
+        "options": ["A regra muda aleatoriamente a cada passo", "Todo valor acima de 3,50 produz caos", "Uma regra determinística pode produzir comportamento irregular e também janelas periódicas"],
+        "correct": 2,
+        "feedback": "A regra não sorteia estados. Alterar r modifica seu comportamento, e regimes periódicos e caóticos podem ocorrer em regiões próximas."
+      },
+      "connection": "Vamos testar por que duas previsões podem divergir apesar de começarem quase no mesmo lugar."
+    },
+    {
+      "id": "sensibilidade",
+      "title": "O efeito de uma diferença quase invisível",
+      "question": "Quanto tempo duas trajetórias quase idênticas conseguem permanecer próximas?",
+      "intro": "Agora temos dois estados iniciais: 0,21 e 0,21001. A diferença começa em apenas 0,00001. As duas trajetórias recebem o mesmo parâmetro e a mesma transformação. Nenhuma perturbação adicional é introduzida.",
+      "experiment": {
+        "type": "logistic-map",
+        "logisticView": "sensitivity",
+        "label": "Compare duas condições iniciais muito próximas",
+        "initial": 390
+      },
+      "observe": "Compare r = 2,80 com r = 3,90. Observe quando as curvas se separam e leia o primeiro passo em que a diferença atinge 0,1. As trajetórias permanecem igualmente próximas nos dois casos?",
+      "formula": "dₙ = |xₙ − yₙ|; d₀ = 0,00001",
+      "explain": "A diferença absoluta mede a distância entre os estados em cada passo. No caso atrativo de r = 2,8, ela diminui ao longo da evolução. Em r = 3,9, pode crescer muito e depois variar; crescimento não precisa ser monotônico. A sensibilidade às condições iniciais é uma característica do caos determinístico, mas este teste finito não é uma prova completa. Os cálculos usam precisão numérica finita.",
+      "bridge": "A ideia ajuda a entender por que previsões de sistemas não lineares, inclusive alguns regimes do problema gravitacional dos três corpos, podem ter horizontes limitados. O mapa logístico é um modelo distinto, não uma simulação de órbitas gravitacionais.",
+      "quiz": {
+        "question": "Se as duas trajetórias se afastam usando a mesma regra, qual é a origem da diferença neste experimento?",
+        "options": ["Uma diferença nos parâmetros r", "A pequena diferença nas condições iniciais", "Um sorteio a cada iteração"],
+        "correct": 1,
+        "feedback": "O parâmetro e a regra são idênticos. A pequena diferença inicial pode ser amplificada pela dinâmica, sem introduzir sorteios."
+      },
+      "connection": "Você passou da composição de funções à investigação de sistemas dinâmicos. Próximos caminhos: estabilidade, derivadas, expoentes de Lyapunov e relações entre dinâmica e informação."
+    }
+  ]
+}

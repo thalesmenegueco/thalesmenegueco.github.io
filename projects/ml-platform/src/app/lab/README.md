@@ -34,7 +34,7 @@ próprio antes de existir: o `:moduleId` é resolvido no store, no carregamento 
 ## O formato
 
 O formato v1 está descrito em [`MODULE_SPEC.md`](MODULE_SPEC.md), que é a especificação para quem
-autora (estrutura obrigatória, limites, os seis tipos de experimento e suas faixas, pedagogia). A
+autora (estrutura obrigatória, limites, os tipos de experimento e suas faixas, pedagogia). A
 mesma regra existe em forma de tipos em [`lab.types.ts`](lab.types.ts), e
 [`lab-validator.ts`](lab-validator.ts) é quem a aplica em tempo de execução. Se a spec e o validador
 divergirem, o validador é o que a página aceita, e a spec está velha.
@@ -64,7 +64,7 @@ antes de mexer em código.
 
 | O que você traz | O que acontece | Custo |
 | :--- | :--- | :--- |
-| **Módulo JSON** que usa só os seis tipos | o JSON vai para `modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
+| **Módulo JSON** que usa só os tipos registrados | o JSON vai para `modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
 | **Experimento novo** (um tipo que não existe) | vira um tipo no motor: matemática pura em `lab-math.ts`, spec, componente e um módulo que o use | médio, é código Angular |
 
 Um módulo que pede um `type` fora da lista é rejeitado na importação; o caminho para ele é o segundo
@@ -81,14 +81,19 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 | :--- | :--- |
 | `lab.types.ts` | o contrato v1 como tipos; `LAB_EXPERIMENT_TYPES` (a fronteira do que um módulo pode pedir), `LAB_EXPERIMENT_RANGES` (faixa e passo de cada tipo) e `LAB_LIMITS` |
 | `lab-validator.ts` | `validateLabModule` e `parseLabModule`: o único lugar que decide se um módulo entra. Usado na importação, no carregamento do store e no gate |
-| `lab-math.ts` | a aritmética dos experimentos, pura e sem DOM: H(p), autoinformação, polinômio, RLE e intervalo da busca binária |
+| `lab-math.ts` | a aritmética dos experimentos, pura e sem DOM: H(p), autoinformação, polinômio, RLE, intervalo da busca binária, círculo, ondas e mapa logístico |
 | `lab-store.ts` | `LabStore`: módulos importados e progresso, persistidos em `visualab-lab-v1`; `LAB_STORAGE_KEY` |
 | `lab-catalog.ts` | `BUNDLED_LAB_MODULES`, a lista dos módulos que vêm com o site |
-| `modules/natureza.json` | o módulo incluído: 6 lições sobre informação, bit, surpresa, entropia, redundância e log |
+| `modules/natureza.json` | o módulo inicial: 6 lições sobre informação, bit, surpresa, entropia, redundância e log |
+| `modules/natureza-das-funcoes.json` | 6 lições de pré-cálculo sobre funções polinomiais, domínio, imagem, crescimento, raízes e simetria |
+| `modules/matematica-dos-ciclos.json` | 6 lições sobre radianos, projeções, periodicidade e parâmetros de ondas |
+| `lab-cycle-visual.component.*` | visualização de círculo unitário sincronizado com seno/cosseno e comparação de ondas |
+| `modules/da-ordem-ao-caos.json` | 6 lições sobre iteração, pontos fixos, ciclos, bifurcações e sensibilidade |
+| `lab-logistic-visual.component.*` | diagrama em teia, trajetórias, bifurcação amostrada e comparação de condições iniciais |
 | `testing/funcoes-exemplo.json` | fixture de importação (módulo de funções). Não é incluído; é o arquivo que os specs importam |
 | `lab-hub.component.*` | `/experimentos`: um card por módulo (incluído ou importado), botão Importar, remover módulo importado |
 | `lab-lesson.component.*` | `/experimentos/:moduleId/:lessonId`: pergunta, intro, experimento, observe, fórmula, explicação, ponte, exercício e conexão; "Continuar" só libera depois do acerto |
-| `lab-experiment.component.*` | o experimento: um slider sobre os seis tipos, com o gráfico ou a visualização de cada um |
+| `lab-experiment.component.*` | o experimento: um slider sobre os tipos registrados, com o gráfico ou a visualização de cada um |
 | `MODULE_SPEC.md` | a especificação de autoria, para anexar num chat |
 | `PROMPT.md` | o prompt de autoria que acompanha a spec |
 | `lab-math.spec.ts`, `lab-validator.spec.ts`, `lab-content.spec.ts`, `lab-store.spec.ts`, `lab.routing.spec.ts` | o gate (ver a seção de gate) |
@@ -116,7 +121,7 @@ Todo texto de módulo é renderizado como **texto**, por interpolação do Angul
 `innerHTML`, não há `[innerHTML]` e não há `bypassSecurityTrust*` em `src/app/lab/`. Por isso um
 JSON importado não executa nada: uma `<script>` ou um `<img onerror>` dentro de `intro` aparece
 como os caracteres `<script>`, e só isso. A única coisa que um módulo pode pedir ao motor é um dos
-seis tipos da lista fechada.
+tipos da lista fechada.
 
 ## Gate
 
@@ -124,11 +129,11 @@ O que cada spec cobre:
 
 | Spec | O que cobre |
 | :--- | :--- |
-| `lab-math.spec.ts` | a aritmética: entropia (H(0,5) = 1, simetria, extremos), autoinformação (1 bit a cada metade), polinômio com coeficientes de grau crescente, mapeamento do slider para x ∈ [−5, 5], as 32 células do RLE e o intervalo da busca binária |
+| `lab-math.spec.ts` | a aritmética: entropia (H(0,5) = 1, simetria, extremos), autoinformação (1 bit a cada metade), polinômio com coeficientes de grau crescente, mapeamento do slider para x ∈ [−5, 5], as 32 células do RLE, o intervalo da busca binária, ângulos, parâmetros de ondas, órbitas e ciclos logísticos |
 | `lab-validator.spec.ts` | o contrato inteiro: cabeçalho, 1 a 100 lições com ID único, campos de texto, tipo de experimento desconhecido, faixa e inteiridade de `initial`, `coefficients` só no tipo function, 2 a 8 opções, `correct` como índice válido, JSON inválido e arquivo acima de 2 MB |
 | `lab-content.spec.ts` | todo módulo incluído passa por `validateLabModule`; os IDs incluídos são únicos; a fixture de funções é válida; e a fixture não colide com um ID incluído |
 | `lab-store.spec.ts` | estado inicial sem progresso; marcar lição como feita e persistir; importar, persistir e recusar ID repetido (inclusive o de um incluído); remover módulo com o progresso dele, nunca um incluído; descartar módulo corrompido; sobreviver a `localStorage` ilegível |
-| `lab.routing.spec.ts` | as duas rotas são lazy; o hub tem um card por módulo; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia |
+| `lab.routing.spec.ts` | as duas rotas são lazy; o hub tem um card por módulo; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia; a rotação e a frequência atualizam as visualizações e reiniciam o controle ao trocar de lição |
 
 O que o gate **não** cobre: se o conteúdo está bem explicado, se a pergunta da lição é boa, se o
 feedback do exercício é didático, e se a fórmula está correta além do que a validação de estrutura
@@ -154,7 +159,7 @@ em `~/Documentos/information-lab-prototipo/`, fora do repositório. Estas funç�
    `"type": "fourier"` é rejeitado na importação, com a lista dos tipos aceitos na mensagem. Para
    aceitar um tipo novo é preciso um componente, a entrada em `LAB_EXPERIMENT_TYPES`, a faixa em
    `LAB_EXPERIMENT_RANGES`, a validação em `lab-validator.ts` e o ramo em
-   `lab-experiment.component`. Os seis existentes ficam, e o armazenamento e o JSON v1 não mudam.
+   `lab-experiment.component`. Os tipos existentes ficam, e o armazenamento e o JSON v1 não mudam.
 2. **`initial` fora da faixa é rejeitado.** Essa regra é mais estrita que o protótipo, que deixava o
    navegador ajustar o slider em silêncio e mostrava ao aluno um número diferente do que o módulo
    pediu. Um `bits` com `initial: 7` ou um `surprise` com `initial: 0` não entram.
@@ -181,6 +186,9 @@ Decisão sem registro é opinião. Cada mudança de desenho da seção fica aqui
 | 2026-12-17 | **Validador mais estrito que o protótipo**: `initial` fora da faixa é rejeitado, em vez de o navegador ajustar o slider em silêncio. | "Armadilhas", item 2 |
 | 2026-12-17 | **`ideia/` removida do repositório.** O protótipo nunca tinha sido versionado. A cópia fica em `~/Documentos/information-lab-prototipo/` (sha256 de `index.html`: `2290bb96…`). | "Fora de escopo" |
 | 2026-12-17 | **Caixa de entrada e skill.** Criadas `lab-inbox/` (fora de `src/`, fora do bundle) e a skill `/portar-experimento`, em `.claude/skills/` na raiz do monorepo. | "Como trazer um experimento novo" |
+| 2026-12-17 | **Pré-cálculo: A natureza das funções.** Novo módulo autorado com 6 lições usando o tipo existente `function`, sem alteração no motor ou no contrato v1. | `modules/natureza-das-funcoes.json`, `lab-catalog.ts` |
+| 2026-12-17 | **Pré-cálculo: A matemática dos ciclos.** Novos tipos `unit-circle` e `wave`, com um slider por lição, e módulo autorado de 6 lições. Compatíveis com JSON v1; os tipos anteriores e a persistência não mudam. | `lab.types.ts`, `lab-math.ts`, `lab-cycle-visual.component.*`, `modules/matematica-dos-ciclos.json` |
+| 2026-12-17 | **Pré-cálculo: Da ordem ao caos.** Novos tipos `logistic-iteration` e `logistic-map` com vistas de trajetória, bifurcação e sensibilidade, módulo de 6 lições. Um slider por lição; amostras numéricas finitas. Compatíveis com JSON v1. | `lab.types.ts`, `lab-math.ts`, `lab-logistic-visual.component.*`, `modules/da-ordem-ao-caos.json` |
 
 ## Ideias para o futuro
 
@@ -193,7 +201,7 @@ Ideias, não compromisso: nenhuma está planejada. Cada uma diz por que importa.
 - **(c) Tema claro, como o da seção de Línguas.** Só se a leitura em tela clara fizer falta. Hoje a
   seção segue o tema escuro da plataforma.
 - **(d) Mais tipos de experimento.** Codificação de Huffman, ruído e correção de erro, lei de Zipf em
-  texto, derivada e inclinação sobre a curva de entropia, séries de Fourier, caos e mapa logístico,
+  texto, derivada e inclinação sobre a curva de entropia, séries de Fourier, expoentes de Lyapunov,
   geometria (transformações, projeção). Cada um é um tipo novo no motor, e é o que tira um módulo do
   caso de JSON puro.
 - **(e) Ponte com a seção de Línguas.** Medir entropia e frequência de caracteres em um texto de

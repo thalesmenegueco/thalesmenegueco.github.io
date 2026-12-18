@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  --main: var(--color-study-teal);
+  --accent: var(--color-accent-warm);
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+
+  > div {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.12rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-inline: auto;
+  color: var(--color-text-muted);
+}
+
+.cob-plot { max-width: 400px; }
+
+.grid { stroke: currentColor; opacity: 0.18; }
+.axis { stroke: currentColor; fill: none; opacity: 0.65; }
+.tick { fill: currentColor; font-size: 11px; }
+.curve, .other-curve, .trail, .reference, .bifurcation-samples, .cursor { fill: none; }
+.curve { stroke: var(--main); stroke-width: 1.8; }
+.other-curve { stroke: var(--accent); stroke-width: 1.7; stroke-dasharray: 4 3; }
+.trail { stroke: var(--accent); stroke-width: 1.5; opacity: 0.9; }
+.reference { stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 4 3; opacity: 0.65; }
+.bifurcation-samples { stroke: var(--main); stroke-width: 0.85; stroke-linecap: round; opacity: 0.85; }
+.cursor { stroke: var(--accent); stroke-dasharray: 4 3; }
+.selected { fill: var(--accent); }
+.orbit-dot { fill: var(--main); }
+.main-color { color: var(--main); }
+.accent-color { color: var(--accent); }
+
+.plot-label {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.tail-label { margin-top: 12px; }
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+
+  span { display: inline-flex; align-items: center; gap: 6px; }
+  i {
+    display: inline-block;
+    width: 18px;
+    border-top: 2px solid currentColor;
+    &.dashed { border-top-style: dashed; }
+  }
+}
+
+.note {
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

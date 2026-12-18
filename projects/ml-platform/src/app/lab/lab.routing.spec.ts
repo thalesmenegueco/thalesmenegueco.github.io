@@ -82,6 +82,57 @@ describe('lab routing and lesson flow', () => {
     expect(TestBed.inject(Router).url).toBe(lessonUrl(1));
   });
 
+  it('syncs circle projections with the slider and resets it when entering a wave lesson', async () => {
+    const harness = await RouterTestingHarness.create('/experimentos/matematica-dos-ciclos/medindo-rotacoes');
+    const el = harness.routeNativeElement as HTMLElement;
+    const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+    expect(slider.max).toBe('720');
+    expect(el.querySelector('.circle-plot')).toBeTruthy();
+    slider.value = '90';
+    slider.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(el.querySelector('.sine-text strong')?.textContent).toBe('1');
+    expect(el.querySelector('.cosine-text strong')?.textContent).toBe('0');
+
+    await harness.navigateByUrl('/experimentos/matematica-dos-ciclos/frequencia-e-periodo', LabLessonComponent);
+    const waveEl = harness.routeNativeElement as HTMLElement;
+    const waveSlider = waveEl.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+    expect(waveSlider.value).toBe('25');
+    expect(waveEl.querySelector('.parameter-plot')).toBeTruthy();
+    expect(waveEl.querySelector('.circle-plot')).toBeNull();
+    waveSlider.value = '75';
+    waveSlider.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(waveEl.querySelector('.readouts')?.textContent).toContain('2 Hz');
+    expect(waveEl.querySelector('.readouts')?.textContent).toContain('0,5 s');
+  });
+
+  it('changes the logistic iteration and parameter views through the slider', async () => {
+    const harness = await RouterTestingHarness.create('/experimentos/da-ordem-ao-caos/iteracao');
+    const el = harness.routeNativeElement as HTMLElement;
+    const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+    expect(slider.max).toBe('60');
+    expect(el.querySelector('.cob-plot')).toBeTruthy();
+    slider.value = '0';
+    slider.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(el.querySelector('.readouts')?.textContent).toContain('0,4645');
+
+    await harness.navigateByUrl('/experimentos/da-ordem-ao-caos/sensibilidade', LabLessonComponent);
+    const next = harness.routeNativeElement as HTMLElement;
+    const parameter = next.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+    expect(parameter.value).toBe('390');
+    expect(next.querySelector('.other-curve')).toBeTruthy();
+    expect(next.querySelector('.readouts')?.textContent).toContain('15');
+    parameter.value = '280';
+    parameter.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(next.querySelector('.readouts')?.textContent).toContain('Não ocorreu');
+
+    await harness.navigateByUrl('/experimentos/da-ordem-ao-caos/bifurcacoes', LabLessonComponent);
+    expect(harness.routeNativeElement?.querySelector('.bifurcation-samples')?.getAttribute('d')).toBeTruthy();
+  });
+
   it('says so for an unknown module instead of rendering a blank page', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/experimentos/nao-existe/x', LabLessonComponent);

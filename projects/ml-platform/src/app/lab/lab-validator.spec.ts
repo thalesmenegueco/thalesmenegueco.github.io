@@ -73,6 +73,32 @@ describe('validateLabModule', () => {
     expect(() => validateLabModule(withExperiment({ type: 'surprise', label: 'x', initial: 12.5 }))).not.toThrow();
   });
 
+  it('validates the circle angle and the wave slider and parameter', () => {
+    const withExperiment = (experiment: unknown) => module({ lessons: [lesson({ experiment })] });
+    expect(() => validateLabModule(withExperiment({ type: 'unit-circle', label: 'x', initial: 720 }))).not.toThrow();
+    rejects(withExperiment({ type: 'unit-circle', label: 'x', initial: 721 }), 'entre 0 e 720');
+    rejects(withExperiment({ type: 'unit-circle', label: 'x', initial: 12.5 }), 'inteiro');
+    for (const waveParameter of ['amplitude', 'frequency', 'phase']) {
+      expect(() => validateLabModule(withExperiment({ type: 'wave', label: 'x', initial: 25, waveParameter }))).not.toThrow();
+    }
+    rejects(withExperiment({ type: 'wave', label: 'x', initial: 25 }), 'waveParameter');
+    rejects(withExperiment({ type: 'wave', label: 'x', initial: 25, waveParameter: 'time' }), 'waveParameter');
+    rejects(withExperiment({ type: 'wave', label: 'x', initial: 101, waveParameter: 'phase' }), 'entre 0 e 100');
+  });
+
+  it('validates logistic iteration counts, parameter positions and views', () => {
+    const withExperiment = (experiment: unknown) => module({ lessons: [lesson({ experiment })] });
+    expect(() => validateLabModule(withExperiment({ type: 'logistic-iteration', label: 'x', initial: 0 }))).not.toThrow();
+    rejects(withExperiment({ type: 'logistic-iteration', label: 'x', initial: 61 }), 'entre 0 e 60');
+    rejects(withExperiment({ type: 'logistic-iteration', label: 'x', initial: 0.5 }), 'inteiro');
+    for (const logisticView of ['orbit', 'bifurcation', 'sensitivity']) {
+      expect(() => validateLabModule(withExperiment({ type: 'logistic-map', label: 'x', initial: 390, logisticView }))).not.toThrow();
+    }
+    rejects(withExperiment({ type: 'logistic-map', label: 'x', initial: 390 }), 'logisticView');
+    rejects(withExperiment({ type: 'logistic-map', label: 'x', initial: 390, logisticView: 'other' }), 'logisticView');
+    rejects(withExperiment({ type: 'logistic-map', label: 'x', initial: 401, logisticView: 'orbit' }), 'entre 100 e 400');
+  });
+
   it('checks polynomial coefficients only for the function experiment', () => {
     const fn = (coefficients: unknown) =>
       module({ lessons: [lesson({ experiment: { type: 'function', label: 'x', initial: 50, coefficients } })] });

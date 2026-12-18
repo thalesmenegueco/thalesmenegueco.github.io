@@ -17,9 +17,19 @@ export const LAB_EXPERIMENT_TYPES = [
   'rle',
   'log',
   'function',
+  'unit-circle',
+  'wave',
+  'logistic-iteration',
+  'logistic-map',
 ] as const;
 
 export type LabExperimentType = (typeof LAB_EXPERIMENT_TYPES)[number];
+
+export const LAB_WAVE_PARAMETERS = ['amplitude', 'frequency', 'phase'] as const;
+export type LabWaveParameter = (typeof LAB_WAVE_PARAMETERS)[number];
+
+export const LAB_LOGISTIC_VIEWS = ['orbit', 'bifurcation', 'sensitivity'] as const;
+export type LabLogisticView = (typeof LAB_LOGISTIC_VIEWS)[number];
 
 export interface LabExperiment {
   type: LabExperimentType;
@@ -28,6 +38,10 @@ export interface LabExperiment {
   initial: number;
   /** Polynomial coefficients, lowest degree first. Only for `type: 'function'`. */
   coefficients?: number[];
+  /** Which single parameter the wave slider varies. Required for type 'wave'. */
+  waveParameter?: LabWaveParameter;
+  /** Which visualization accompanies the parameter slider. Required for logistic-map. */
+  logisticView?: LabLogisticView;
 }
 
 export interface LabQuiz {
@@ -82,4 +96,8 @@ export const LAB_EXPERIMENT_RANGES: Record<
   rle: { min: 1, max: 16, step: 1, integer: true },
   log: { min: 1, max: 10, step: 1, integer: true },
   function: { min: 0, max: 100, step: 1, integer: false },
+  'unit-circle': { min: 0, max: 720, step: 1, integer: true },
+  wave: { min: 0, max: 100, step: 1, integer: true },
+  'logistic-iteration': { min: 0, max: 60, step: 1, integer: true },
+  'logistic-map': { min: 100, max: 400, step: 1, integer: true },
 };

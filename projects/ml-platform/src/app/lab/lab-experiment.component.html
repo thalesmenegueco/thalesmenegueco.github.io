@@ -8,6 +8,7 @@
     [max]="range().max"
     [step]="range().step"
     [value]="value()"
+    [attr.aria-valuetext]="label()"
     (input)="onSlide($event)"
   />
 
@@ -77,6 +78,22 @@
         <text x="340" y="192" class="tick">10</text>
         <text x="35" y="15" class="tick">N = 2ᵇ</text>
       </svg>
+    }
+
+    @case ('logistic-iteration') {
+      <app-lab-logistic-visual mode="iteration" [position]="value()" />
+    }
+
+    @case ('logistic-map') {
+      <app-lab-logistic-visual [mode]="experiment().logisticView ?? 'orbit'" [position]="value()" />
+    }
+
+    @case ('unit-circle') {
+      <app-lab-cycle-visual mode="unit-circle" [position]="value()" />
+    }
+
+    @case ('wave') {
+      <app-lab-cycle-visual mode="wave" [position]="value()" [parameter]="experiment().waveParameter ?? 'amplitude'" />
     }
 
     @case ('function') {

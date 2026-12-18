@@ -2,8 +2,12 @@ import {
   LAB_EXPERIMENT_RANGES,
   LAB_EXPERIMENT_TYPES,
   LAB_LIMITS,
+  LAB_WAVE_PARAMETERS,
+  LAB_LOGISTIC_VIEWS,
   type LabExperimentType,
   type LabModule,
+  type LabWaveParameter,
+  type LabLogisticView,
 } from './lab.types';
 
 /** A module that breaks the v1 contract. The message is shown to the student. */
@@ -125,6 +129,20 @@ function validateExperiment(lessonId: string, experiment: unknown): void {
       where,
       `"initial" de "${type}" deve ${range.integer ? 'ser inteiro ' : ''}ficar entre ${range.min} e ${range.max}.`,
     );
+  }
+
+  if (
+    type === 'wave' &&
+    !LAB_WAVE_PARAMETERS.includes(experiment['waveParameter'] as LabWaveParameter)
+  ) {
+    fail(where, `"waveParameter" de "wave" deve ser: ${LAB_WAVE_PARAMETERS.join(', ')}.`);
+  }
+
+  if (
+    type === 'logistic-map' &&
+    !LAB_LOGISTIC_VIEWS.includes(experiment['logisticView'] as LabLogisticView)
+  ) {
+    fail(where, `"logisticView" de "logistic-map" deve ser: ${LAB_LOGISTIC_VIEWS.join(', ')}.`);
   }
 
   if (type !== 'function') {

@@ -1,4 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
+import { LabCycleVisualComponent } from './lab-cycle-visual.component';
+import { LabLogisticVisualComponent } from './lab-logistic-visual.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,9 +13,11 @@ import {
   bitsInterval,
   evaluatePolynomial,
   functionX,
+  logisticParameter,
   rleSequence,
   runLengths,
   selfInformation,
+  waveParameters,
 } from './lab-math';
 import {
   LAB_EXPERIMENT_RANGES,
@@ -36,13 +40,13 @@ const formatBits = (n: number) =>
   n.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
 /**
- * The six experiment kinds behind one slider. The component is a pure view of
+ * The experiment kinds behind one slider. The component is a pure view of
  * `experiment()`: changing the input (a new lesson) resets every piece of local
  * state through `linkedSignal`, so there is nothing to clean up by hand.
  */
 @Component({
   selector: 'app-lab-experiment',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent],
   templateUrl: './lab-experiment.component.html',
   styleUrl: './lab-experiment.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -90,6 +94,22 @@ export class LabExperimentComponent {
         return `Expoente: ${v}`;
       case 'bits':
         return `Bits: ${v}`;
+      case 'logistic-iteration':
+        return `Iterações: ${v}`;
+      case 'logistic-map':
+        return `Parâmetro r: ${logisticParameter(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      case 'unit-circle':
+        return `Ângulo: ${v}°`;
+      case 'wave': {
+        const mode = this.experiment().waveParameter ?? 'amplitude';
+        const wave = waveParameters(v, mode);
+        const format = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+        switch (mode) {
+          case 'amplitude': return `Amplitude: ${format(wave.amplitude)}`;
+          case 'frequency': return `Frequência: ${format(wave.frequency)} Hz`;
+          case 'phase': return `Fase: ${format(wave.phaseDegrees)}°`;
+        }
+      }
       case 'function':
         return `x = ${functionX(v).toFixed(1)}`;
       default:

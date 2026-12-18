@@ -15,7 +15,7 @@ Dois casos, e a diferença importa:
 
 | O que você traz | O que acontece | Custo |
 | :--- | :--- | :--- |
-| Um **módulo** em JSON v1 que usa só os seis tipos de experimento | o JSON vai para `src/app/lab/modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
+| Um **módulo** em JSON v1 que usa só os tipos de experimento registrados | o JSON vai para `src/app/lab/modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
 | Um **experimento novo** (simulação, gráfico, visualização) | vira um tipo novo no motor: matemática pura + spec + componente + um módulo que o use | médio, é código Angular |
 
 Para gerar um módulo em JSON num chat novo, anexe

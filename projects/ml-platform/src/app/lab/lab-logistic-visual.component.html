@@ -1,0 +1,112 @@
+@if (mode() === 'iteration') {
+  <div class="readouts" aria-live="polite">
+    <div><span>r (fixo)</span><strong>{{ format(r(), 2) }}</strong></div>
+    <div><span>Estado inicial</span><strong>{{ format(seed) }}</strong></div>
+    <div><span>Estado xₙ</span><strong>{{ format(iterationValue()) }}</strong></div>
+    <div><span>Próximo estado</span><strong>{{ format(nextValue()) }}</strong></div>
+  </div>
+  <svg class="cob-plot" viewBox="0 0 292 280" role="img" aria-label="Diagrama em teia: parábola logística, diagonal e caminho de iteração">
+    @for (tick of cobTicks; track tick.value) {
+      <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="12" y2="244" class="grid" />
+      <line x1="34" x2="266" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+      <text [attr.x]="tick.x" y="261" class="tick" text-anchor="middle">{{ format(tick.value, 2) }}</text>
+      <text x="26" [attr.y]="tick.y + 4" class="tick" text-anchor="end">{{ format(tick.value, 2) }}</text>
+    }
+    <path d="M34 12V244H266" class="axis" />
+    <path d="M34 244L266 12" class="reference" />
+    <polyline [attr.points]="cobCurve" class="curve" />
+    <polyline [attr.points]="cobweb()" class="trail" />
+    <circle [attr.cx]="cobMarker().x" [attr.cy]="cobMarker().y" r="3.5" class="selected" />
+    <text x="280" y="261" class="tick">x</text>
+    <text x="17" y="9" class="tick">f(x)</text>
+  </svg>
+  <div class="legend">
+    <span class="main-color"><i></i> Regra f(x)</span>
+    <span><i class="dashed"></i> Diagonal y = x</span>
+    <span class="accent-color"><i></i> Iterações</span>
+  </div>
+} @else {
+  @if (mode() === 'sensitivity') {
+    <div class="readouts" aria-live="polite">
+      <div><span>Estado inicial A</span><strong>{{ format(seed, 5) }}</strong></div>
+      <div><span>Estado inicial B</span><strong>{{ format(nearSeed, 5) }}</strong></div>
+      <div><span>Diferença após {{ steps }} passos</span><strong>{{ differenceText() }}</strong></div>
+      <div><span>Primeiro passo com diferença ≥ 0,1</span><strong>{{ separation() ?? 'Não ocorreu' }}</strong></div>
+    </div>
+    <div class="plot-label">Duas trajetórias, mesma regra</div>
+    <svg viewBox="0 0 375 196" role="img" aria-label="Comparação de duas trajetórias com condições iniciais próximas">
+      @for (tick of yTicks; track tick.value) {
+        <line x1="34" x2="356" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+        <text x="26" [attr.y]="tick.y + 4" class="tick" text-anchor="end">{{ format(tick.value, 2) }}</text>
+      }
+      @for (tick of orbitTicks; track tick.n) {
+        <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="26" y2="170" class="grid" />
+        <text [attr.x]="tick.x" y="186" text-anchor="middle" class="tick">{{ tick.n }}</text>
+      }
+      <path d="M34 26V170H356" class="axis" />
+      <polyline [attr.points]="orbitPoints()" class="curve" />
+      <polyline [attr.points]="nearPoints()" class="other-curve" />
+    </svg>
+    <div class="legend">
+      <span class="main-color"><i></i> Trajetória A</span>
+      <span class="accent-color"><i class="dashed"></i> Trajetória B</span>
+    </div>
+  } @else if (mode() === 'bifurcation') {
+    <div class="plot-label">Estados amostrados após {{ burnIn }} iterações</div>
+    <svg viewBox="0 0 375 202" role="img" aria-label="Diagrama de bifurcação amostrado, com parâmetro selecionado">
+      @for (tick of yTicks; track tick.value) {
+        <line x1="34" x2="356" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+        <text x="26" [attr.y]="tick.y + 4" class="tick" text-anchor="end">{{ format(tick.value, 2) }}</text>
+      }
+      @for (tick of parameterTicks; track tick.r) {
+        <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="26" y2="170" class="grid" />
+        <text [attr.x]="tick.x" y="186" class="tick" text-anchor="middle">{{ tick.r }}</text>
+      }
+      <path d="M34 26V170H356" class="axis" />
+      <path [attr.d]="bifurcation()" class="bifurcation-samples" />
+      <line [attr.x1]="parameterX()" [attr.x2]="parameterX()" y1="20" y2="170" class="cursor" />
+      @for (y of selectedTailY(); track y) {
+        <circle [attr.cx]="parameterX()" [attr.cy]="y" r="2" class="selected" />
+      }
+      <text x="365" y="186" class="tick">r</text>
+    </svg>
+    <div class="legend">
+      <span class="main-color"><i></i> Amostras</span>
+      <span class="accent-color"><i></i> r selecionado: {{ format(r(), 2) }}</span>
+    </div>
+    <p class="note">Cada coluna contém {{ tailSize }} estados de uma mesma trajetória, após descartar os primeiros {{ burnIn }} passos. O retrato é numérico e aproximado.</p>
+  } @else {
+    <div class="plot-label">Primeiras {{ steps }} iterações · x₀ = {{ format(seed) }}</div>
+    <svg viewBox="0 0 375 196" role="img" aria-label="Evolução inicial dos estados do mapa logístico">
+      @for (tick of yTicks; track tick.value) {
+        <line x1="34" x2="356" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+        <text x="26" [attr.y]="tick.y + 4" class="tick" text-anchor="end">{{ format(tick.value, 2) }}</text>
+      }
+      @for (tick of orbitTicks; track tick.n) {
+        <line [attr.x1]="tick.x" [attr.x2]="tick.x" y1="26" y2="170" class="grid" />
+        <text [attr.x]="tick.x" y="186" text-anchor="middle" class="tick">{{ tick.n }}</text>
+      }
+      <path d="M34 26V170H356" class="axis" />
+      <polyline [attr.points]="orbitPoints()" class="curve" />
+    </svg>
+  }
+
+  @if (mode() !== 'sensitivity') {
+    <div class="plot-label tail-label">Após {{ burnIn }} iterações · {{ tailSize }} estados seguintes</div>
+    <svg viewBox="0 0 375 196" role="img" aria-label="Sequência de estados após descartar o início da trajetória">
+      @for (tick of yTicks; track tick.value) {
+        <line x1="34" x2="356" [attr.y1]="tick.y" [attr.y2]="tick.y" class="grid" />
+        <text x="26" [attr.y]="tick.y + 4" text-anchor="end" class="tick">{{ format(tick.value, 2) }}</text>
+      }
+      @for (tick of tailTicks; track tick.n) {
+        <text [attr.x]="tick.x" y="186" text-anchor="middle" class="tick">{{ tick.n }}</text>
+      }
+      <path d="M34 26V170H356" class="axis" />
+      <polyline [attr.points]="tailPoints()" class="curve" />
+      @for (p of tailMarkers(); track $index) {
+        <circle [attr.cx]="p.x" [attr.cy]="p.y" r="1.8" class="orbit-dot" />
+      }
+    </svg>
+    <p class="note" aria-live="polite">Últimos 4 estados: {{ tailSummary() }}</p>
+  }
+}

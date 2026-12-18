@@ -1,5 +1,8 @@
 import type { LabModule } from './lab.types';
+import daOrdemAoCaos from './modules/da-ordem-ao-caos.json';
+import matematicaDosCiclos from './modules/matematica-dos-ciclos.json';
 import natureza from './modules/natureza.json';
+import naturezaDasFuncoes from './modules/natureza-das-funcoes.json';
 
 /**
  * The modules that ship with the site, one JSON file each in `./modules/`.
@@ -12,4 +15,7 @@ import natureza from './modules/natureza.json';
  */
 export const BUNDLED_LAB_MODULES: readonly LabModule[] = [
   natureza as unknown as LabModule,
+  naturezaDasFuncoes as unknown as LabModule,
+  matematicaDosCiclos as unknown as LabModule,
+  daOrdemAoCaos as unknown as LabModule,
 ];

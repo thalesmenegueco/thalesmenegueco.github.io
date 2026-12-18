@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "matematica-dos-ciclos",
+  "title": "A matemática dos ciclos",
+  "description": "Do círculo unitário às ondas: explore radianos, seno, cosseno, periodicidade, amplitude, frequência e fase.",
+  "lessons": [
+    {
+      "id": "medindo-rotacoes",
+      "title": "Como medir uma volta?",
+      "question": "O que a distância percorrida por um ponto em um círculo tem a ver com o ângulo de rotação?",
+      "intro": "Imagine um ponto percorrendo a borda de um círculo de raio 1, no sentido anti-horário. Ele parte da extremidade direita do círculo. Podemos medir a rotação em graus ou pela distância percorrida ao longo da borda, dividida pelo raio.",
+      "experiment": {
+        "type": "unit-circle",
+        "label": "Percorra o círculo",
+        "initial": 0
+      },
+      "observe": "Mova o ponto até 90°, 180° e 360°. Compare a medida em radianos e a quantidade de voltas. O que acontece ao chegar a 720°?",
+      "formula": "θ (rad) = θ (graus) × π/180; 360° = 2π rad",
+      "explain": "Um radiano corresponde ao ângulo central de um arco cujo comprimento é igual ao raio. Uma volta percorre uma circunferência de comprimento 2π vezes o raio. Portanto, uma volta mede 2π radianos, qualquer que seja o raio. Os valores decimais exibidos são aproximados.",
+      "bridge": "π é a razão entre a circunferência e o diâmetro de um círculo. Em análise de sinais, radianos são convenientes para expressar o progresso de um ciclo.",
+      "quiz": {
+        "question": "Quantos radianos correspondem a meia volta (180°)?",
+        "options": ["π/2", "π", "2π"],
+        "correct": 1,
+        "feedback": "Meia volta percorre metade da circunferência: π vezes o raio. Dividindo pelo raio, obtemos π radianos."
+      },
+      "connection": "Agora que sabemos medir a rotação, investigaremos como a posição do ponto produz duas funções."
+    },
+    {
+      "id": "projecoes",
+      "title": "Duas ondas nascem de um círculo",
+      "question": "Como uma rotação pode produzir dois movimentos de ida e volta?",
+      "intro": "Acompanhe o ponto girando. Imagine sua sombra projetada sobre o eixo horizontal e outra sobre o eixo vertical. Enquanto o ponto percorre o círculo, as duas sombras avançam e recuam em ritmos parecidos, mas não atingem seus extremos juntas.",
+      "experiment": {
+        "type": "unit-circle",
+        "label": "Acompanhe as projeções horizontal e vertical",
+        "initial": 45
+      },
+      "observe": "Compare o seno (projeção vertical) e o cosseno (projeção horizontal) em 0°, 90°, 180° e 270°. Quando um vale 1, quanto vale o outro? Examine os marcadores correspondentes nas curvas.",
+      "formula": "P(θ) = (cos θ, sen θ); sen² θ + cos² θ = 1",
+      "explain": "No círculo de raio 1, o cosseno é a coordenada horizontal e o seno é a coordenada vertical. Ambos variam de −1 a 1. A soma dos quadrados das coordenadas é 1 porque o ponto permanece a uma unidade de distância da origem.",
+      "bridge": "Pelo teorema de Pitágoras, o quadrado da distância à origem é a soma dos quadrados das coordenadas. Seno e cosseno também servem para decompor movimentos e representar sinais periódicos.",
+      "quiz": {
+        "question": "Quais são o seno e o cosseno em 90°?",
+        "options": ["Seno = 0; cosseno = 1", "Seno = −1; cosseno = 0", "Seno = 1; cosseno = 0"],
+        "correct": 2,
+        "feedback": "Aos 90°, o ponto está no topo do círculo: sua coordenada vertical é 1 e a horizontal é 0."
+      },
+      "connection": "Ao continuar girando, o ponto retorna a posições já visitadas. O que isso revela sobre as curvas?"
+    },
+    {
+      "id": "periodicidade",
+      "title": "Quando uma curva volta a se repetir",
+      "question": "É possível prever toda uma onda observando apenas um ciclo?",
+      "intro": "Depois de completar uma volta, o ponto retorna à mesma posição do círculo. A rotação pode continuar indefinidamente, mas a posição e suas duas projeções repetem um padrão.",
+      "experiment": {
+        "type": "unit-circle",
+        "label": "Compare a primeira volta com a segunda",
+        "initial": 30
+      },
+      "observe": "Compare os valores do seno e do cosseno em 30° e 390°. Faça o mesmo em 90° e 450°. Observe como as curvas se repetem a cada 360°.",
+      "formula": "sen(θ + 2π) = sen θ; cos(θ + 2π) = cos θ",
+      "explain": "Uma função periódica se repete após um intervalo positivo fixo. Seno e cosseno têm período fundamental de 2π radianos (360°). No gráfico, mostramos duas voltas; matematicamente, o padrão continua para ângulos reais positivos e negativos.",
+      "bridge": "Saber que um sinal é exatamente periódico permite representar muitos ciclos a partir de um único ciclo e de sua duração. Isso explora a repetição da estrutura, não uma medida direta da entropia de Shannon.",
+      "quiz": {
+        "question": "Em qual ângulo o ponto volta à mesma posição de 60° após uma volta completa?",
+        "options": ["420°", "120°", "360°"],
+        "correct": 0,
+        "feedback": "Somamos uma volta inteira, 360°, ao ângulo inicial: 60° + 360° = 420°."
+      },
+      "connection": "Até aqui as ondas tinham a mesma forma e altura. Vamos investigar o que acontece quando mudamos apenas a escala vertical."
+    },
+    {
+      "id": "amplitude",
+      "title": "A altura de uma onda",
+      "question": "Uma onda pode ficar mais alta sem completar seus ciclos mais rapidamente?",
+      "intro": "Compare uma onda de referência com outra que pode ser esticada ou comprimida verticalmente. A posição dos picos no tempo permanece igual, mas sua distância à linha central muda.",
+      "experiment": {
+        "type": "wave",
+        "waveParameter": "amplitude",
+        "label": "Altere somente a altura da onda",
+        "initial": 25
+      },
+      "observe": "Ajuste a amplitude para 0,5, 1 e 2. Compare os valores dos picos e vales com a referência. O período indicado se altera?",
+      "formula": "s(t) = A sen(2πt); amplitude = A",
+      "explain": "A amplitude positiva A é a distância máxima à linha central, que aqui vale zero. O sinal varia entre −A e A. O tempo t é medido em segundos; a frequência permanece 1 Hz, isto é, um ciclo por segundo. A saída usa unidades arbitrárias.",
+      "bridge": "Em um sinal de áudio, por exemplo, aumentar a amplitude da pressão acústica geralmente aumenta o nível sonoro, sem alterar a frequência da onda ideal. A amplitude não é a mesma coisa que a percepção de volume.",
+      "quiz": {
+        "question": "Qual é a diferença entre o valor máximo e o mínimo de uma onda centrada em zero com amplitude 2?",
+        "options": ["2 unidades", "4 unidades", "1 unidade"],
+        "correct": 1,
+        "feedback": "O máximo é 2 e o mínimo é −2. A diferença pico a pico é 2 − (−2) = 4."
+      },
+      "connection": "A amplitude controla a escala vertical. Vamos modificar a quantidade de ciclos sem alterar a escala vertical."
+    },
+    {
+      "id": "frequencia-e-periodo",
+      "title": "Quantos ciclos cabem em um segundo?",
+      "question": "O que acontece com a duração de cada ciclo quando aumentamos a frequência?",
+      "intro": "Duas ondas podem ter a mesma altura e, ainda assim, oscilar em velocidades diferentes. Observe quantas repetições completas cada uma produz durante os quatro segundos mostrados.",
+      "experiment": {
+        "type": "wave",
+        "waveParameter": "frequency",
+        "label": "Acelere ou desacelere as oscilações",
+        "initial": 25
+      },
+      "observe": "Compare as frequências 0,5 Hz, 1 Hz e 2 Hz. Conte os ciclos completos entre 0 e 4 segundos. O que acontece com o período e com a amplitude?",
+      "formula": "s(t) = sen(2πft); T = 1/f",
+      "explain": "A frequência positiva f informa quantos ciclos ocorrem por segundo, medida em hertz (Hz). O período T informa quantos segundos dura um ciclo. Quando a frequência dobra, o período cai pela metade. A amplitude permanece 1.",
+      "bridge": "Multiplicar o tempo por 2πf transforma segundos em um ângulo de rotação em radianos. Ao estudar sinais, a frequência ajuda a distinguir componentes que oscilam mais devagar ou mais depressa.",
+      "quiz": {
+        "question": "Qual é o período de uma onda com frequência de 2 Hz?",
+        "options": ["2 segundos", "4 segundos", "0,5 segundo"],
+        "correct": 2,
+        "feedback": "Dois ciclos por segundo significam que cada ciclo dura 1/2 segundo."
+      },
+      "connection": "Mesmo com amplitude e frequência iguais, duas ondas podem estar em etapas diferentes do mesmo ciclo."
+    },
+    {
+      "id": "fase",
+      "title": "O mesmo ciclo, em outro instante",
+      "question": "Como duas ondas iguais podem atingir seus picos em momentos diferentes?",
+      "intro": "Imagine dois pontos girando à mesma velocidade, mas um começa adiantado em relação ao outro. Suas projeções verticais geram ondas de mesma altura e duração, porém deslocadas no tempo.",
+      "experiment": {
+        "type": "wave",
+        "waveParameter": "phase",
+        "label": "Adiante a onda em relação à referência",
+        "initial": 0
+      },
+      "observe": "Ajuste a fase para 90° e 180°. Compare a saída em t = 0 e a posição dos picos com a referência. Volte a 360°: o que acontece? A amplitude ou a frequência mudou?",
+      "formula": "s(t) = A sen(2πft + φ)",
+      "explain": "A é a amplitude, f é a frequência em Hz e φ é a fase inicial em radianos na fórmula. O controle exibe a fase em graus e o motor faz a conversão. Com frequência de 1 Hz, uma fase positiva de 90° (π/2 rad) adianta o sinal em um quarto de segundo. Uma fase de 360° recupera a onda original.",
+      "bridge": "A fase ajuda a descrever como componentes de um sinal estão alinhadas. Quando ondas se somam, seus alinhamentos influenciam o resultado: esta é uma ponte para superposição e séries de Fourier.",
+      "quiz": {
+        "question": "Qual é o valor da onda em t = 0 s quando a amplitude é 1 e a fase é 90°?",
+        "options": ["1", "0", "−1"],
+        "correct": 0,
+        "feedback": "Com t = 0, a saída vale sen(π/2) = 1. A onda começa no pico, sem mudar amplitude nem frequência."
+      },
+      "connection": "Você relacionou rotações e ondas e descobriu como três parâmetros modificam uma oscilação. Uma extensão futura é combinar ondas para investigar sinais mais complexos."
+    }
+  ]
+}

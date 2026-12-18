@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "id": "natureza-das-funcoes",
+  "title": "A natureza das funções",
+  "description": "Explore como entradas se transformam em saídas, o que as curvas revelam e como diferentes regras produzem diferentes formas.",
+  "lessons": [
+    {
+      "id": "entrada-e-saida",
+      "title": "Uma entrada, uma saída",
+      "question": "Se você conhece a entrada de uma máquina, consegue prever a sua saída?",
+      "intro": "Imagine uma máquina de números que sempre aplica a mesma regra. Você escolhe um número, e ela devolve outro. Ainda não precisamos conhecer a regra: podemos investigá-la testando entradas e observando as saídas.",
+      "experiment": {
+        "type": "function",
+        "label": "Investigue a máquina de números",
+        "initial": 50,
+        "coefficients": [1, 2]
+      },
+      "observe": "Experimente x = 0, 1, 2 e −1. Que valores a máquina devolve? Volte a uma entrada já testada: a saída muda? Tente descobrir a regra.",
+      "formula": "f(x) = 2x + 1",
+      "explain": "x é a entrada e f(x) é a saída. Uma função associa cada entrada de seu domínio a exatamente uma saída. Aqui a máquina multiplica a entrada por dois e soma um. Os números não têm unidade física neste modelo.",
+      "bridge": "O par (x, f(x)) indica um ponto do gráfico: a posição horizontal representa a entrada e a vertical representa a saída. Em ciência da informação, uma regra determinística também pode transformar dados de entrada em novos dados.",
+      "quiz": {
+        "question": "Qual é a saída da máquina quando x = −2?",
+        "options": ["−5", "−3", "3"],
+        "correct": 1,
+        "feedback": "Dobrando −2 e somando um, temos −4 + 1 = −3. Confira colocando x em −2."
+      },
+      "connection": "Conhecer a regra não basta: precisamos saber quais entradas são permitidas e quais saídas podemos obter."
+    },
+    {
+      "id": "dominio-e-imagem",
+      "title": "O que pode entrar e sair?",
+      "question": "Se a máquina aceita números negativos, ela também precisa produzir números negativos?",
+      "intro": "Agora a máquina usa outra regra. O controle permite escolher entradas entre −5 e 5. Investigue se todas as saídas nesse mesmo intervalo são possíveis ou se a máquina tem um comportamento diferente.",
+      "experiment": {
+        "type": "function",
+        "label": "Procure as menores e maiores saídas",
+        "initial": 30,
+        "coefficients": [0, 0, 1]
+      },
+      "observe": "Passe de x = −5 até x = 5, incluindo zero. Qual é a menor saída? Qual é a maior? Você consegue obter uma saída negativa?",
+      "formula": "f(x) = x²; D = [−5, 5]; Im(f) = [0, 25]",
+      "explain": "Domínio é o conjunto de entradas admitidas; imagem é o conjunto das saídas que a função realmente alcança. Considerando todas as entradas reais de −5 a 5, o quadrado assume valores de 0 a 25. O slider mostra amostras de 0,1 em 0,1. A expressão x², sem essa restrição, também existe fora do intervalo.",
+      "bridge": "Os colchetes indicam que os extremos pertencem ao intervalo. Se uma transformação de dados usa o quadrado de cada entrada, o resultado deixa de registrar o sinal original: −2 e 2 geram a mesma saída.",
+      "quiz": {
+        "question": "Qual das saídas abaixo é impossível para essa função?",
+        "options": ["9", "0", "−4"],
+        "correct": 2,
+        "feedback": "O quadrado de qualquer número real é maior ou igual a zero. Já 9 e 0 podem ser obtidos com entradas do intervalo."
+      },
+      "connection": "A imagem revela os valores possíveis; a inclinação do gráfico revela como esses valores mudam."
+    },
+    {
+      "id": "crescimento-linear",
+      "title": "Quando o crescimento é constante",
+      "question": "Uma mesma mudança na entrada sempre produz a mesma mudança na saída?",
+      "intro": "Imagine uma escala que converte uma leitura em outra. Se a conversão acrescentar sempre a mesma quantidade à saída a cada passo da entrada, os pontos do gráfico formarão uma reta.",
+      "experiment": {
+        "type": "function",
+        "label": "Compare deslocamentos iguais",
+        "initial": 40,
+        "coefficients": [-2, 3]
+      },
+      "observe": "Compare as saídas em x = −1, 0 e 1. Depois compare x = 2 e 3. Quanto a saída aumenta em cada intervalo de uma unidade?",
+      "formula": "f(x) = 3x − 2; Δf/Δx = 3",
+      "explain": "Esta é uma função afim, representada por uma reta. O coeficiente 3 indica que a saída cresce três unidades quando a entrada cresce uma unidade. O termo −2 é a saída em x = 0. A razão entre a variação da saída e a variação da entrada é constante.",
+      "bridge": "O símbolo Δ indica uma diferença entre dois valores. Em um modelo de dados linear com uma única variável, o coeficiente descreve a variação prevista da saída a cada unidade de entrada.",
+      "quiz": {
+        "question": "O que acontece com a saída quando x aumenta de 1 para 3?",
+        "options": ["Aumenta 6 unidades", "Aumenta 3 unidades", "Aumenta 2 unidades"],
+        "correct": 0,
+        "feedback": "O deslocamento na entrada é de duas unidades. Como a inclinação é 3, a saída aumenta 3 × 2 = 6 unidades."
+      },
+      "connection": "Mesmo quando a inclinação não é constante, podemos procurar pontos especiais em uma curva: aqueles em que sua saída vale zero."
+    },
+    {
+      "id": "raizes",
+      "title": "Onde a curva cruza o zero?",
+      "question": "Qual entrada faz uma função devolver exatamente zero?",
+      "intro": "Em muitos problemas, queremos descobrir quando uma diferença desaparece: por exemplo, quando a saída de um modelo coincide com um valor de referência. O gráfico permite procurar essas situações visualmente.",
+      "experiment": {
+        "type": "function",
+        "label": "Encontre os dois cruzamentos",
+        "initial": 50,
+        "coefficients": [-4, 0, 1]
+      },
+      "observe": "Comece em x = 0 e mova o controle para a esquerda até f(x) = 0. Depois procure outro zero no lado direito. Em quais regiões a saída fica negativa?",
+      "formula": "f(x) = x² − 4; f(x) = 0 ⇔ x = −2 ou x = 2",
+      "explain": "Uma raiz ou zero de uma função é uma entrada cuja saída é zero. No gráfico, corresponde a um ponto sobre o eixo horizontal. Esta função tem duas raízes e é negativa entre elas.",
+      "bridge": "Podemos fatorar x² − 4 como (x − 2)(x + 2). Um produto de números reais é zero quando pelo menos um fator é zero. Se a função modelar uma diferença entre valor previsto e observado, uma raiz representará uma coincidência entre eles.",
+      "quiz": {
+        "question": "Quais são as duas raízes que você encontrou?",
+        "options": ["−4 e 4", "0 e 4", "−2 e 2"],
+        "correct": 2,
+        "feedback": "Tanto (−2)² − 4 quanto 2² − 4 são iguais a zero."
+      },
+      "connection": "As raízes desta curva se organizam de maneira simétrica. Vamos investigar a simetria e a mudança de direção em outra parábola."
+    },
+    {
+      "id": "simetria-e-extremos",
+      "title": "A curva tem um espelho?",
+      "question": "É possível prever metade de uma curva conhecendo apenas a outra metade?",
+      "intro": "Algumas formas apresentam um padrão de espelho. Compare o que acontece quando escolhemos entradas à mesma distância de zero, primeiro do lado esquerdo e depois do lado direito.",
+      "experiment": {
+        "type": "function",
+        "label": "Explore os dois lados da parábola",
+        "initial": 20,
+        "coefficients": [4, 0, -1]
+      },
+      "observe": "Compare x = −3 com x = 3 e x = −1 com x = 1. Em seguida, percorra as entradas de −5 até 5. Onde a curva deixa de subir e começa a descer?",
+      "formula": "f(x) = 4 − x²; f(−x) = f(x)",
+      "explain": "Uma função é par quando seu domínio é simétrico em torno de zero e f(−x) = f(x) para cada entrada. Seu gráfico é simétrico em relação ao eixo vertical. Esta parábola cresce até x = 0, onde atinge o máximo de 4, e decresce a partir desse ponto.",
+      "bridge": "Um máximo é a maior saída de uma função no conjunto considerado. Simetrias podem simplificar uma descrição matemática: basta conhecer um lado e a regra de reflexão para reconstruir o outro.",
+      "quiz": {
+        "question": "Se f(−3) = −5, o que podemos concluir sobre f(3)?",
+        "options": ["Vale 5", "Vale −5", "Vale 0"],
+        "correct": 1,
+        "feedback": "A função é par: entradas opostas produzem a mesma saída."
+      },
+      "connection": "Uma curva pode ter outro tipo de simetria e continuar crescendo, sem trocar de direção."
+    },
+    {
+      "id": "crescimento-nao-linear",
+      "title": "Crescer não significa crescer sempre do mesmo jeito",
+      "question": "Uma função pode continuar crescendo e, ainda assim, mudar seu ritmo de crescimento?",
+      "intro": "Acompanhe uma curva diferente das anteriores. Observe não apenas se a saída sobe, mas quanto ela sobe a cada passo igual da entrada. Isso permite distinguir a direção da mudança de sua intensidade.",
+      "experiment": {
+        "type": "function",
+        "label": "Compare o crescimento perto e longe de zero",
+        "initial": 50,
+        "coefficients": [0, 0, 0, 1]
+      },
+      "observe": "Anote as saídas para x = −2, −1, 0, 1, 2 e 3. Compare os aumentos entre 0 e 1, entre 1 e 2 e entre 2 e 3. Eles são iguais?",
+      "formula": "f(x) = x³",
+      "explain": "A função cúbica x³ é estritamente crescente: uma entrada maior sempre produz uma saída maior. Mas seus aumentos não são constantes. Nas entradas 0, 1, 2 e 3, as saídas são 0, 1, 8 e 27. A curva também possui simetria em relação à origem, pois f(−x) = −f(x).",
+      "bridge": "Comparar a variação da saída em intervalos da entrada é o começo do estudo das taxas de variação. Ao contrário de um modelo linear, um modelo não linear pode representar ritmos de mudança diferentes conforme a entrada.",
+      "quiz": {
+        "question": "Qual aumento é maior: de x = 1 para 2 ou de x = 2 para 3?",
+        "options": ["De 1 para 2", "São iguais", "De 2 para 3"],
+        "correct": 2,
+        "feedback": "De 1 para 2, a saída cresce 8 − 1 = 7. De 2 para 3, cresce 27 − 8 = 19. A mesma mudança na entrada pode provocar mudanças diferentes na saída."
+      },
+      "connection": "Você investigou como funções transformam valores e como suas curvas revelam propriedades. Na seção de Cálculo, o estudo da inclinação e das taxas de variação aprofunda essa última descoberta."
+    }
+  ]
+}
