@@ -29,6 +29,8 @@ O custo aceito: a home agora tem duas seções, e o título do site deixou de di
 visualmente" para dizer "aprender visualmente".
 **Atualização (2026-12-17):** a home passou a ter também Experimentos (`src/app/lab/`), e o título do site agora diz "aprender explorando".
 
+**Atualização (2026-12-19):** a home passou a ordenar as seções como Cálculo → Experimentos → Línguas → Outros Cursos. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
+
 ## O modelo de conteúdo: dicionário + parágrafos segmentados
 
 ```

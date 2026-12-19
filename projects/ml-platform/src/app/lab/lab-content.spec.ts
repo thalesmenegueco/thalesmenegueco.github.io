@@ -1,4 +1,5 @@
 import { BUNDLED_LAB_MODULES } from './lab-catalog';
+import { LAB_TRACKS } from './lab-tracks';
 import { validateLabModule } from './lab-validator';
 import funcoesExemplo from './testing/funcoes-exemplo.json';
 
@@ -15,6 +16,21 @@ describe('lab content', () => {
   it('has unique module ids', () => {
     const ids = BUNDLED_LAB_MODULES.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('assigns every bundled module to at least one valid track, allowing overlap', () => {
+    const bundledIds = new Set(BUNDLED_LAB_MODULES.map((module) => module.id));
+    const assignedIds = new Set<string>();
+    expect(new Set(LAB_TRACKS.map((track) => track.id)).size).toBe(LAB_TRACKS.length);
+    for (const track of LAB_TRACKS) {
+      expect(track.moduleIds.length).toBeGreaterThan(0);
+      expect(new Set(track.moduleIds).size).toBe(track.moduleIds.length);
+      for (const id of track.moduleIds) {
+        expect(bundledIds.has(id)).withContext(track.id + ': ' + id).toBeTrue();
+        assignedIds.add(id);
+      }
+    }
+    expect(assignedIds).toEqual(bundledIds);
   });
 
   for (const module of BUNDLED_LAB_MODULES) {

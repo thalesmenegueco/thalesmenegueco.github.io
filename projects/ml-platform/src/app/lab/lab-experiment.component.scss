@@ -153,3 +153,5 @@ svg {
   fill: currentColor;
   font-size: 11px;
 }
+
+.btn[aria-pressed="true"] { border-color: var(--color-study-teal); color: var(--color-study-teal); }

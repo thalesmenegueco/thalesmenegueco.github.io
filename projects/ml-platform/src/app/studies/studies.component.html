@@ -40,119 +40,143 @@
       </p>
     }
 
-    @for (subject of subjects; track subject.id) {
-      <section class="subject">
-        <header class="subject-header">
-          <h2>{{ subject.name }}</h2>
-          <p>{{ subject.tagline }}</p>
-        </header>
+    <section class="subject" aria-labelledby="calculus-title">
+      <header class="subject-header">
+        <h2 id="calculus-title">{{ calculus.name }}</h2>
+        <p>{{ calculus.tagline }}</p>
+      </header>
+      <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: calculus }" />
+    </section>
 
-        <div class="module-grid">
-          @for (module of subject.modules; track module.id) {
-            <article
-              class="module-card"
-              [class.module-card--muted]="module.status === 'coming-soon'"
-            >
-              <div class="module-card__top">
-                <span
-                  class="module-kind"
-                  [class.module-kind--applied]="module.kind === 'aplicada'"
-                  [class.module-kind--processo]="module.kind === 'processo'"
-                >
-                  {{ moduleKindLabel(module.kind) }}
-                </span>
-              </div>
-
-              <img class="module-icon" [src]="module.icon" alt="" />
-
-              <h3 class="module-title">{{ module.title }}</h3>
-              <p class="module-desc">{{ module.description }}</p>
-
-              <ul class="module-meta">
-                @for (item of module.meta; track $index) {
-                  <li>{{ item }}</li>
-                }
-                @if (completedFor(module.id) > 0) {
-                  <li class="module-meta__done">
-                    {{ completedFor(module.id) }} concluídos
-                  </li>
-                }
-              </ul>
-
-              @if (module.status === 'available' && module.route) {
-                <a class="module-cta" [routerLink]="module.route">Começar →</a>
-              } @else {
-                <span class="module-cta module-cta--disabled">Em breve</span>
-              }
-            </article>
-          }
-        </div>
-      </section>
-    }
-  </main>
-
-  <section class="languages" aria-label="Línguas">
-    <header class="subject-header">
-      <h2>Línguas</h2>
-      <p>
-        Um caractere chinês é um desenho que carrega sentido e uma história. Aqui
-        você aprende a ler as palavras - e seus caracteres - com histórias.
-      </p>
-    </header>
-
-    <div class="module-grid">
-      @for (track of languageTracks; track track.id) {
-        <article class="module-card language-card">
-          <div class="module-card__top">
-            <span class="module-kind module-kind--language">Leitura guiada</span>
-          </div>
-
-          <img class="module-icon" [src]="track.icon" alt="" />
-
-          <h3 class="module-title">{{ track.name }} · {{ track.nameZh }}</h3>
-          <p class="module-desc">{{ track.description }}</p>
-
-          <ul class="module-meta">
-            <li>20 textos</li>
-            <li>HSK 1–5</li>
-            <li>{{ focusCount }} focos</li>
-          </ul>
-
-          <a class="module-cta" [routerLink]="track.route">Ler textos →</a>
-        </article>
-      }
-    </div>
-  </section>
-
-  <section class="lab" aria-label="Experimentos">
-    <header class="subject-header">
-      <h2>Experimentos</h2>
-      <p>
-        Temas soltos, sem compromisso de curso. Cada módulo parte de uma pergunta,
-        deixa você mexer num experimento e só depois dá nome à fórmula.
-      </p>
-    </header>
-
-    <div class="module-grid">
-      <article class="module-card">
-        <div class="module-card__top">
-          <span class="module-kind module-kind--applied">Laboratório livre</span>
-        </div>
-
-        <h3 class="module-title">Módulos de bolso</h3>
-        <p class="module-desc">
-          Comece pela natureza da informação, da surpresa à entropia, e traga os seus
-          próprios módulos: cada um é um arquivo JSON que você cria numa conversa e
-          importa aqui.
+    <section class="lab" aria-labelledby="lab-title">
+      <header class="subject-header">
+        <h2 id="lab-title">Experimentos</h2>
+        <p>
+          Explore ideias por meio de módulos interativos, agrupados por tema.
+          Escolha uma trilha e descubra os conceitos no seu ritmo, sem pré-requisitos.
         </p>
+      </header>
+
+      <div class="module-grid">
+        @for (track of labTracks; track track.id) {
+          <article class="module-card lab-track-card">
+            <div class="module-card__top">
+              <span class="module-kind module-kind--applied">
+                {{ track.moduleIds.length }} {{ track.moduleIds.length === 1 ? 'módulo' : 'módulos' }}
+              </span>
+            </div>
+            <img class="module-icon" [src]="track.icon" alt="" />
+            <h3 class="module-title">{{ track.title }}</h3>
+            <p class="module-desc">{{ track.description }}</p>
+            <ul class="module-meta" aria-label="Conceitos tratados">
+              @for (concept of track.concepts; track concept) {
+                <li>{{ concept }}</li>
+              }
+            </ul>
+            <a class="module-cta" routerLink="/experimentos" [queryParams]="{ trilha: track.id }">
+              Explorar trilha →
+            </a>
+          </article>
+        }
+      </div>
+      <a class="lab-all" routerLink="/experimentos">Ver todos os módulos e importar novos →</a>
+    </section>
+
+    <section class="languages" aria-label="Línguas">
+      <header class="subject-header">
+        <h2>Línguas</h2>
+        <p>
+          Um caractere chinês é um desenho que carrega sentido e uma história. Aqui
+          você aprende a ler as palavras - e seus caracteres - com histórias.
+        </p>
+      </header>
+
+      <div class="module-grid">
+        @for (track of languageTracks; track track.id) {
+          <article class="module-card language-card">
+            <div class="module-card__top">
+              <span class="module-kind module-kind--language">Leitura guiada</span>
+            </div>
+
+            <img class="module-icon" [src]="track.icon" alt="" />
+
+            <h3 class="module-title">{{ track.name }} · {{ track.nameZh }}</h3>
+            <p class="module-desc">{{ track.description }}</p>
+
+            <ul class="module-meta">
+              <li>20 textos</li>
+              <li>HSK 1–5</li>
+              <li>{{ focusCount }} focos</li>
+            </ul>
+
+            <a class="module-cta" [routerLink]="track.route">Ler textos →</a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="other-courses" aria-labelledby="other-courses-title">
+      <header class="subject-header">
+        <h2 id="other-courses-title">Outros Cursos</h2>
+        <p>Explore os fundamentos e as aplicações de aprendizado de máquina.</p>
+      </header>
+
+      @for (subject of otherSubjects; track subject.id) {
+        <section class="subject other-subject">
+          <header class="subject-header">
+            <h3>{{ subject.name }}</h3>
+            <p>{{ subject.tagline }}</p>
+          </header>
+          <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: subject }" />
+        </section>
+      }
+    </section>
+  </main>
+</div>
+
+<ng-template #courseModules let-subject>
+  <div class="module-grid">
+    @for (module of subject.modules; track module.id) {
+      <article
+        class="module-card"
+        [class.module-card--muted]="module.status === 'coming-soon'"
+      >
+        <div class="module-card__top">
+          <span
+            class="module-kind"
+            [class.module-kind--applied]="module.kind === 'aplicada'"
+            [class.module-kind--processo]="module.kind === 'processo'"
+          >
+            {{ moduleKindLabel(module.kind) }}
+          </span>
+        </div>
+
+        <img class="module-icon" [src]="module.icon" alt="" />
+
+        @if (subject.id === calculus.id) {
+          <h3 class="module-title">{{ module.title }}</h3>
+        } @else {
+          <h4 class="module-title">{{ module.title }}</h4>
+        }
+        <p class="module-desc">{{ module.description }}</p>
 
         <ul class="module-meta">
-          <li>{{ labExperimentCount }} tipos de experimento</li>
-          <li>Importe o seu</li>
+          @for (item of module.meta; track $index) {
+            <li>{{ item }}</li>
+          }
+          @if (completedFor(module.id) > 0) {
+            <li class="module-meta__done">
+              {{ completedFor(module.id) }} concluídos
+            </li>
+          }
         </ul>
 
-        <a class="module-cta" routerLink="/experimentos">Explorar →</a>
+        @if (module.status === 'available' && module.route) {
+          <a class="module-cta" [routerLink]="module.route">Começar →</a>
+        } @else {
+          <span class="module-cta module-cta--disabled">Em breve</span>
+        }
       </article>
-    </div>
-  </section>
-</div>
+    }
+  </div>
+</ng-template>

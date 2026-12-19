@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterLink, provideRouter } from '@angular/router';
 import { PROGRESS_KEYS } from '@shared/progress';
+import { LAB_TRACKS } from '../lab/lab-tracks';
 import { routes } from '../app.routes';
 import { StudiesComponent } from './studies.component';
 import { STUDY_SUBJECTS } from './study-catalog';
@@ -31,6 +32,31 @@ describe('StudiesComponent (hub)', () => {
     expect(
       (render().nativeElement as HTMLElement).querySelectorAll('.subject').length,
     ).toBe(STUDY_SUBJECTS.length);
+  });
+
+  it('orders the four home sections and keeps ML in other courses', () => {
+    const element = render().nativeElement as HTMLElement;
+    const headings = Array.from(element.querySelectorAll('main > section > header > h2'));
+    expect(headings.map((heading) => heading.textContent?.trim())).toEqual([
+      'Cálculo', 'Experimentos', 'Línguas', 'Outros Cursos',
+    ]);
+    expect(element.querySelector('.other-courses')?.textContent).toContain('Fundamentos Matemáticos para ML');
+    expect(element.querySelectorAll('.other-courses .subject').length).toBe(STUDY_SUBJECTS.length - 1);
+  });
+
+  it('renders each experimental track with an icon, concepts and a filtered link', () => {
+    const element = render().nativeElement as HTMLElement;
+    const cards = element.querySelectorAll('.lab-track-card');
+    expect(cards.length).toBe(LAB_TRACKS.length);
+    LAB_TRACKS.forEach((track, index) => {
+      const card = cards[index];
+      expect(card.querySelector('img')?.getAttribute('src')).toBe(track.icon);
+      expect(card.textContent).toContain(track.title);
+      expect(card.textContent).toContain(track.description);
+      expect(card.querySelectorAll('.module-meta li').length).toBe(track.concepts.length);
+      expect(card.querySelector('a')?.getAttribute('href')).toBe('/experimentos?trilha=' + track.id);
+    });
+    expect(element.querySelector('.lab-all')?.getAttribute('href')).toBe('/experimentos');
   });
 
   it('links an available module to its canonical path, in-app', () => {
@@ -74,7 +100,7 @@ describe('StudiesComponent (hub)', () => {
     const cta = languageSection?.querySelector('a.module-cta');
 
     // Languages are a second kind of learning on the same front door: a section
-    // after the exatas catalogue, never one of its `.subject`s.
+    // outside the course catalogue, never one of its `.subject`s.
     expect(languageSection).toBeTruthy();
     expect(element.querySelectorAll('.languages .subject').length).toBe(0);
     expect(cta?.getAttribute('href')).toBe('/linguas');

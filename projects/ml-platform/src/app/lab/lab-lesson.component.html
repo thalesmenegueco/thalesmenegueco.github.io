@@ -1,6 +1,6 @@
 <section class="lab-lesson">
   <nav class="breadcrumb" aria-label="Navegação">
-    <a class="back" routerLink="/experimentos">← Experimentos</a>
+    <a class="back" routerLink="/experimentos" queryParamsHandling="preserve">← Experimentos</a>
   </nav>
 
   @if (module(); as mod) {
@@ -15,6 +15,7 @@
               [class.step--current]="item.id === les.id"
               [class.step--done]="store.isDone(mod.id, item.id)"
               [routerLink]="['/experimentos', mod.id, item.id]"
+              queryParamsHandling="preserve"
               [attr.aria-current]="item.id === les.id ? 'step' : null"
               [attr.title]="item.title"
               >{{ store.isDone(mod.id, item.id) ? '✓' : i + 1 }}</a
@@ -72,7 +73,7 @@
 
       <footer class="footer">
         @if (previousId(); as previous) {
-          <a class="btn" [routerLink]="['/experimentos', mod.id, previous]">← Anterior</a>
+          <a class="btn" [routerLink]="['/experimentos', mod.id, previous]" queryParamsHandling="preserve">← Anterior</a>
         } @else {
           <span></span>
         }

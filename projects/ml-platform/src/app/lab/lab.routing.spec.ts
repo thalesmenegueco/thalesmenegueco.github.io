@@ -3,6 +3,7 @@ import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { BUNDLED_LAB_MODULES } from './lab-catalog';
+import { LAB_TRACKS } from './lab-tracks';
 import { LabHubComponent } from './lab-hub.component';
 import { LabLessonComponent } from './lab-lesson.component';
 import { LabStore } from './lab-store';
@@ -33,6 +34,40 @@ describe('lab routing and lesson flow', () => {
     expect(harness.routeNativeElement?.querySelectorAll('.card').length).toBe(
       BUNDLED_LAB_MODULES.length,
     );
+  });
+
+  it('filters by track and shares module progress across overlapping tracks', async () => {
+    const shared = BUNDLED_LAB_MODULES.find((m) => m.id === 'arquitetura-da-linguagem')!;
+    const store = TestBed.inject(LabStore);
+    store.markDone(shared.id, shared.lessons[0].id);
+    const tracks = LAB_TRACKS.filter((track) => track.moduleIds.includes(shared.id));
+    expect(tracks.length).toBeGreaterThan(1);
+    const harness = await RouterTestingHarness.create();
+    for (const track of tracks) {
+      await harness.navigateByUrl('/experimentos?trilha=' + track.id, LabHubComponent);
+      const cards = Array.from(harness.routeNativeElement!.querySelectorAll('.card'));
+      expect(cards.length).toBe(track.moduleIds.length);
+      const sharedCard = cards.find((card) => card.textContent?.includes(shared.title));
+      expect(sharedCard?.textContent).toContain('1/' + shared.lessons.length + ' concluídas');
+      expect(sharedCard?.querySelector('a')?.getAttribute('href')).toBe(
+        '/experimentos/' + shared.id + '/' + shared.lessons[1].id + '?trilha=' + track.id,
+      );
+    }
+    await harness.navigateByUrl('/experimentos?trilha=desconhecida', LabHubComponent);
+    expect(harness.routeNativeElement?.querySelectorAll('.card').length).toBe(BUNDLED_LAB_MODULES.length);
+  });
+
+  it('preserves the selected track when navigating a lesson', async () => {
+    const track = LAB_TRACKS.find((entry) => entry.moduleIds.includes(module.id))!;
+    const query = '?trilha=' + track.id;
+    const harness = await RouterTestingHarness.create(lessonUrl(0) + query);
+    const el = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('.back')?.getAttribute('href')).toBe('/experimentos' + query);
+    el.querySelectorAll<HTMLButtonElement>('.option')[module.lessons[0].quiz.correct].click();
+    harness.detectChanges();
+    el.querySelector<HTMLButtonElement>('.btn--primary')!.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe(lessonUrl(1) + query);
   });
 
   it('opens a lesson with its title and an experiment', async () => {
@@ -191,6 +226,33 @@ describe('lab routing and lesson flow', () => {
         visual.querySelector<HTMLButtonElement>('.action')!.click();
         harness.detectChanges();
         expect(visual.querySelector('.generated')?.textContent).not.toBe(sample);
+      }
+    }
+  });
+
+  it('renders cellular lessons, updates paths and resets the slider between lessons', async () => {
+    const cellular = BUNDLED_LAB_MODULES.find(m => m.id === 'quando-o-simples-se-torna-complexo')!;
+    const harness = await RouterTestingHarness.create();
+    for (const lesson of cellular.lessons) {
+      await harness.navigateByUrl('/experimentos/' + cellular.id + '/' + lesson.id, LabLessonComponent);
+      const el = harness.routeNativeElement as HTMLElement;
+      const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+      const visual = el.querySelector('app-lab-cellular-visual')!;
+      expect(slider.value).toBe(String(lesson.experiment.initial));
+      const before = visual.querySelector('.active')?.getAttribute('d');
+      expect(before).toBeTruthy();
+      slider.value = slider.max;
+      slider.dispatchEvent(new Event('input'));
+      harness.detectChanges();
+      expect(visual.querySelector('.active')?.getAttribute('d')).not.toBe(before);
+      if (lesson.experiment.type === 'cellular-rule') {
+        el.querySelector<HTMLButtonElement>('button[aria-pressed="false"]')!.click();
+        harness.detectChanges();
+        expect(slider.value).toBe('0');
+        expect(visual.querySelector('.rule-table')?.textContent).toContain('000');
+      }
+      if (lesson.experiment.type === 'cellular-sensitivity') {
+        expect(Number(visual.querySelector('.difference-count')?.textContent)).toBeGreaterThan(1);
       }
     }
   });

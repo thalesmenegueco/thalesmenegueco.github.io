@@ -68,7 +68,7 @@ h1 {
 
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -204,4 +204,27 @@ h1 {
   margin: 16px 0 0;
   color: var(--color-danger);
   font-size: 0.9rem;
+}
+
+.track-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+
+  a {
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 99px;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current='page'] {
+      border-color: var(--color-study-teal);
+      color: var(--color-study-teal);
+      background: rgba(79, 179, 166, 0.08);
+    }
+  }
 }

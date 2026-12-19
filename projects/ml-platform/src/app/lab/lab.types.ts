@@ -33,7 +33,13 @@ export const LAB_EXPERIMENT_TYPES = [
   'language-redundancy',
   'language-markov',
   'language-entropy',
+  'cellular-evolution',
+  'cellular-rule',
+  'cellular-sensitivity',
+  'cellular-life',
 ] as const;
+
+export type LabCellularMode = Extract<(typeof LAB_EXPERIMENT_TYPES)[number], `cellular-${string}`>;
 
 export type LabLanguageMode = Extract<(typeof LAB_EXPERIMENT_TYPES)[number], `language-${string}`>;
 
@@ -128,4 +134,8 @@ export const LAB_EXPERIMENT_RANGES: Record<
   'language-redundancy': { min: 0, max: 100, step: 1, integer: true },
   'language-markov': { min: 0, max: 2, step: 1, integer: true },
   'language-entropy': { min: 0, max: 1, step: 1, integer: true },
+  'cellular-evolution': { min: 0, max: 32, step: 1, integer: true },
+  'cellular-rule': { min: 0, max: 255, step: 1, integer: true },
+  'cellular-sensitivity': { min: 0, max: 32, step: 1, integer: true },
+  'cellular-life': { min: 0, max: 32, step: 1, integer: true },
 };

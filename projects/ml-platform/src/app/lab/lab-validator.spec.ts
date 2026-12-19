@@ -131,6 +131,19 @@ describe('validateLabModule', () => {
     }
   });
 
+  it('validates cellular slider ranges and integer positions', () => {
+    for (const type of ['cellular-evolution', 'cellular-rule', 'cellular-sensitivity', 'cellular-life']) {
+      const max = type === 'cellular-rule' ? 255 : 32;
+      const withInitial = (initial: number) =>
+        module({ lessons: [lesson({ experiment: { type, label: 'Células', initial } })] });
+      expect(() => validateLabModule(withInitial(0))).not.toThrow();
+      expect(() => validateLabModule(withInitial(max))).not.toThrow();
+      rejects(withInitial(-1), 'initial');
+      rejects(withInitial(max + 1), 'initial');
+      rejects(withInitial(0.5), 'inteiro');
+    }
+  });
+
   it('checks polynomial coefficients only for the function experiment', () => {
     const fn = (coefficients: unknown) =>
       module({ lessons: [lesson({ experiment: { type: 'function', label: 'x', initial: 50, coefficients } })] });

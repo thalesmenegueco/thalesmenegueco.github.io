@@ -13,10 +13,20 @@
   />
 
   @let language = languageMode();
+  @let cellular = cellularMode();
   @if (imageMode(); as mode) {
     <app-lab-image-visual [mode]="mode" [position]="value()" />
   } @else if (language) {
     <app-lab-language-visual [mode]="language" [position]="value()" />
+  } @else if (cellular) {
+    @if (cellular === 'cellular-rule') {
+      <div class="row" aria-label="Regras para comparar">
+        @for (rule of [0, 30, 90, 110, 255]; track rule) {
+          <button type="button" class="btn" [attr.aria-pressed]="value() === rule" (click)="value.set(rule)">{{ rule }}</button>
+        }
+      </div>
+    }
+    <app-lab-cellular-visual [mode]="cellular" [position]="value()" />
   } @else {
     @switch (type()) {
       @case ('entropy') {

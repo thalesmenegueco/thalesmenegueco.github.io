@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { LAB_TRACKS } from './lab-tracks';
 import { LabStore } from './lab-store';
 import { LabValidationError } from './lab-validator';
 import { LAB_EXPERIMENT_TYPES } from './lab.types';
@@ -8,8 +10,8 @@ import { LAB_EXPERIMENT_TYPES } from './lab.types';
  * The front door of Experimentos: the bundled and imported modules, with
  * progress, and the import button.
  *
- * A module is not a course: there is no order between modules and no
- * completion gate, so the page is a plain grid and the call to action always
+ * A module is not a course: tracks are optional filters with overlapping membership,
+ * not completion gates. The call to action always
  * resumes at the first unfinished lesson.
  */
 @Component({
@@ -22,6 +24,19 @@ import { LAB_EXPERIMENT_TYPES } from './lab.types';
 export class LabHubComponent {
   readonly store = inject(LabStore);
   private readonly router = inject(Router);
+
+  readonly tracks = LAB_TRACKS;
+  private readonly route = inject(ActivatedRoute);
+  private readonly queryParams = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
+  readonly selectedTrack = computed(() =>
+    this.tracks.find((track) => track.id === this.queryParams().get('trilha')),
+  );
+  readonly visibleModules = computed(() => {
+    const track = this.selectedTrack();
+    return this.store.modules().filter((module) => !track || track.moduleIds.includes(module.id));
+  });
 
   readonly experimentTypes = LAB_EXPERIMENT_TYPES;
   readonly importError = signal<string | null>(null);

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -9,7 +10,7 @@ import {
   LANGUAGE_TRACKS,
   MANDARIN_FOCUS_ORDER,
 } from '../languages/language-catalog';
-import { LAB_EXPERIMENT_TYPES } from '../lab/lab.types';
+import { LAB_TRACKS } from '../lab/lab-tracks';
 import { HeroMotionComponent } from './hero-motion.component';
 import { STUDY_SUBJECTS } from './study-catalog';
 
@@ -31,16 +32,17 @@ const PROGRESS_KEY_BY_MODULE: Record<string, ProgressKey> = {
 @Component({
   selector: 'app-studies',
   standalone: true,
-  imports: [HeroMotionComponent, RouterLink],
+  imports: [HeroMotionComponent, RouterLink, NgTemplateOutlet],
   templateUrl: './studies.component.html',
   styleUrl: './studies.component.scss',
 })
 export class StudiesComponent {
   readonly subjects = STUDY_SUBJECTS;
+  readonly calculus = STUDY_SUBJECTS.find((subject) => subject.id === 'calculo')!;
+  readonly otherSubjects = STUDY_SUBJECTS.filter((subject) => subject.id !== 'calculo');
 
   /**
-   * The languages section — the hub's second lab, rendered after the Formas
-   * catalogue.
+   * The languages section — the hub's second lab, rendered after the experiments section.
    *
    * It is a second **kind** of learning on the same hub, so it is not a
    * `StudySubject` — different module vocabulary, different content model, and
@@ -59,11 +61,8 @@ export class StudiesComponent {
   /** How many focus filters the languages hub offers. */
   readonly focusCount = MANDARIN_FOCUS_ORDER.length;
 
-  /**
-   * Experimentos is described from `lab.types` alone, never from its modules: like the
-   * languages card, the front door must not pull the content into the hub's chunk.
-   */
-  readonly labExperimentCount = LAB_EXPERIMENT_TYPES.length;
+  /** Track metadata only: experiment content stays in the lazy-loaded lab. */
+  readonly labTracks = LAB_TRACKS;
 
   private readonly progress = inject(ProgressStore);
 

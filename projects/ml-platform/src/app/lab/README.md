@@ -7,6 +7,14 @@ próximo. Um módulo nasce de um arquivo JSON escrito numa conversa (ver `MODULE
 site por importação em `/experimentos`, ou por inclusão no repositório. Nada aqui passa pelo
 pipeline de lições de ML: o conteúdo é autorado, e o gate dele são os specs, não `validate:manifests`.
 
+## Princípio editorial
+
+Cada experimento parte de um fenômeno intrigante da ciência, da natureza ou da ficção,
+tornando a matemática uma ferramenta de investigação, em vez de apresentá-la como um fim
+em si mesma. Formule uma pergunta observável, permita manipular o fenômeno, proponha uma
+descoberta e só então formalize o conceito. Uma referência de ficção deve contextualizar
+a investigação, sem confundir o modelo matemático com o universo ficcional.
+
 ## A decisão: seção própria, fora do catálogo e fora do pipeline (2026-12-17)
 
 O hub de matérias (`studies/`) lista `StudySubject`s, e o contrato deles vem de `@shared/learning`:
@@ -47,8 +55,9 @@ divergirem, o validador é o que a página aceita, e a spec está velha.
    Se algo estiver fora do contrato, a página diz qual lição e qual campo, e nada é salvo. O módulo
    importado fica só neste navegador.
 3. **Guardar no repositório (opcional).** Coloque o JSON em `modules/` e acrescente o import em
-   `lab-catalog.ts`, no array `BUNDLED_LAB_MODULES`. Não há mais nada a registrar: a rota e o hub
-   leem essa lista. Rode `npm run test:headless` da raiz, porque `lab-content.spec.ts` é quem
+   `lab-catalog.ts`, no array `BUNDLED_LAB_MODULES`. Adicione o ID em uma ou mais trilhas
+   de `lab-tracks.ts`: o mesmo módulo pode aparecer em várias trilhas, com progresso compartilhado.
+   Rode `npm run test:headless` da raiz, porque `lab-content.spec.ts` é quem
    confirma que o módulo incluído cumpre o contrato.
 
 Um experimento que o módulo pede e que não está na lista de tipos não se resolve com JSON. Ele exige
@@ -64,7 +73,7 @@ antes de mexer em código.
 
 | O que você traz | O que acontece | Custo |
 | :--- | :--- | :--- |
-| **Módulo JSON** que usa só os tipos registrados | o JSON vai para `modules/` e é registrado em `lab-catalog.ts` | baixo, sem código novo |
+| **Módulo JSON** que usa só os tipos registrados | o JSON vai para `modules/`, é registrado em `lab-catalog.ts` e associado a uma ou mais trilhas em `lab-tracks.ts` | baixo, sem código novo no motor |
 | **Experimento novo** (um tipo que não existe) | vira um tipo no motor: matemática pura em `lab-math.ts`, spec, componente e um módulo que o use | médio, é código Angular |
 
 Um módulo que pede um `type` fora da lista é rejeitado na importação; o caminho para ele é o segundo
@@ -75,6 +84,42 @@ distribuições, sequências, grades e contagens cabem. Vários controles indepe
 mouse, animação contínua, áudio e câmera **não cabem** hoje: a skill descreve o que o motor teria de
 ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](#ideias-para-o-futuro).
 
+## Trilhas de experimentos
+
+A home exibe Experimentos logo após Cálculo e antes de Línguas. Cada cartão de trilha mostra
+ícone SVG (em `public/icons/`, com a identidade visual do Cálculo), título, descrição, conceitos,
+quantidade de módulos e o link **Explorar trilha**. Os metadados vivem em `lab-tracks.ts`:
+`id`, `title`, `description`, `icon`, `concepts` e `moduleIds`. A contagem vem de
+`moduleIds.length`; a home não importa o JSON das lições, mantendo o carregamento lazy.
+
+Trilhas iniciais:
+
+| Trilha (ID) | Módulos (IDs) |
+| :--- | :--- |
+| Matemática e padrões (`matematica-e-padroes`) | `natureza-das-funcoes`, `matematica-dos-ciclos`, `da-ordem-ao-caos`, `quando-o-simples-se-torna-complexo` |
+| Entre a ordem e a complexidade (`entre-a-ordem-e-a-complexidade`) | `quando-o-simples-se-torna-complexo`, `da-ordem-ao-caos` |
+| Informação e mundo digital (`informacao-e-mundo-digital`) | `natureza`, `realidade-em-bits`, `arquitetura-da-linguagem` |
+| Linguagem e informação (`linguagem-e-informacao`) | `arquitetura-da-linguagem` |
+
+**Comportamento:**
+- `/experimentos?trilha=<id>` filtra os módulos pelo ID da trilha. O hub oferece links para
+  alternar entre as trilhas e para **Todos os módulos**.
+- `/experimentos` sem filtro (ou com um ID de trilha desconhecido) mostra todos os módulos uma
+  única vez, inclusive os importados localmente. A importação continua disponível no hub;
+  módulos importados não são associados automaticamente às trilhas editoriais.
+- Ao abrir uma lição de uma trilha, o parâmetro `trilha` é preservado na navegação entre lições
+  e no retorno ao hub. Sem esse parâmetro, as URLs das lições permanecem as mesmas.
+- As trilhas são agrupamentos temáticos, não um currículo obrigatório: não há ordem nem bloqueio
+  entre módulos. Um mesmo ID pode ocorrer em várias trilhas (como `arquitetura-da-linguagem`),
+  sem duplicar o conteúdo nem o progresso. O formato JSON v1 e a chave de armazenamento continuam
+  iguais; a associação é editorial, não um campo novo do JSON.
+
+**Manutenção:** para cada módulo incluído no site, registre o JSON uma única vez no catálogo e
+adicione seu ID a pelo menos uma trilha. Para criar uma trilha, adicione uma entrada em
+`LAB_TRACKS` e o respectivo ícone em `public/icons/`. O teste de conteúdo exige IDs de trilha
+únicos, ao menos um módulo por trilha, IDs de módulos válidos e sem repetição dentro da mesma
+trilha, e cobertura de todos os módulos incluídos. A associação entre trilhas admite sobreposição.
+
 ## Mapa dos arquivos
 
 | Arquivo | Papel |
@@ -83,6 +128,7 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 | `lab-validator.ts` | `validateLabModule` e `parseLabModule`: o único lugar que decide se um módulo entra. Usado na importação, no carregamento do store e no gate |
 | `lab-math.ts` | a aritmética dos experimentos, pura e sem DOM: H(p), autoinformação, polinômio, RLE, intervalo da busca binária, círculo, ondas e mapa logístico |
 | `lab-store.ts` | `LabStore`: módulos importados e progresso, persistidos em `visualab-lab-v1`; `LAB_STORAGE_KEY` |
+| `lab-tracks.ts` | metadados das trilhas para a home e os filtros do hub; sem carregar JSON |
 | `lab-catalog.ts` | `BUNDLED_LAB_MODULES`, a lista dos módulos que vêm com o site |
 | `modules/natureza.json` | o módulo inicial: 6 lições sobre informação, bit, surpresa, entropia, redundância e log |
 | `modules/natureza-das-funcoes.json` | 6 lições de pré-cálculo sobre funções polinomiais, domínio, imagem, crescimento, raízes e simetria |
@@ -97,8 +143,11 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 | `lab-image-visual.component.*` | comparação de imagens por canvas, paleta, sequências e métricas |
 | `modules/da-ordem-ao-caos.json` | 6 lições sobre iteração, pontos fixos, ciclos, bifurcações e sensibilidade |
 | `lab-logistic-visual.component.*` | diagrama em teia, trajetórias, bifurcação amostrada e comparação de condições iniciais |
+| `modules/quando-o-simples-se-torna-complexo.json` | 4 lições sobre autômatos elementares, 256 regras, distância de Hamming e emergência no Jogo da Vida |
+| `lab-cellular-math.ts` | regras elementares, histórico, distância de Hamming e Jogo da Vida, atualizações simultâneas com exterior inativo |
+| `lab-cellular-visual.component.*` | diagramas espaço-tempo, tabela de transições, diferenças entre sementes e grade bidimensional |
 | `testing/funcoes-exemplo.json` | fixture de importação (módulo de funções). Não é incluído; é o arquivo que os specs importam |
-| `lab-hub.component.*` | `/experimentos`: um card por módulo (incluído ou importado), botão Importar, remover módulo importado |
+| `lab-hub.component.*` | `/experimentos`: um card por módulo (incluído ou importado), filtros de trilha por query param, botão Importar, remover módulo importado |
 | `lab-lesson.component.*` | `/experimentos/:moduleId/:lessonId`: pergunta, intro, experimento, observe, fórmula, explicação, ponte, exercício e conexão; "Continuar" só libera depois do acerto |
 | `lab-experiment.component.*` | o experimento: um slider sobre os tipos registrados, com o gráfico ou a visualização de cada um |
 | `MODULE_SPEC.md` | a especificação de autoria, para anexar num chat |
@@ -136,11 +185,13 @@ O que cada spec cobre:
 
 | Spec | O que cobre |
 | :--- | :--- |
+| `lab-cellular-math.spec.ts` | convenção binária, regras 0/30/90/255, propagação de diferenças, bordas, bloco, oscilador e planador |
 | `lab-math.spec.ts` | a aritmética: entropia (H(0,5) = 1, simetria, extremos), autoinformação (1 bit a cada metade), polinômio com coeficientes de grau crescente, mapeamento do slider para x ∈ [−5, 5], as 32 células do RLE, o intervalo da busca binária, ângulos, parâmetros de ondas, órbitas e ciclos logísticos |
 | `lab-validator.spec.ts` | o contrato inteiro: cabeçalho, 1 a 100 lições com ID único, campos de texto, tipo de experimento desconhecido, faixa e inteiridade de `initial`, `coefficients` só no tipo function, 2 a 8 opções, `correct` como índice válido, JSON inválido e arquivo acima de 2 MB |
-| `lab-content.spec.ts` | todo módulo incluído passa por `validateLabModule`; os IDs incluídos são únicos; a fixture de funções é válida; e a fixture não colide com um ID incluído |
+| `lab-content.spec.ts` | todo módulo incluído passa por `validateLabModule`; os IDs incluídos são únicos; a fixture de funções é válida; e a fixture não colide com um ID incluído; as trilhas têm IDs válidos e cobrem todos os módulos incluídos, podendo se sobrepor |
 | `lab-store.spec.ts` | estado inicial sem progresso; marcar lição como feita e persistir; importar, persistir e recusar ID repetido (inclusive o de um incluído); remover módulo com o progresso dele, nunca um incluído; descartar módulo corrompido; sobreviver a `localStorage` ilegível |
-| `lab.routing.spec.ts` | as duas rotas são lazy; o hub tem um card por módulo; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia; a rotação e a frequência atualizam as visualizações e reiniciam o controle ao trocar de lição |
+| `../studies/studies.component.spec.ts` | ordem das quatro seções da home, cursos de ML agrupados em Outros Cursos, cartões de trilha com ícones, conceitos e links filtrados |
+| `lab.routing.spec.ts` | as duas rotas são lazy; o hub sem filtro tem um card por módulo; filtros de trilha mostram o subconjunto correto e compartilham progresso; trilha inválida mostra todos; o contexto da trilha é preservado ao navegar por lições; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia; a rotação e a frequência atualizam as visualizações e reiniciam o controle ao trocar de lição |
 
 O que o gate **não** cobre: se o conteúdo está bem explicado, se a pergunta da lição é boa, se o
 feedback do exercício é didático, e se a fórmula está correta além do que a validação de estrutura
@@ -176,9 +227,9 @@ em `~/Documentos/information-lab-prototipo/`, fora do repositório. Estas funç�
 4. **Um ID de módulo é também a chave do progresso.** Por isso ele não pode repetir o de um incluído
    nem o de outro importado. Trocar o ID de um módulo faz dele outro módulo, sem o progresso do
    anterior.
-5. **A home lê os tipos, não os módulos.** O card "Experimentos" da home mostra "N tipos de
-   experimento", derivado de `LAB_EXPERIMENT_TYPES`, e nunca importa `lab-catalog.ts`. Assim o JSON dos
-   módulos não entra no bundle da home, e a seção continua carregando só quando é aberta.
+5. **A home lê os metadados das trilhas, não os módulos.** Os cartões da home usam
+   `lab-tracks.ts` e nunca importam `lab-catalog.ts`. O JSON dos módulos não entra no bundle
+   inicial. Não duplique um módulo para colocá-lo em outra trilha: reusa-se o seu ID.
 6. **Texto longo é rejeitado.** Cada campo de texto tem menos de 20.000 caracteres. Um `intro` muito
    longo não é truncado: o módulo inteiro falha na importação.
 
@@ -198,6 +249,8 @@ Decisão sem registro é opinião. Cada mudança de desenho da seção fica aqui
 | 2026-12-17 | **Pré-cálculo: Da ordem ao caos.** Novos tipos `logistic-iteration` e `logistic-map` com vistas de trajetória, bifurcação e sensibilidade, módulo de 6 lições. Um slider por lição; amostras numéricas finitas. Compatíveis com JSON v1. | `lab.types.ts`, `lab-math.ts`, `lab-logistic-visual.component.*`, `modules/da-ordem-ao-caos.json` |
 | 2026-12-17 | **A realidade em bits.** Módulo de 6 lições e seis tipos de experimentos de raster. Dados originais calculados localmente, um slider por lição; tamanhos teóricos, sem dependências novas e com compatibilidade JSON v1. | `lab-image-math.ts`, `lab-image-visual.component.*`, `modules/realidade-em-bits.json` |
 | 2026-12-18 | **A arquitetura da linguagem.** Seis lições e seis tipos com dados de histórias HSK 1 do VisuaLab e traduções em português e inglês. Estatísticas de amostras finitas, geração Markov com semente e botão de confirmação de lacunas. Compatível com JSON v1. | `lab-language-corpus.ts`, `lab-language-math.ts`, `lab-language-visual.component.*`, `modules/arquitetura-da-linguagem.json` |
+| 2026-12-19 | **Home reorganizada e trilhas de Experimentos.** Cálculo → Experimentos → Línguas → Outros Cursos. Trilhas editoriais com ícones e conceitos, associação não exclusiva de módulos, filtro por URL e progresso compartilhado. Sem mudança do JSON v1 ou de persistência. | `studies/studies.component.*`, `lab-tracks.ts`, `lab-hub.component.*`, `lab-lesson.component.*`, `public/icons/lab-*.svg` |
+| 2026-12-19 | **Princípio editorial e autômatos celulares.** Fenômeno → investigação → formalização; módulo de quatro lições, quatro tipos retrocompatíveis e trilha Entre a ordem e a complexidade. Um slider por lição, botões de atalho para regras, sem animação contínua. | `MODULE_SPEC.md`, `PROMPT.md`, `lab-cellular-math.ts`, `lab-cellular-visual.component.*`, `modules/quando-o-simples-se-torna-complexo.json`, `lab-tracks.ts` |
 
 ## Ideias para o futuro
 
@@ -215,11 +268,11 @@ Ideias, não compromisso: nenhuma está planejada. Cada uma diz por que importa.
 - **(e) Ampliar a ponte com a seção de Línguas.** O módulo A arquitetura da linguagem já usa quatro histórias HSK 1; no futuro, permitir escolher outros textos e níveis para comparar as distribuições.
 - **(f) Experimentos com mais de um controle ou animação.** Exige estender o motor: um campo `controls`
   no JSON, ou um componente por arquivo de experimento. Sem isso, arrastar e animar ficam de fora.
-- **(g) Home com "um experimento por visita".** Hoje o card do Lab é um bloco isolado. Sugerir um
+- **(g) Home com "um experimento por visita".** Hoje a home apresenta trilhas temáticas. Sugerir um
   experimento por visita dá entrada sem exigir escolha, e a hero poderia mostrar um experimento vivo em
   vez de uma animação fixa.
-- **(h) Etiquetas de tema.** Informação, linguagem, geometria, cálculo, para filtrar o hub quando houver
-  muitos módulos. Sem isso, a lista só cresce.
+- **(h) Refinar os filtros temáticos.** As trilhas já permitem filtrar os módulos no hub; no futuro,
+  conceitos individuais poderiam funcionar como filtros adicionais.
 - **(i) Compartilhar um módulo por link ou arquivo.** Hoje a única forma é mandar o JSON à mão. Um link
   evita que cada aluno importe o arquivo separadamente.
 - **(j) Aproximar Cálculo e Lab.** Lições do Cálculo que já existem poderiam virar módulos de

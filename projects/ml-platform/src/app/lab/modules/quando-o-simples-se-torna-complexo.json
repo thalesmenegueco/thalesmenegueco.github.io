@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "quando-o-simples-se-torna-complexo",
+  "title": "Quando o simples se torna complexo",
+  "description": "Como uma única célula pode dar origem a padrões surpreendentes? Investigue autômatos celulares, regras locais, sensibilidade e emergência.",
+  "lessons": [
+    {
+      "id": "uma-celula-um-universo",
+      "title": "Uma célula, um universo",
+      "question": "Como um triângulo cheio de outros triângulos pode surgir de uma única célula?",
+      "intro": "Imagine uma fila de lâmpadas, cada uma acesa ou apagada. A cada instante, todas atualizam seu estado ao mesmo tempo, seguindo a mesma regra: a lâmpada acende se exatamente uma de suas duas vizinhas estiver acesa. Acompanhe a história da fila a partir de uma única lâmpada acesa.",
+      "experiment": {"type":"cellular-evolution","label":"Avance as gerações da Regra 90","initial":16},
+      "observe": "Volte à geração 0 e avance até 1, 2 e 3. Quantas células ativas aparecem? Depois explore a geração 31: procure triângulos menores dentro de triângulos maiores.",
+      "formula": "sᵢ(t+1) = sᵢ₋₁(t) XOR sᵢ₊₁(t)",
+      "explain": "sᵢ(t) é o estado (0 ou 1) da célula i na geração t. A operação XOR produz 1 quando os dois valores diferem e 0 quando são iguais. O centro não participa do cálculo da Regra 90. Todos os estados novos são calculados usando a linha anterior. A figura finita lembra o triângulo fractal de Sierpiński.",
+      "bridge": "Uma célula tem dois estados possíveis; um bit basta para representá-la. Uma fileira de 69 células pode ser descrita diretamente por 69 bits. A regra, no entanto, permite calcular uma história inteira sem guardar cada uma das suas linhas.",
+      "quiz": {"question":"Na Regra 90, se as duas vizinhas estiverem ativas, qual será o novo estado da célula central?","options":["1","0","Depende do estado central"],"correct":1,"feedback":"XOR de 1 com 1 é 0. A célula central fica inativa, independentemente do seu estado anterior."},
+      "connection": "Se mudarmos a regra, mas não a primeira célula, o desenho continuará parecido?"
+    },
+    {
+      "id": "um-mundo-de-regras",
+      "title": "Um mundo de 256 regras",
+      "question": "O que acontece quando trocamos apenas a regra que governa o universo das células?",
+      "intro": "Agora a semente é sempre a mesma. Cada célula consulta três estados: esquerda, centro e direita. Há apenas oito vizinhanças possíveis. Definir uma saída binária para cada uma delas é suficiente para criar uma regra completa.",
+      "experiment": {"type":"cellular-rule","label":"Escolha a regra elementar","initial":30},
+      "observe": "Visite as regras 0, 30, 90, 110 e 255. Compare os desenhos até a geração 32 e as oito saídas acima deles. Procure uma regra que apaga a semente, outra que cria triângulos e outra que produz padrões aparentemente irregulares.",
+      "formula": "2³ = 8 vizinhanças; 2⁸ = 256 regras",
+      "explain": "Cada vizinhança de três bits representa um número de 0 a 7. O bit correspondente na representação binária da regra indica a saída, de 111 (bit 7) até 000 (bit 0). A Regra 30 tem representação 00011110. Na grade finita o exterior é sempre zero. As diferenças de aparência não provam aleatoriedade matemática.",
+      "bridge": "Uma tabela de oito bits descreve qualquer regra elementar. Nesse sentido, a descrição da dinâmica pode ser pequena mesmo quando os padrões resultantes são visualmente complexos.",
+      "quiz": {"question":"Por que existem 256 regras elementares distintas?","options":["Porque há 256 células na grade.","Porque cada uma das oito vizinhanças tem duas saídas possíveis.","Porque cada célula tem oito vizinhas."],"correct":1,"feedback":"São oito escolhas independentes entre duas saídas. Multiplicando 2 por si mesmo oito vezes, obtemos 256."},
+      "connection": "Vamos manter uma regra fixa e descobrir o que muda quando alteramos apenas a semente."
+    },
+    {
+      "id": "uma-pequena-diferenca",
+      "title": "Uma pequena diferença inicial",
+      "question": "Uma única célula adicional consegue mudar o futuro de uma região inteira?",
+      "intro": "Dois mundos seguem a Regra 30. No primeiro, há uma única célula ativa; no segundo, a vizinha à esquerda também está ativa. As duas histórias avançam em paralelo. O contorno laranja indica onde os estados do segundo mundo diferem dos do primeiro.",
+      "experiment": {"type":"cellular-sensitivity","label":"Compare as gerações","initial":0},
+      "observe": "Comece na geração 0, com apenas uma diferença. Avance para 8, 16 e 32. Observe a contagem de diferenças na última linha e como a região afetada se modifica. A contagem cresce sempre a cada passo?",
+      "formula": "D(t) = Σᵢ |aᵢ(t) − bᵢ(t)|",
+      "explain": "D(t) é a distância de Hamming entre as duas linhas da geração t: a soma conta 1 a cada par de estados diferentes. A influência local não se propaga mais de uma célula por lado em cada passo. Este exemplo ilustra a propagação de uma perturbação, não uma prova formal de caos.",
+      "bridge": "A distância de Hamming também é usada para comparar mensagens binárias. Aqui, mede quantitativamente a diferença entre dois estados de um sistema determinístico.",
+      "quiz": {"question":"O que significa D(t) = 7?","options":["As regras são diferentes em sete pontos.","As duas linhas têm exatamente sete células com estados diferentes.","Já se passaram sete gerações."],"correct":1,"feedback":"D(t) compara células na mesma posição da mesma geração. O valor 7 significa sete estados diferentes."},
+      "connection": "Até agora, as células vivem em uma linha. O que acontece quando podem interagir com vizinhas em todas as direções?"
+    },
+    {
+      "id": "ordem-sem-organizador",
+      "title": "Ordem sem um organizador",
+      "question": "Como um padrão pode se deslocar sem que nenhuma célula se mova de lugar?",
+      "intro": "No Jogo da Vida, criado por John Conway, cada célula de uma grade tem até oito vizinhas. As regras determinam nascimento, sobrevivência e desaparecimento de células. Três padrões começam juntos na mesma grade: um planador, um bloco e um oscilador.",
+      "experiment": {"type":"cellular-life","label":"Avance as gerações do Jogo da Vida","initial":0},
+      "observe": "Compare as gerações 0, 1, 2 e 4. O bloco muda? Quando o oscilador recupera sua forma? Veja o planador reaparecer com a mesma forma, mas uma célula mais à direita e uma mais abaixo na geração 4. Continue até 32.",
+      "formula": "s(t+1) = 1 se n = 3 ou (s(t) = 1 e n = 2); caso contrário, 0",
+      "explain": "n é o número de vizinhas vivas (0 a 8). Uma célula nasce com exatamente três vizinhas; uma célula viva sobrevive com duas ou três. As atualizações acontecem simultaneamente. O bloco permanece estável, o oscilador alterna entre duas formas e o planador se desloca a cada quatro gerações. A grade tem bordas inativas.",
+      "bridge": "Chamamos de emergência o aparecimento de comportamentos coletivos que não são especificados diretamente pela regra de cada elemento. Não há instrução para o planador andar; seu movimento resulta da interação entre células.",
+      "quiz": {"question":"Por que o planador parece viajar pela grade?","options":["As células físicas são deslocadas por uma força.","A regra contém uma instrução especial para mover o planador.","Nascimentos e desaparecimentos locais recriam o padrão em outra posição."],"correct":2,"feedback":"As posições da grade são fixas. A interação local recria a forma em posições sucessivas, produzindo movimento aparente."},
+      "connection": "A partir dessas regras, podemos investigar fractais, comportamento coletivo e a diferença entre descrever um sistema e descrever cada detalhe de seu estado."
+    }
+  ]
+}

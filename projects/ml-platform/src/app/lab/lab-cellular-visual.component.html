@@ -1,0 +1,55 @@
+@if (mode() === 'cellular-life') {
+  <div class="cellular-readouts">
+    <div><span>Geração</span><strong>{{ generation() }}</strong></div>
+    <div><span>Células vivas</span><strong>{{ population() }}</strong></div>
+  </div>
+  <svg class="life-plot" [attr.viewBox]="lifeViewBox" role="img"
+    [attr.aria-label]="'Jogo da Vida, geração ' + generation() + ', ' + population() + ' células vivas'">
+    <path class="active" [attr.d]="lifePath()" />
+  </svg>
+  <p class="note">Planador à esquerda · bloco no alto à direita · oscilador embaixo à direita</p>
+  <p class="note">Grade de 32 × 24, exterior inativo. As atualizações são simultâneas.</p>
+} @else {
+  <div class="cellular-readouts">
+    <div><span>Regra</span><strong>{{ rule() }}</strong></div>
+    <div><span>Geração</span><strong>{{ generation() }}</strong></div>
+    <div><span>{{ mode() === 'cellular-sensitivity' ? 'Células ativas em A (última linha)' : 'Células ativas na última linha' }}</span><strong>{{ population() }}</strong></div>
+    @if (mode() === 'cellular-sensitivity') {
+      <div><span>Diferenças na última linha</span><strong class="difference-count">{{ differences() }}</strong></div>
+    }
+  </div>
+  <div class="rule-table" aria-label="Tabela de transição: vizinhança anterior e estado seguinte">
+    @for (entry of ruleTable(); track entry.neighborhood) {
+      <div><span>{{ entry.neighborhood }}</span><span aria-hidden="true">↓</span><strong>{{ entry.output }}</strong></div>
+    }
+  </div>
+  <div class="histories" [class.histories--compare]="mode() === 'cellular-sensitivity'">
+    <div>
+      <p class="plot-label">{{ mode() === 'cellular-sensitivity' ? 'A · Semente original' : 'Evolução no tempo ↓' }}</p>
+      <svg class="history-plot" [attr.viewBox]="elementaryViewBox" role="img"
+        [attr.aria-label]="'Regra ' + rule() + ', evolução da geração 0 até ' + generation()">
+        <path class="active" [attr.d]="historyPath()" />
+        <path class="time-marker" [attr.d]="'M0 ' + (generation() + 0.98) + 'H69'" />
+      </svg>
+    </div>
+    @if (mode() === 'cellular-sensitivity') {
+      <div>
+        <p class="plot-label">B · Uma célula inicial a mais</p>
+        <svg class="history-plot" [attr.viewBox]="elementaryViewBox" role="img"
+          [attr.aria-label]="'Semente alterada, ' + differences() + ' diferenças na geração ' + generation()">
+          <path class="active" [attr.d]="alternatePath()" />
+          <path class="difference" [attr.d]="differencePath()" />
+          <path class="time-marker" [attr.d]="'M0 ' + (generation() + 0.98) + 'H69'" />
+        </svg>
+      </div>
+    }
+  </div>
+  <div class="legend">
+    <span><i class="active-key"></i> 1 · ativa</span>
+    <span><i></i> 0 · inativa</span>
+    @if (mode() === 'cellular-sensitivity') {
+      <span><i class="difference-key"></i> diferente de A</span>
+    }
+  </div>
+  <p class="note">Cada linha é uma geração; a primeira é a semente. A linha marcada é a geração atual. Exterior da grade sempre 0.</p>
+}

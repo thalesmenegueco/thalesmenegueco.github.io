@@ -5,11 +5,15 @@
 
   <header class="hub-head">
     <p class="eyebrow">VisuaLab · Experimentos</p>
-    <h1>Um tema por vez, sem compromisso de curso</h1>
+    <h1>{{ selectedTrack()?.title ?? 'Um tema por vez, sem compromisso de curso' }}</h1>
     <p class="lead">
-      Cada módulo parte de uma pergunta, deixa você mexer num experimento e só
-      depois dá nome à fórmula. Pode ter três lições ou trinta, e nasce de um
-      arquivo JSON: crie um novo em qualquer conversa e importe aqui.
+      @if (selectedTrack(); as track) {
+        {{ track.description }}
+      } @else {
+        Cada módulo parte de uma pergunta, deixa você mexer num experimento e só
+        depois dá nome à fórmula. Pode ter três lições ou trinta, e nasce de um
+        arquivo JSON: crie um novo em qualquer conversa e importe aqui.
+      }
     </p>
   </header>
 
@@ -19,8 +23,21 @@
     </p>
   }
 
+  <nav class="track-filters" aria-label="Trilhas de experimentos">
+    <a routerLink="/experimentos" [attr.aria-current]="!selectedTrack() ? 'page' : null">
+      Todos os módulos
+    </a>
+    @for (track of tracks; track track.id) {
+      <a
+        routerLink="/experimentos"
+        [queryParams]="{ trilha: track.id }"
+        [attr.aria-current]="selectedTrack()?.id === track.id ? 'page' : null"
+      >{{ track.title }}</a>
+    }
+  </nav>
+
   <div class="module-grid">
-    @for (module of store.modules(); track module.id) {
+    @for (module of visibleModules(); track module.id) {
       <article class="card">
         <span class="badge">{{ store.isBundled(module.id) ? 'Incluído' : 'Importado' }}</span>
         <h2 class="card__title">{{ module.title }}</h2>
@@ -35,6 +52,7 @@
           <a
             class="cta"
             [routerLink]="['/experimentos', module.id, store.nextLesson(module).id]"
+            [queryParams]="selectedTrack() ? { trilha: selectedTrack()?.id } : {}"
           >
             {{ store.doneCount(module) === 0 ? 'Começar →' : 'Continuar →' }}
           </a>
@@ -52,7 +70,7 @@
     <h2 id="import-title">Importar módulo</h2>
     <p>
       Escolha um arquivo <code>.json</code> no formato v1 (até 2 MB). Ele fica salvo
-      só neste navegador. Os tipos de experimento aceitos são
+      só neste navegador e aparece em Todos os módulos. Os tipos de experimento aceitos são
       {{ experimentTypes.join(', ') }}.
     </p>
     <label class="cta cta--ghost">

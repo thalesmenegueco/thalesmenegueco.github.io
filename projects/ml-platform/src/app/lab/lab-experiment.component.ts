@@ -1,3 +1,4 @@
+import { LabCellularVisualComponent } from './lab-cellular-visual.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { LabCycleVisualComponent } from './lab-cycle-visual.component';
 import { LabImageVisualComponent, imageChannelLabel } from './lab-image-visual.component';
@@ -27,6 +28,7 @@ import {
   type LabExperimentType,
   type LabImageMode,
   type LabLanguageMode,
+  type LabCellularMode,
 } from './lab.types';
 
 let nextId = 0;
@@ -50,7 +52,7 @@ const formatBits = (n: number) =>
  */
 @Component({
   selector: 'app-lab-experiment',
-  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent, LabImageVisualComponent, LabLanguageVisualComponent],
+  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent, LabImageVisualComponent, LabLanguageVisualComponent, LabCellularVisualComponent],
   templateUrl: './lab-experiment.component.html',
   styleUrl: './lab-experiment.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,6 +65,7 @@ export class LabExperimentComponent {
   readonly type = computed<LabExperimentType>(() => this.experiment().type);
   readonly imageMode = computed(() => this.type().startsWith('image-') ? this.type() as LabImageMode : null);
   readonly languageMode = computed(() => this.type().startsWith('language-') ? this.type() as LabLanguageMode : null);
+  readonly cellularMode = computed(() => this.type().startsWith('cellular-') ? this.type() as LabCellularMode : null);
   readonly range = computed(() => LAB_EXPERIMENT_RANGES[this.type()]);
 
   /** The slider position. For `bits` it is the number of bits. */
@@ -96,6 +99,12 @@ export class LabExperimentComponent {
     const language = this.languageMode();
     if (language) return languageSliderLabel(language, v);
     switch (this.type()) {
+      case 'cellular-rule':
+        return `Regra: ${v}`;
+      case 'cellular-evolution':
+      case 'cellular-sensitivity':
+      case 'cellular-life':
+        return `Geração: ${v}`;
       case 'image-resolution':
       case 'image-reconstruction':
         return `Resolução armazenada: ${2 ** v} × ${2 ** v}`;

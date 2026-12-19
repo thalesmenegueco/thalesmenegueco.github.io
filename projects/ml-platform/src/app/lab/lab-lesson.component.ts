@@ -85,6 +85,7 @@ export class LabLessonComponent {
     const next = module.lessons[this.index() + 1];
     await this.router.navigate(
       next ? ['/experimentos', module.id, next.id] : ['/experimentos'],
+      { queryParamsHandling: 'preserve' },
     );
   }
 }
