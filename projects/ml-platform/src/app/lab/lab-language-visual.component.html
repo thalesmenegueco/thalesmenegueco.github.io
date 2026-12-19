@@ -1,0 +1,129 @@
+@switch (mode()) {
+  @case ('language-frequency') {
+    <div class="sample">
+      <small>Amostra de {{ corpus().name }}</small>
+      <p [attr.lang]="position() === 2 ? 'zh-Hans' : position() === 1 ? 'en' : 'pt-BR'">{{ corpus().sample }}</p>
+    </div>
+    <dl class="readouts">
+      <div><dt>Caracteres contados</dt><dd>{{ characters().length }}</dd></div>
+      <div><dt>Caracteres distintos</dt><dd>{{ characterRanks().length }}</dd></div>
+    </dl>
+    <p class="chart-label">12 caracteres mais frequentes · escala comum de 0 a {{ percent(frequencyScale) }}</p>
+    <div class="bars">
+      @for (row of characterRows(); track row.token) {
+        <div class="bar-row">
+          <strong>{{ row.token }}</strong>
+          <div class="track"><i [style.width.%]="100 * row.probability / frequencyScale"></i></div>
+          <small>{{ row.count }} · {{ percent(row.probability) }}</small>
+        </div>
+      }
+    </div>
+    <small>Consideramos letras e caracteres chineses, sem espaços, pontuação ou distinção entre maiúsculas e minúsculas; acentos são preservados.</small>
+  }
+  @case ('language-zipf') {
+    <div class="legend"><span><i class="actual"></i> Contagem observada</span><span><i class="ideal"></i> Referência f(1)/r</span></div>
+    <div class="bars zipf-bars">
+      @for (row of zipfRows(); track row.token) {
+        <div class="bar-row">
+          <span class="rank">{{ row.rank }}</span>
+          <strong>{{ row.token }}</strong>
+          <div class="track" [attr.aria-label]="'Contagem ' + row.count + ', referência ' + format(row.expected)">
+            <i [style.width.%]="row.actualWidth"></i>
+            <b class="ideal-marker" [style.left.%]="row.idealWidth"></b>
+          </div>
+          <small>{{ row.count }} / {{ format(row.expected) }}</small>
+        </div>
+      }
+    </div>
+    <small>Eixo linear de contagem; em caso de empate, a ordem é lexical. A curva de referência é ilustrativa, não um ajuste estatístico.</small>
+  }
+  @case ('language-context') {
+    <div class="sample">
+      <small>Contextos mais frequentes com sucessor</small>
+      <div class="context-list">
+        @for (name of contextNames; track name) {
+          <span [class.selected]="name === context().token">{{ name }}</span>
+        }
+      </div>
+      <p><strong>{{ context().token }}</strong> <span class="missing-word">?</span></p>
+    </div>
+    <dl class="readouts">
+      <div><dt>Ocorrências com sucessor</dt><dd>{{ following().length }}</dd></div>
+      <div><dt>Sucessores distintos</dt><dd>{{ conditionalRows().length }}</dd></div>
+    </dl>
+    <div class="legend"><span><i class="actual"></i> Dado o contexto</span><span><i class="ideal"></i> Sem contexto</span></div>
+    <div class="conditional-list">
+      @for (row of contextShown(); track row.token) {
+        <div class="conditional-row">
+          <strong>{{ row.token }}</strong>
+          <div class="two-tracks">
+            <div class="track"><i [style.width.%]="row.probability * 100"></i></div>
+            <div class="track baseline"><i [style.width.%]="row.baseline * 100"></i></div>
+          </div>
+          <small>{{ percent(row.probability) }} / {{ percent(row.baseline) }}<br>Surpresa: {{ information(row.probability) }}</small>
+        </div>
+      }
+    </div>
+    @if (remainingProbability() > 0) { <small>Outros sucessores: {{ percent(remainingProbability()) }} da distribuição condicional.</small> }
+    <small>Probabilidades empíricas do corpus português; não atravessamos fins de frase.</small>
+  }
+  @case ('language-redundancy') {
+    <div class="sample mask-text">
+      @for (part of maskedParts(); track $index) {
+        @if (part.hidden && !reveal()) { <span class="blank" aria-label="palavra ocultada">▰</span> } @else {
+          <span [class.revealed]="part.hidden">{{ part.text }}</span>
+        }
+      }
+    </div>
+    <dl class="readouts">
+      <div><dt>Palavras ocultadas</dt><dd>{{ hidden().size }} / {{ maskedCount }}</dd></div>
+      <div><dt>Palavras restantes</dt><dd>{{ maskedCount - hidden().size }}</dd></div>
+    </dl>
+    <button type="button" class="action" (click)="reveal.set(!reveal())">{{ reveal() ? 'Ocultar novamente' : 'Revelar e conferir' }}</button>
+    <small>As lacunas são cumulativas e escolhidas com uma semente fixa; pontuação e espaços permanecem. Não é um teste de compreensão nem uma medida da entropia da língua.</small>
+  }
+  @case ('language-markov') {
+    <div class="sample">
+      <small>Sequência gerada · semente {{ seed() }}</small>
+      <div class="generated">
+        @for (token of generated().tokens; track $index) {
+          <span>{{ token }}</span>
+        }
+      </div>
+    </div>
+    <dl class="readouts">
+      <div><dt>Palavras geradas</dt><dd>{{ generated().tokens.length }}</dd></div>
+      <div><dt>Recuos para contexto menor</dt><dd>{{ generated().backoffs }}</dd></div>
+    </dl>
+    <button type="button" class="action" (click)="seed.update(nextSeed)">Gerar outra sequência</button>
+    <small>Modelo treinado nas quatro traduções em português. Se um contexto não aparece com sucessor no corpus, o modelo tenta um contexto menor; não há compreensão semântica.</small>
+  }
+  @case ('language-entropy') {
+    <div class="entropy-cards">
+      @for (row of entropyRows(); track row.name) {
+        <section class="sample entropy-card">
+          <h3>{{ row.name }}</h3>
+          <dl class="readouts">
+            <div><dt>Ocorrências</dt><dd>{{ row.count }}</dd></div>
+            <div><dt>Símbolos distintos</dt><dd>{{ row.unique }}</dd></div>
+            <div><dt>H₀ · sem contexto</dt><dd>{{ format(row.h) }} bits</dd></div>
+            <div><dt>Máximo uniforme</dt><dd>{{ format(row.max) }} bits</dd></div>
+          </dl>
+          <p class="chart-label">Pares de sucessores ({{ row.pairs }} observações)</p>
+          <div class="entropy-row"><small>Sem contexto</small><div class="track"><i [style.width.%]="100 * row.marginal / row.max"></i></div><strong>{{ format(row.marginal) }}</strong></div>
+          <div class="entropy-row"><small>Com contexto</small><div class="track baseline"><i [style.width.%]="100 * row.conditional / row.max"></i></div><strong>{{ format(row.conditional) }}</strong></div>
+        </section>
+      }
+    </div>
+    <small>Valores em bits por unidade. As barras dos pares usam o mesmo conjunto de alvos e a mesma escala dentro de cada idioma. Amostra pequena: não estima a entropia real de uma língua nem sua complexidade ou significado.</small>
+  }
+}
+<details class="corpus-note">
+  <summary>De onde vêm os dados?</summary>
+  <p>Quatro histórias HSK 1 do próprio VisuaLab. Usamos as traduções em português já existentes e versões em inglês elaboradas para este módulo. Os tokens em mandarim vêm da segmentação editorial da seção Línguas. Não há corpus externo nem envio de dados.</p>
+  <ul>
+    @for (reading of readings; track reading.id) {
+      <li><a [routerLink]="['/linguas/mandarim', reading.id]">{{ reading.title }}</a></li>
+    }
+  </ul>
+</details>

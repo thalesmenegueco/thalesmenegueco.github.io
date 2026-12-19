@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "arquitetura-da-linguagem",
+  "title": "A arquitetura da linguagem",
+  "description": "Inspirado pela investigação de uma escrita desconhecida em A Chegada: descubra como probabilidades, padrões e contexto revelam estruturas de uma língua, mesmo antes de compreendermos suas palavras.",
+  "lessons": [
+    {
+      "id": "impressao-digital",
+      "title": "A impressão digital de uma língua",
+      "question": "Se você recebesse um texto em uma escrita desconhecida, o que conseguiria descobrir antes de saber o que ele significa?",
+      "intro": "Imagine que chegou uma mensagem de uma civilização desconhecida. Mesmo sem um dicionário, podemos contar os símbolos e procurar repetições. Aqui vamos comparar quatro histórias do VisuaLab em português, inglês e mandarim. O sentido geral das histórias é o mesmo, mas a representação escrita muda.",
+      "experiment": { "type": "language-frequency", "label": "Compare as distribuições de caracteres", "initial": 2 },
+      "observe": "Passe pelas três línguas. Quais são os caracteres mais frequentes? Compare a quantidade de ocorrências e de caracteres distintos. As barras mostram proporções do total de cada amostra, e não uma contagem bruta comum aos três textos.",
+      "formula": "p(s) = n(s) / N",
+      "explain": "n(s) é o número de ocorrências do símbolo s; N é o número total de caracteres contados. A frequência relativa p(s) estima a probabilidade de encontrar s ao escolher uma posição ao acaso naquela amostra. Removemos pontuação e espaços, preservamos acentos e normalizamos maiúsculas. Letras latinas e caracteres chineses não correspondem à mesma unidade linguística.",
+      "bridge": "Uma distribuição de frequência pode fornecer pistas para investigar escritas e códigos, mas não resolve sozinha a identificação ou tradução de uma língua. Os resultados dependem do tema, tamanho da amostra e regra de contagem.",
+      "quiz": {
+        "question": "Um símbolo ocorre 15 vezes em um texto de 100 caracteres. Qual é a frequência relativa dele?",
+        "options": ["15%", "1,5%", "85%"],
+        "correct": 0,
+        "feedback": "Dividimos 15 por 100, obtendo 0,15, equivalente a 15%."
+      },
+      "connection": "Além dos caracteres, as próprias palavras podem revelar uma distribuição surpreendente de frequências."
+    },
+    {
+      "id": "lei-de-zipf",
+      "title": "Palavras não são igualmente prováveis",
+      "question": "Por que algumas palavras reaparecem tantas vezes e outras aparecem apenas uma vez?",
+      "intro": "Ordene as palavras de uma coleção de histórias em português pela frequência observada. Em vez de procurar o significado delas, compare somente sua posição no ranking com o número de ocorrências. Uma referência matemática simples permite investigar o padrão.",
+      "experiment": { "type": "language-zipf", "label": "Explore o ranking real e uma referência de Zipf", "initial": 12 },
+      "observe": "Aumente o ranking até 30 posições. Observe como as primeiras palavras concentram ocorrências e como as posições seguintes podem ter contagens iguais. Compare cada barra com a marca de referência: em quais posições as contagens se aproximam ou se afastam dela?",
+      "formula": "f(r) ≈ f(1) / r",
+      "explain": "Na forma idealizada da lei de Zipf, a frequência f(r) de uma palavra de posição r é aproximadamente inversamente proporcional à posição. A referência do gráfico usa a contagem da palavra mais frequente como f(1). A distribuição observada pode divergir, especialmente em uma coleção pequena. O ranking mostra palavras sem distinguir maiúsculas, com acentos e hífens internos preservados.",
+      "bridge": "A expressão 1/r é uma função decrescente. Se o primeiro termo da curva ideal vale 30, o segundo vale 15 e o décimo vale 3. Uma regularidade estatística aproximada não implica que cada palavra deva obedecer exatamente à fórmula.",
+      "quiz": {
+        "question": "Pelo modelo ideal de Zipf, se f(1) = 60, qual seria a frequência de referência no sexto lugar?",
+        "options": ["36", "10", "360"],
+        "correct": 1,
+        "feedback": "A referência é 60/6 = 10. Isso é a previsão da curva, não necessariamente a contagem real do texto."
+      },
+      "connection": "A frequência geral de uma palavra não é a única pista: o que veio antes dela também pode alterar suas chances."
+    },
+    {
+      "id": "surpresa-da-proxima-palavra",
+      "title": "A surpresa da próxima palavra",
+      "question": "Saber a palavra anterior pode mudar a probabilidade da próxima?",
+      "intro": "Quando lemos uma frase incompleta, algumas continuações parecem mais naturais do que outras. Vamos transformar essa intuição em contagens. Escolha uma das seis palavras anteriores mais frequentes com sucessor nas histórias em português e observe as continuações encontradas.",
+      "experiment": { "type": "language-context", "label": "Investigue probabilidades com e sem contexto", "initial": 1 },
+      "observe": "Compare os seis contextos. Para um sucessor exibido, observe as duas barras, dado o contexto e sem contexto. Que palavras ficaram mais prováveis? Quando a probabilidade aumenta, o que acontece com a surpresa em bits?",
+      "formula": "P(B | A) = n(A,B) / n(A com sucessor); I(B | A) = −log₂ P(B | A)",
+      "explain": "Contamos pares de palavras adjacentes dentro de cada frase. A distribuição sem contexto usa todos os segundos elementos desses pares; a distribuição condicional usa apenas os pares cujo primeiro elemento é A. A surpresa é menor quando a probabilidade condicional de B é maior. Só exibimos sucessores observados, pois log₂(0) não é finito.",
+      "bridge": "Esta é a autoinformação do módulo A natureza da informação, agora aplicada a uma probabilidade condicional. Com poucas ocorrências, probabilidade empírica zero não significa que a combinação seja impossível na língua.",
+      "quiz": {
+        "question": "Uma palavra A aparece 8 vezes com sucessor. Em 2 dessas vezes, a próxima palavra é B. Qual é P(B | A) na amostra?",
+        "options": ["0,5", "0,75", "0,25"],
+        "correct": 2,
+        "feedback": "Das oito ocorrências relevantes, duas são A seguido de B: 2/8 = 0,25."
+      },
+      "connection": "Se o contexto oferece pistas sobre símbolos ausentes, talvez parte da mensagem possa ser inferida mesmo quando faltam palavras."
+    },
+    {
+      "id": "redundancia",
+      "title": "A linguagem é redundante?",
+      "question": "Quanto de um texto você consegue compreender quando algumas palavras desaparecem?",
+      "intro": "Uma transmissão com falhas pode deixar espaços vazios. Nesta história em português, vamos ocultar palavras progressivamente, mantendo a pontuação. Tente reconstruir o que falta antes de revelar a mensagem.",
+      "experiment": { "type": "language-redundancy", "label": "Oculte partes da mensagem", "initial": 25 },
+      "observe": "Experimente ocultar 10%, 30% e 60%. Antes de revelar, tente adivinhar algumas lacunas. Verifique se a sua reconstrução coincide exatamente com a original ou se apenas preserva uma ideia parecida. Em 100%, quais pistas ainda restam?",
+      "formula": "fração ocultada = M / N",
+      "explain": "N é o total de palavras, M é o número ocultado; o painel mostra as contagens reais após arredondamento. As posições ocultas são escolhidas por uma ordem pseudoaleatória fixa. Estrutura sintática, palavras próximas e conhecimentos do leitor podem ajudar na inferência, mas os resultados não medem diretamente redundância ou entropia de Shannon.",
+      "bridge": "Assim como na reconstrução de imagens de A realidade em bits, uma reconstrução plausível não garante a recuperação dos dados originais. Um leitor pode entender a ideia de uma frase e ainda adivinhar palavras diferentes das transmitidas.",
+      "quiz": {
+        "question": "Você recuperou o sentido de uma mensagem, mas adivinhou algumas palavras erradas. O que isso demonstra?",
+        "options": ["A mensagem foi recuperada sem perdas", "Compreender a ideia e recuperar os símbolos exatos são coisas diferentes", "As palavras ocultadas não tinham informação"],
+        "correct": 1,
+        "feedback": "Inferir o sentido pode ser possível sem recuperar exatamente a sequência de símbolos."
+      },
+      "connection": "Podemos ensinar uma máquina a usar padrões de sequência para gerar palavras, sem ensinar o que elas significam?"
+    },
+    {
+      "id": "cadeias-de-markov",
+      "title": "É possível gerar uma língua?",
+      "question": "Uma máquina que só aprendeu frequências de palavras pode produzir algo parecido com um texto?",
+      "intro": "O modelo abaixo recebe quatro histórias como dados de treinamento. Ele sorteia palavras a partir das frequências observadas. Ao aumentar o contexto, ele passa a considerar uma ou duas palavras anteriores antes de sortear a próxima.",
+      "experiment": { "type": "language-markov", "label": "Mude o tamanho do contexto da geração", "initial": 0 },
+      "observe": "Compare 0, 1 e 2 palavras de contexto mantendo a mesma semente. Onde surgem fragmentos que parecem mais coerentes? Gere outra sequência e compare. Observe o número de vezes em que o modelo precisou reduzir o contexto por falta de exemplos.",
+      "formula": "P(wₙ | w₁,…,wₙ₋₁) ≈ P(wₙ | últimas k palavras)",
+      "explain": "Com k = 0, cada palavra é sorteada independentemente pela frequência geral; com k = 1 ou 2, as frequências dos sucessores do contexto são usadas como distribuição. Quando o contexto não tem sucessores, o modelo recua para uma versão mais curta. As transições são aprendidas dentro de frases, mas a saída é uma sequência contínua de 30 palavras; não há aprendizado explícito de pontuação, significado ou gramática.",
+      "bridge": "Modelos de linguagem procuram prever sequências, mas sistemas modernos têm arquiteturas muito mais complexas do que este modelo de contexto curto. A geração de uma frase reconhecível não é evidência de compreensão, e repetir um trecho do corpus não é inventar uma língua.",
+      "quiz": {
+        "question": "Qual informação o modelo com k = 2 utiliza diretamente para escolher a próxima palavra?",
+        "options": ["O significado de todo o parágrafo", "As duas palavras anteriores, se houver exemplos com esse contexto", "A posição de cada letra no alfabeto"],
+        "correct": 1,
+        "feedback": "O modelo consulta as ocorrências do contexto de até duas palavras; quando não encontra exemplos, recua."
+      },
+      "connection": "Vamos reunir essas distribuições em uma medida de incerteza e comparar o efeito da informação sobre a previsibilidade."
+    },
+    {
+      "id": "informacao-sem-significado",
+      "title": "A informação sem o significado",
+      "question": "É possível medir a incerteza de um texto sem compreender o que ele diz?",
+      "intro": "Retome os mesmos quatro textos em três idiomas. Vamos calcular a entropia das distribuições observadas, primeiro tratando caracteres como símbolos e depois tratando palavras como símbolos. Também investigaremos quanto a incerteza empírica muda ao conhecer o símbolo anterior.",
+      "experiment": { "type": "language-entropy", "label": "Alterne a unidade de análise", "initial": 0 },
+      "observe": "Compare as medidas em caracteres e palavras. Observe que o conjunto de símbolos e o máximo uniforme mudam. Dentro de cada idioma, compare as duas barras dos pares: a entropia condicional é maior ou menor que a marginal calculada sobre os mesmos sucessores?",
+      "formula": "H(X) = −Σ p(x) log₂ p(x); H(Y | X) = Σ p(x) H(Y | X=x)",
+      "explain": "H₀ é a entropia empírica de todos os símbolos contados; seu máximo para V símbolos distintos é log₂(V), se forem equiprováveis. Para os pares adjacentes, medimos separadamente H(Y), a entropia dos sucessores, e H(Y | X), a média ponderada das entropias condicionais dado o símbolo anterior. As duas medidas dos pares usam os mesmos alvos. Conhecer o contexto não aumenta a entropia condicional média. Em amostras pequenas, contextos raros podem reduzir artificialmente a estimativa.",
+      "bridge": "A entropia de Shannon mede incerteza sobre símbolos em uma distribuição, não riqueza de pensamento, facilidade de aprendizagem ou significado. Letras, caracteres chineses e palavras não são unidades equivalentes; nossas três amostras não representam a totalidade dos idiomas.",
+      "quiz": {
+        "question": "Uma amostra de mandarim tem uma entropia por caractere maior que uma amostra de português. Podemos concluir que uma língua é mais complexa que a outra?",
+        "options": ["Sim, porque entropia mede inteligência", "Sim, desde que ambas tenham pontuação", "Não, pois a unidade, a distribuição e a amostra influenciam a medida"],
+        "correct": 2,
+        "feedback": "O valor descreve a distribuição e a unidade escolhidas. Não mede diretamente a complexidade ou o significado de uma língua."
+      },
+      "connection": "Da frequência de um caractere à geração de uma sequência, você investigou padrões sem depender de significado. As próximas pontes são compressão de textos, reconhecimento de padrões e modelos de linguagem."
+    }
+  ]
+}

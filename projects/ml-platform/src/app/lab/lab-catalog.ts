@@ -1,3 +1,4 @@
+import arquiteturaDaLinguagem from './modules/arquitetura-da-linguagem.json';
 import realidadeEmBits from './modules/realidade-em-bits.json';
 import type { LabModule } from './lab.types';
 import daOrdemAoCaos from './modules/da-ordem-ao-caos.json';
@@ -20,4 +21,5 @@ export const BUNDLED_LAB_MODULES: readonly LabModule[] = [
   matematicaDosCiclos as unknown as LabModule,
   daOrdemAoCaos as unknown as LabModule,
   realidadeEmBits as unknown as LabModule,
+  arquiteturaDaLinguagem as unknown as LabModule,
 ];

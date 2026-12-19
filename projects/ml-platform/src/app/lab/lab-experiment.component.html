@@ -12,8 +12,11 @@
     (input)="onSlide($event)"
   />
 
+  @let language = languageMode();
   @if (imageMode(); as mode) {
     <app-lab-image-visual [mode]="mode" [position]="value()" />
+  } @else if (language) {
+    <app-lab-language-visual [mode]="language" [position]="value()" />
   } @else {
     @switch (type()) {
       @case ('entropy') {

@@ -27,7 +27,15 @@ export const LAB_EXPERIMENT_TYPES = [
   'image-rle',
   'image-lossy',
   'image-reconstruction',
+  'language-frequency',
+  'language-zipf',
+  'language-context',
+  'language-redundancy',
+  'language-markov',
+  'language-entropy',
 ] as const;
+
+export type LabLanguageMode = Extract<(typeof LAB_EXPERIMENT_TYPES)[number], `language-${string}`>;
 
 export type LabImageMode = Extract<(typeof LAB_EXPERIMENT_TYPES)[number], `image-${string}`>;
 
@@ -114,4 +122,10 @@ export const LAB_EXPERIMENT_RANGES: Record<
   'image-rle': { min: 1, max: 32, step: 1, integer: true },
   'image-lossy': { min: 1, max: 8, step: 1, integer: true },
   'image-reconstruction': { min: 2, max: 6, step: 1, integer: true },
+  'language-frequency': { min: 0, max: 2, step: 1, integer: true },
+  'language-zipf': { min: 5, max: 30, step: 1, integer: true },
+  'language-context': { min: 1, max: 6, step: 1, integer: true },
+  'language-redundancy': { min: 0, max: 100, step: 1, integer: true },
+  'language-markov': { min: 0, max: 2, step: 1, integer: true },
+  'language-entropy': { min: 0, max: 1, step: 1, integer: true },
 };

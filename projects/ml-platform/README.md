@@ -204,7 +204,7 @@ Cada número abaixo traz a data em que foi medido; o gate é a fonte:
   outras três matérias de ML estão em `coming-soon`, e os limites delas estão declarados em
   [`content-source/README.md`](content-source/README.md).
 - A seção de Experimentos está no ar em `/experimentos`: os módulos incluídos `natureza`, `natureza-das-funcoes`,
-  `matematica-dos-ciclos`, `da-ordem-ao-caos` e `realidade-em-bits` (6 lições cada) e **16 tipos de experimento** (2026-12-17). Os specs de `src/app/lab/` entram na mesma suíte.
+  `matematica-dos-ciclos`, `da-ordem-ao-caos`, `realidade-em-bits` e `arquitetura-da-linguagem` (6 lições cada) e **22 tipos de experimento** (2026-12-18). Os specs de `src/app/lab/` entram na mesma suíte.
 - A seção de Línguas está no ar em `/linguas`: **22 textos** (contados em `mandarin-texts.ts` em 2026-12-17: HSK 1 a 5 com 4, 6, 6, 4 e 2) cobrindo
   histórias, cultura, humor e expressões, com dicionário próprio (o "273 palavras" de 2026-11-09 está velho e não foi remedido; cada entrada com simplificado,
   tradicional, pinyin e glosa pt-BR) e tema claro/escuro persistido por seção. O gate é

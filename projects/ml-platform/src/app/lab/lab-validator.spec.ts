@@ -115,6 +115,22 @@ describe('validateLabModule', () => {
     }
   });
 
+  it('validates all six language slider ranges', () => {
+    const ranges = [
+      ['language-frequency', 0, 2], ['language-zipf', 5, 30], ['language-context', 1, 6],
+      ['language-redundancy', 0, 100], ['language-markov', 0, 2], ['language-entropy', 0, 1],
+    ] as const;
+    for (const [type, min, max] of ranges) {
+      const withInitial = (initial: number) =>
+        module({ lessons: [lesson({ experiment: { type, label: 'Linguagem', initial } })] });
+      expect(() => validateLabModule(withInitial(min))).not.toThrow();
+      expect(() => validateLabModule(withInitial(max))).not.toThrow();
+      rejects(withInitial(min - 1), 'initial');
+      rejects(withInitial(max + 1), 'initial');
+      rejects(withInitial(min + 0.5), 'inteiro');
+    }
+  });
+
   it('checks polynomial coefficients only for the function experiment', () => {
     const fn = (coefficients: unknown) =>
       module({ lessons: [lesson({ experiment: { type: 'function', label: 'x', initial: 50, coefficients } })] });

@@ -162,6 +162,39 @@ describe('lab routing and lesson flow', () => {
     }
   });
 
+  it('renders all language lessons and responds to each slider', async () => {
+    const languageModule = BUNDLED_LAB_MODULES.find(m => m.id === 'arquitetura-da-linguagem')!;
+    const harness = await RouterTestingHarness.create();
+    for (const lesson of languageModule.lessons) {
+      await harness.navigateByUrl('/experimentos/arquitetura-da-linguagem/' + lesson.id, LabLessonComponent);
+      const el = harness.routeNativeElement as HTMLElement;
+      const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+      expect(slider.value).toBe(String(lesson.experiment.initial));
+      const visual = el.querySelector('app-lab-language-visual')!;
+      expect(visual).toBeTruthy();
+      const before = visual.textContent;
+      slider.value = slider.value === slider.min ? slider.max : slider.min;
+      slider.dispatchEvent(new Event('input'));
+      harness.detectChanges();
+      expect(visual.textContent).not.toBe(before);
+      if (lesson.id === 'redundancia') {
+        slider.value = slider.max;
+        slider.dispatchEvent(new Event('input'));
+        harness.detectChanges();
+        expect(visual.querySelectorAll('.blank').length).toBeGreaterThan(0);
+        visual.querySelector<HTMLButtonElement>('.action')!.click();
+        harness.detectChanges();
+        expect(visual.querySelectorAll('.blank').length).toBe(0);
+      }
+      if (lesson.id === 'cadeias-de-markov') {
+        const sample = visual.querySelector('.generated')?.textContent;
+        visual.querySelector<HTMLButtonElement>('.action')!.click();
+        harness.detectChanges();
+        expect(visual.querySelector('.generated')?.textContent).not.toBe(sample);
+      }
+    }
+  });
+
   it('says so for an unknown module instead of rendering a blank page', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/experimentos/nao-existe/x', LabLessonComponent);

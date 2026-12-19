@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { LabCycleVisualComponent } from './lab-cycle-visual.component';
 import { LabImageVisualComponent, imageChannelLabel } from './lab-image-visual.component';
+import { LabLanguageVisualComponent, languageSliderLabel } from './lab-language-visual.component';
 import { LabLogisticVisualComponent } from './lab-logistic-visual.component';
 import {
   ChangeDetectionStrategy,
@@ -25,6 +26,7 @@ import {
   type LabExperiment,
   type LabExperimentType,
   type LabImageMode,
+  type LabLanguageMode,
 } from './lab.types';
 
 let nextId = 0;
@@ -48,7 +50,7 @@ const formatBits = (n: number) =>
  */
 @Component({
   selector: 'app-lab-experiment',
-  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent, LabImageVisualComponent],
+  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent, LabImageVisualComponent, LabLanguageVisualComponent],
   templateUrl: './lab-experiment.component.html',
   styleUrl: './lab-experiment.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,6 +62,7 @@ export class LabExperimentComponent {
 
   readonly type = computed<LabExperimentType>(() => this.experiment().type);
   readonly imageMode = computed(() => this.type().startsWith('image-') ? this.type() as LabImageMode : null);
+  readonly languageMode = computed(() => this.type().startsWith('language-') ? this.type() as LabLanguageMode : null);
   readonly range = computed(() => LAB_EXPERIMENT_RANGES[this.type()]);
 
   /** The slider position. For `bits` it is the number of bits. */
@@ -90,6 +93,8 @@ export class LabExperimentComponent {
 
   readonly label = computed(() => {
     const v = this.value();
+    const language = this.languageMode();
+    if (language) return languageSliderLabel(language, v);
     switch (this.type()) {
       case 'image-resolution':
       case 'image-reconstruction':

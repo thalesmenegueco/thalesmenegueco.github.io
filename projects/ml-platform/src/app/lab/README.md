@@ -88,6 +88,10 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 | `modules/natureza-das-funcoes.json` | 6 lições de pré-cálculo sobre funções polinomiais, domínio, imagem, crescimento, raízes e simetria |
 | `modules/matematica-dos-ciclos.json` | 6 lições sobre radianos, projeções, periodicidade e parâmetros de ondas |
 | `lab-cycle-visual.component.*` | visualização de círculo unitário sincronizado com seno/cosseno e comparação de ondas |
+| `modules/arquitetura-da-linguagem.json` | 6 lições sobre frequência, Zipf, contexto, redundância, Markov e entropia de textos |
+| `lab-language-corpus.ts` | quatro histórias HSK 1, traduções e segmentação compartilhadas da seção Línguas, e versões inglesas |
+| `lab-language-math.ts` | contagem Unicode, distribuição, sucessores, entropias, máscaras e geração pseudoaleatória |
+| `lab-language-visual.component.*` | gráficos, texto interativo, geração e métricas de linguagem |
 | `modules/realidade-em-bits.json` | 6 lições sobre resolução, profundidade, canais RGB, RLE, quantização com perdas e reconstrução |
 | `lab-image-math.ts` | geração de raster original, redução, ampliação, quantização, máscara RGB, codificação/decodificação RLE e diferenças |
 | `lab-image-visual.component.*` | comparação de imagens por canvas, paleta, sequências e métricas |
@@ -193,6 +197,7 @@ Decisão sem registro é opinião. Cada mudança de desenho da seção fica aqui
 | 2026-12-17 | **Pré-cálculo: A matemática dos ciclos.** Novos tipos `unit-circle` e `wave`, com um slider por lição, e módulo autorado de 6 lições. Compatíveis com JSON v1; os tipos anteriores e a persistência não mudam. | `lab.types.ts`, `lab-math.ts`, `lab-cycle-visual.component.*`, `modules/matematica-dos-ciclos.json` |
 | 2026-12-17 | **Pré-cálculo: Da ordem ao caos.** Novos tipos `logistic-iteration` e `logistic-map` com vistas de trajetória, bifurcação e sensibilidade, módulo de 6 lições. Um slider por lição; amostras numéricas finitas. Compatíveis com JSON v1. | `lab.types.ts`, `lab-math.ts`, `lab-logistic-visual.component.*`, `modules/da-ordem-ao-caos.json` |
 | 2026-12-17 | **A realidade em bits.** Módulo de 6 lições e seis tipos de experimentos de raster. Dados originais calculados localmente, um slider por lição; tamanhos teóricos, sem dependências novas e com compatibilidade JSON v1. | `lab-image-math.ts`, `lab-image-visual.component.*`, `modules/realidade-em-bits.json` |
+| 2026-12-18 | **A arquitetura da linguagem.** Seis lições e seis tipos com dados de histórias HSK 1 do VisuaLab e traduções em português e inglês. Estatísticas de amostras finitas, geração Markov com semente e botão de confirmação de lacunas. Compatível com JSON v1. | `lab-language-corpus.ts`, `lab-language-math.ts`, `lab-language-visual.component.*`, `modules/arquitetura-da-linguagem.json` |
 
 ## Ideias para o futuro
 
@@ -204,13 +209,10 @@ Ideias, não compromisso: nenhuma está planejada. Cada uma diz por que importa.
   quem não sabe por onde começar, sem voltar a impor ordem: o percurso seria sugestão, não bloqueio.
 - **(c) Tema claro, como o da seção de Línguas.** Só se a leitura em tela clara fizer falta. Hoje a
   seção segue o tema escuro da plataforma.
-- **(d) Mais tipos de experimento.** Codificação de Huffman, ruído e correção de erro, lei de Zipf em
-  texto, derivada e inclinação sobre a curva de entropia, séries de Fourier, expoentes de Lyapunov,
+- **(d) Mais tipos de experimento.** Codificação de Huffman, ruído e correção de erro, derivada e inclinação sobre a curva de entropia, séries de Fourier, expoentes de Lyapunov,
   geometria (transformações, projeção). Cada um é um tipo novo no motor, e é o que tira um módulo do
   caso de JSON puro.
-- **(e) Ponte com a seção de Línguas.** Medir entropia e frequência de caracteres em um texto de
-  mandarim. Liga linguística e teoria da informação, que é o fio condutor da plataforma, e os textos de
-  `src/app/languages/` já servem de corpus.
+- **(e) Ampliar a ponte com a seção de Línguas.** O módulo A arquitetura da linguagem já usa quatro histórias HSK 1; no futuro, permitir escolher outros textos e níveis para comparar as distribuições.
 - **(f) Experimentos com mais de um controle ou animação.** Exige estender o motor: um campo `controls`
   no JSON, ou um componente por arquivo de experimento. Sem isso, arrastar e animar ficam de fora.
 - **(g) Home com "um experimento por visita".** Hoje o card do Lab é um bloco isolado. Sugerir um
