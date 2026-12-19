@@ -99,6 +99,22 @@ describe('validateLabModule', () => {
     rejects(withExperiment({ type: 'logistic-map', label: 'x', initial: 401, logisticView: 'orbit' }), 'entre 100 e 400');
   });
 
+  it('validates the six image slider ranges', () => {
+    const ranges = [
+      ['image-resolution', 2, 6], ['image-depth', 1, 8], ['image-rgb', 0, 7],
+      ['image-rle', 1, 32], ['image-lossy', 1, 8], ['image-reconstruction', 2, 6],
+    ] as const;
+    for (const [type, min, max] of ranges) {
+      const withInitial = (initial: number) =>
+        module({ lessons: [lesson({ experiment: { type, label: 'Imagem', initial } })] });
+      expect(() => validateLabModule(withInitial(min))).not.toThrow();
+      expect(() => validateLabModule(withInitial(max))).not.toThrow();
+      rejects(withInitial(min - 1), 'initial');
+      rejects(withInitial(max + 1), 'initial');
+      rejects(withInitial(min + 0.5), 'inteiro');
+    }
+  });
+
   it('checks polynomial coefficients only for the function experiment', () => {
     const fn = (coefficients: unknown) =>
       module({ lessons: [lesson({ experiment: { type: 'function', label: 'x', initial: 50, coefficients } })] });

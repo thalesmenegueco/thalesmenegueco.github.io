@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "realidade-em-bits",
+  "title": "A realidade em bits",
+  "description": "Inspirado pela ideia de um mundo digital em Matrix: descubra como pixels, cores e bits representam imagens, e o que acontece quando tentamos armazená-las com menos dados.",
+  "lessons": [
+    {
+      "id": "mundo-em-pixels",
+      "title": "O mundo em pixels",
+      "question": "Quanto da paisagem desaparece quando diminuímos o número de pixels?",
+      "intro": "Uma paisagem digital pode ser descrita como uma grade de pequenas amostras de cor. Observe esta paisagem original de 64 × 64 pixels e experimente representá-la com grades menores. As duas imagens ocupam o mesmo espaço na tela para facilitar a comparação.",
+      "experiment": { "type": "image-resolution", "label": "Aproxime a mesma paisagem com menos amostras", "initial": 4 },
+      "observe": "Compare as grades 8 × 8, 16 × 16 e 32 × 32. O que acontece com os contornos das montanhas e do sol? Ao dobrar a dimensão da grade, por quanto se multiplica o número de pixels armazenados?",
+      "formula": "N = largura × altura; B = N × 24 bits",
+      "explain": "Cada pixel tem três canais de 8 bits neste modelo RGB. Assim, uma grade quadrada de lado n contém n² pixels e requer 24n² bits de dados brutos. O experimento calcula a média de cada bloco de pixels para reduzir a resolução e amplia a amostra sem suavização. A fonte já é digital: não é uma medida da resolução da realidade física.",
+      "bridge": "Esse processo é uma forma de amostragem espacial. Aumentar a resolução dobra as amostras em cada dimensão e quadruplica a contagem de pixels. Assim, o custo em bits cresce quadraticamente com o lado da imagem.",
+      "quiz": {
+        "question": "Quantos pixels uma grade de 32 × 32 contém em relação a uma de 16 × 16?",
+        "options": ["Duas vezes mais", "Quatro vezes mais", "O mesmo número"],
+        "correct": 1,
+        "feedback": "16² = 256 e 32² = 1024. Dobrar as duas dimensões multiplica a contagem por quatro."
+      },
+      "connection": "Além da quantidade de pixels, podemos variar a quantidade de informação que descreve cada um."
+    },
+    {
+      "id": "tons-de-cinza",
+      "title": "Quantos tons existem?",
+      "question": "Com apenas um bit por pixel, como uma paisagem pode ser representada?",
+      "intro": "Agora observe uma versão em escala de cinza da mesma paisagem. Não vamos reduzir a grade: todos os seus pixels permanecem. Vamos reduzir a quantidade de valores permitidos para cada pixel.",
+      "experiment": { "type": "image-depth", "label": "Varie a quantidade de bits de cada tom", "initial": 2 },
+      "observe": "Coloque o controle em 1 bit e observe a paleta. Depois compare 2, 4 e 8 bits. Quando o céu começa a perder as faixas de cor? Quantos tons são possíveis com 4 bits?",
+      "formula": "L = 2ᵇ; B = N × b bits",
+      "explain": "Com b bits, há 2ᵇ códigos possíveis. A quantização arredonda cada intensidade para o nível disponível mais próximo. Neste exemplo, os níveis são igualmente espaçados de 0 a 255. O painel distingue níveis possíveis daqueles realmente presentes na imagem. Com 8 bits, a quantização preserva os valores de cinza originais.",
+      "bridge": "O mesmo princípio das potências de dois do módulo A natureza da informação reaparece aqui. Ainda que tenhamos 256 códigos disponíveis, a imagem pode usar apenas parte deles. Profundidade de bits não é o mesmo que entropia observada.",
+      "quiz": {
+        "question": "Quantos níveis de cinza são representáveis com 4 bits por pixel?",
+        "options": ["8", "4", "16"],
+        "correct": 2,
+        "feedback": "2⁴ = 16: cada bit a mais dobra o número de códigos possíveis."
+      },
+      "connection": "Para representar cores, vamos combinar três intensidades em um mesmo pixel."
+    },
+    {
+      "id": "matematica-das-cores",
+      "title": "A matemática das cores",
+      "question": "Como três números conseguem representar milhões de cores?",
+      "intro": "Cada pixel RGB guarda intensidades de vermelho (R), verde (G) e azul (B). Explore quais partes da paisagem aparecem quando preservamos canais diferentes. A sequência de oito combinações do controle corresponde aos três bits de uma máscara de canais.",
+      "experiment": { "type": "image-rgb", "label": "Selecione os canais que permanecem visíveis", "initial": 7 },
+      "observe": "Passe pelas oito posições: nenhum canal, B, G, G+B, R, R+B, R+G e R+G+B. Observe a cor da paisagem e os números de um pixel fixo. Qual combinação restaura a imagem original?",
+      "formula": "Cor = (R, G, B); 256³ = 2²⁴ = 16.777.216 possibilidades",
+      "explain": "Cada canal assume um inteiro entre 0 e 255. Os três juntos usam 24 bits por pixel, sem transparência. Zerar um canal remove sua contribuição de luz naquela representação. Selecionar canais muda a imagem, mas neste experimento não muda seu custo bruto de armazenamento.",
+      "bridge": "RGB é uma representação aditiva de cor. Os valores numéricos dependem do espaço de cor utilizado; o número de códigos RGB não é uma medida de quantas cores um olho humano distingue. Na máscara, os bits têm pesos 4 (R), 2 (G) e 1 (B).",
+      "quiz": {
+        "question": "Qual combinação representa amarelo no RGB aditivo idealizado?",
+        "options": ["R e G no máximo, B em zero", "G e B no máximo, R em zero", "Apenas B no máximo"],
+        "correct": 0,
+        "feedback": "O amarelo é representado por (255, 255, 0): vermelho e verde no máximo, sem azul."
+      },
+      "connection": "Agora que sabemos contar os bits de uma imagem, podemos investigar se há uma forma mais econômica de armazená-los."
+    },
+    {
+      "id": "menos-dados-mesma-imagem",
+      "title": "Menos dados, mesma imagem",
+      "question": "É possível diminuir o tamanho de uma imagem sem perder um único pixel?",
+      "intro": "Imagine uma imagem binária de 32 × 32 pixels, com regiões claras e escuras. Em vez de repetir cada valor, podemos armazenar quantas vezes ele se repete em sequência. A segunda imagem é realmente decodificada a partir dessas sequências.",
+      "experiment": { "type": "image-rle", "label": "Aumente ou diminua as regiões de pixels repetidos", "initial": 8 },
+      "observe": "Compare blocos de largura 1, 8 e 32. A imagem decodificada permanece igual à original? Em qual situação a codificação passa a ocupar mais bits do que os dados brutos?",
+      "formula": "B bruto = 32² = 1024 bits; B RLE = 6 × número de sequências",
+      "explain": "Run-length encoding (RLE) representa cada sequência contínua de uma linha por um bit de cor e cinco bits para comprimento menos um (comprimentos de 1 a 32). O total considera dimensões conhecidas e não inclui metadados. O erro é zero porque a decodificação repõe todos os pixels. Se houver muitas alternâncias, a representação pode crescer em vez de encolher.",
+      "bridge": "Redundância é informação repetida ou previsível que pode permitir descrições mais curtas. A RLE explora repetições consecutivas; algoritmos diferentes exploram outros padrões. Nem todo dado pode ser comprimido por um método específico.",
+      "quiz": {
+        "question": "O que caracteriza esta compressão como sem perdas?",
+        "options": ["Sempre reduz o tamanho", "Cada pixel pode ser recuperado exatamente", "Utiliza tons parecidos com os originais"],
+        "correct": 1,
+        "feedback": "A propriedade essencial é reconstruir todos os dados exatamente. O tamanho codificado pode até aumentar."
+      },
+      "connection": "Se aceitarmos pequenas alterações nos pixels, podemos buscar reduções ainda maiores."
+    },
+    {
+      "id": "preco-da-simplificacao",
+      "title": "O preço da simplificação",
+      "question": "Quanto de precisão podemos descartar antes de perceber a diferença?",
+      "intro": "Voltamos agora à paisagem colorida. Vamos reduzir a precisão dos três canais RGB sem alterar o número de pixels. O mapa de diferenças mostra onde e quanto os canais foram modificados.",
+      "experiment": { "type": "image-lossy", "label": "Reduza a precisão dos canais RGB", "initial": 3 },
+      "observe": "Compare 8, 4 e 1 bit por canal. Observe a paisagem, o tamanho teórico e o erro médio por canal. Em 8 bits o mapa fica preto? Em 4 bits, a quantidade de dados se reduz à metade?",
+      "formula": "B = N × 3b; MAE = Σ|original − quantizado| / (3N)",
+      "explain": "Quantizar cada canal em 2ᵇ níveis reduz a representação para 3b bits por pixel, assumindo códigos compactados sem cabeçalhos. Este é um modelo de codificação com perdas por quantização, não uma simulação de JPEG. O MAE mede a diferença absoluta média nos valores de canal de 0 a 255; zero indica igualdade numérica. A percepção humana também depende de contraste e contexto, por isso o MAE não mede sozinho a qualidade visual.",
+      "bridge": "A quantização é uma transformação muitos-para-um: diferentes intensidades originais podem receber o mesmo código. Não basta expandir novamente os códigos para recuperar a intensidade exata de cada pixel.",
+      "quiz": {
+        "question": "Ao reduzir de 8 para 4 bits por canal, mantendo todos os pixels, qual é o custo bruto por pixel?",
+        "options": ["24 bits", "4 bits", "12 bits"],
+        "correct": 2,
+        "feedback": "São três canais de 4 bits, totalizando 12 bits por pixel — metade dos 24 originais."
+      },
+      "connection": "A perda também pode acontecer no espaço. Vamos reconstruir uma imagem após descartar amostras."
+    },
+    {
+      "id": "reconstruindo-a-realidade",
+      "title": "Reconstruindo a realidade",
+      "question": "Uma imagem ampliada contém novamente os detalhes que foram descartados?",
+      "intro": "Agora reduzimos a resolução da paisagem colorida calculando médias de blocos e depois reconstruímos uma grade de 64 × 64 pixels. A resolução exibida volta ao tamanho original, mas será que a informação também volta?",
+      "experiment": { "type": "image-reconstruction", "label": "Escolha a resolução disponível para reconstrução", "initial": 3 },
+      "observe": "Teste 8 × 8, 32 × 32 e 64 × 64 amostras. Compare a imagem reconstruída e o mapa de diferenças. Qual configuração recupera todos os pixels da fonte sem erro?",
+      "formula": "A = média dos pixels de cada bloco; reconstrução = repetir A no bloco",
+      "explain": "O dado guardado é a média RGB arredondada de cada bloco, com 24 bits por amostra. Na reconstrução por vizinho mais próximo, cada amostra replica o seu valor por todo o bloco. Os pixels reconstruídos não são necessariamente iguais aos originais, embora as duas imagens tenham a mesma dimensão final. Quando a grade armazenada é 64 × 64, os blocos têm um único pixel e o erro é zero.",
+      "bridge": "Interpolação pode criar valores intermediários mais suaves, mas não garante que sejam os detalhes originais. Modelos generativos também podem inferir detalhes plausíveis sem recuperar evidência que deixou de ser armazenada.",
+      "quiz": {
+        "question": "Por que ampliar a amostra de 8 × 8 para 64 × 64 não recupera necessariamente a paisagem original?",
+        "options": ["Porque a redução substituiu diferentes pixels pela mesma média", "Porque uma imagem digital nunca pode ser ampliada", "Porque o número de pixels permanece 64"],
+        "correct": 0,
+        "feedback": "A ampliação volta a produzir 4096 pixels, mas muitos repetem a média de um bloco. Os valores individuais descartados não estão nos dados guardados."
+      },
+      "connection": "Você explorou o custo e os limites de uma representação digital. Os mesmos princípios de codificação, redundância e perda de informação podem ser investigados em textos, áudio, medições e mundos gerados matematicamente."
+    }
+  ]
+}

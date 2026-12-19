@@ -21,7 +21,15 @@ export const LAB_EXPERIMENT_TYPES = [
   'wave',
   'logistic-iteration',
   'logistic-map',
+  'image-resolution',
+  'image-depth',
+  'image-rgb',
+  'image-rle',
+  'image-lossy',
+  'image-reconstruction',
 ] as const;
+
+export type LabImageMode = Extract<(typeof LAB_EXPERIMENT_TYPES)[number], `image-${string}`>;
 
 export type LabExperimentType = (typeof LAB_EXPERIMENT_TYPES)[number];
 
@@ -100,4 +108,10 @@ export const LAB_EXPERIMENT_RANGES: Record<
   wave: { min: 0, max: 100, step: 1, integer: true },
   'logistic-iteration': { min: 0, max: 60, step: 1, integer: true },
   'logistic-map': { min: 100, max: 400, step: 1, integer: true },
+  'image-resolution': { min: 2, max: 6, step: 1, integer: true },
+  'image-depth': { min: 1, max: 8, step: 1, integer: true },
+  'image-rgb': { min: 0, max: 7, step: 1, integer: true },
+  'image-rle': { min: 1, max: 32, step: 1, integer: true },
+  'image-lossy': { min: 1, max: 8, step: 1, integer: true },
+  'image-reconstruction': { min: 2, max: 6, step: 1, integer: true },
 };

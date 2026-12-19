@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { LabCycleVisualComponent } from './lab-cycle-visual.component';
+import { LabImageVisualComponent, imageChannelLabel } from './lab-image-visual.component';
 import { LabLogisticVisualComponent } from './lab-logistic-visual.component';
 import {
   ChangeDetectionStrategy,
@@ -23,6 +24,7 @@ import {
   LAB_EXPERIMENT_RANGES,
   type LabExperiment,
   type LabExperimentType,
+  type LabImageMode,
 } from './lab.types';
 
 let nextId = 0;
@@ -46,7 +48,7 @@ const formatBits = (n: number) =>
  */
 @Component({
   selector: 'app-lab-experiment',
-  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent],
+  imports: [NgTemplateOutlet, LabCycleVisualComponent, LabLogisticVisualComponent, LabImageVisualComponent],
   templateUrl: './lab-experiment.component.html',
   styleUrl: './lab-experiment.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,6 +59,7 @@ export class LabExperimentComponent {
   readonly sliderId = `lab-slider-${nextId++}`;
 
   readonly type = computed<LabExperimentType>(() => this.experiment().type);
+  readonly imageMode = computed(() => this.type().startsWith('image-') ? this.type() as LabImageMode : null);
   readonly range = computed(() => LAB_EXPERIMENT_RANGES[this.type()]);
 
   /** The slider position. For `bits` it is the number of bits. */
@@ -88,6 +91,17 @@ export class LabExperimentComponent {
   readonly label = computed(() => {
     const v = this.value();
     switch (this.type()) {
+      case 'image-resolution':
+      case 'image-reconstruction':
+        return `Resolução armazenada: ${2 ** v} × ${2 ** v}`;
+      case 'image-depth':
+        return `Profundidade: ${v} bits por pixel`;
+      case 'image-rgb':
+        return `Canais: ${imageChannelLabel(v)}`;
+      case 'image-rle':
+        return `Largura dos blocos: ${v} pixels`;
+      case 'image-lossy':
+        return `Profundidade: ${v} bits por canal`;
       case 'rle':
         return `Comprimento dos blocos: ${v}`;
       case 'log':

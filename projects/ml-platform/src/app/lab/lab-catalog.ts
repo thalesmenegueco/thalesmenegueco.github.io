@@ -1,3 +1,4 @@
+import realidadeEmBits from './modules/realidade-em-bits.json';
 import type { LabModule } from './lab.types';
 import daOrdemAoCaos from './modules/da-ordem-ao-caos.json';
 import matematicaDosCiclos from './modules/matematica-dos-ciclos.json';
@@ -18,4 +19,5 @@ export const BUNDLED_LAB_MODULES: readonly LabModule[] = [
   naturezaDasFuncoes as unknown as LabModule,
   matematicaDosCiclos as unknown as LabModule,
   daOrdemAoCaos as unknown as LabModule,
+  realidadeEmBits as unknown as LabModule,
 ];

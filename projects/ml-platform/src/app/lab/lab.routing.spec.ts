@@ -133,6 +133,35 @@ describe('lab routing and lesson flow', () => {
     expect(harness.routeNativeElement?.querySelector('.bifurcation-samples')?.getAttribute('d')).toBeTruthy();
   });
 
+  it('renders all image lessons and updates the actual raster and metrics', async () => {
+    const imageModule = BUNDLED_LAB_MODULES.find(m => m.id === 'realidade-em-bits')!;
+    const harness = await RouterTestingHarness.create();
+    for (const lesson of imageModule.lessons) {
+      await harness.navigateByUrl('/experimentos/realidade-em-bits/' + lesson.id, LabLessonComponent);
+      const el = harness.routeNativeElement as HTMLElement;
+      const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+      expect(slider.value).toBe(String(lesson.experiment.initial));
+      const canvases = el.querySelectorAll<HTMLCanvasElement>('app-lab-image-visual canvas');
+      expect(canvases.length).toBeGreaterThanOrEqual(2);
+      const pixelData = () => canvases[1].getContext('2d')!.getImageData(0, 0, canvases[1].width, canvases[1].height).data;
+      const before = pixelData();
+      slider.value = slider.value === slider.min ? slider.max : slider.min;
+      slider.dispatchEvent(new Event('input'));
+      harness.detectChanges();
+      await harness.fixture.whenStable();
+      harness.detectChanges();
+      expect(el.querySelector('.image-readouts')?.textContent).toBeTruthy();
+      expect(pixelData()).not.toEqual(before);
+      if (lesson.id === 'preco-da-simplificacao' || lesson.id === 'reconstruindo-a-realidade') {
+        expect(canvases.length).toBe(3);
+        slider.value = slider.max;
+        slider.dispatchEvent(new Event('input'));
+        harness.detectChanges();
+        expect(el.querySelector('.image-readouts')?.textContent).toContain('Erro médio por canal (0–255)0');
+      }
+    }
+  });
+
   it('says so for an unknown module instead of rendering a blank page', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/experimentos/nao-existe/x', LabLessonComponent);

@@ -88,6 +88,9 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 | `modules/natureza-das-funcoes.json` | 6 lições de pré-cálculo sobre funções polinomiais, domínio, imagem, crescimento, raízes e simetria |
 | `modules/matematica-dos-ciclos.json` | 6 lições sobre radianos, projeções, periodicidade e parâmetros de ondas |
 | `lab-cycle-visual.component.*` | visualização de círculo unitário sincronizado com seno/cosseno e comparação de ondas |
+| `modules/realidade-em-bits.json` | 6 lições sobre resolução, profundidade, canais RGB, RLE, quantização com perdas e reconstrução |
+| `lab-image-math.ts` | geração de raster original, redução, ampliação, quantização, máscara RGB, codificação/decodificação RLE e diferenças |
+| `lab-image-visual.component.*` | comparação de imagens por canvas, paleta, sequências e métricas |
 | `modules/da-ordem-ao-caos.json` | 6 lições sobre iteração, pontos fixos, ciclos, bifurcações e sensibilidade |
 | `lab-logistic-visual.component.*` | diagrama em teia, trajetórias, bifurcação amostrada e comparação de condições iniciais |
 | `testing/funcoes-exemplo.json` | fixture de importação (módulo de funções). Não é incluído; é o arquivo que os specs importam |
@@ -189,6 +192,7 @@ Decisão sem registro é opinião. Cada mudança de desenho da seção fica aqui
 | 2026-12-17 | **Pré-cálculo: A natureza das funções.** Novo módulo autorado com 6 lições usando o tipo existente `function`, sem alteração no motor ou no contrato v1. | `modules/natureza-das-funcoes.json`, `lab-catalog.ts` |
 | 2026-12-17 | **Pré-cálculo: A matemática dos ciclos.** Novos tipos `unit-circle` e `wave`, com um slider por lição, e módulo autorado de 6 lições. Compatíveis com JSON v1; os tipos anteriores e a persistência não mudam. | `lab.types.ts`, `lab-math.ts`, `lab-cycle-visual.component.*`, `modules/matematica-dos-ciclos.json` |
 | 2026-12-17 | **Pré-cálculo: Da ordem ao caos.** Novos tipos `logistic-iteration` e `logistic-map` com vistas de trajetória, bifurcação e sensibilidade, módulo de 6 lições. Um slider por lição; amostras numéricas finitas. Compatíveis com JSON v1. | `lab.types.ts`, `lab-math.ts`, `lab-logistic-visual.component.*`, `modules/da-ordem-ao-caos.json` |
+| 2026-12-17 | **A realidade em bits.** Módulo de 6 lições e seis tipos de experimentos de raster. Dados originais calculados localmente, um slider por lição; tamanhos teóricos, sem dependências novas e com compatibilidade JSON v1. | `lab-image-math.ts`, `lab-image-visual.component.*`, `modules/realidade-em-bits.json` |
 
 ## Ideias para o futuro
 

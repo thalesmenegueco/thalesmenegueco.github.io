@@ -1,0 +1,56 @@
+@let view = model();
+<div class="image-comparison">
+  <figure>
+    <figcaption>Original</figcaption>
+    <canvas [labRaster]="view.original" role="img" aria-label="Imagem raster de referência"></canvas>
+    <small>{{ view.original.size }} × {{ view.original.size }} pixels</small>
+  </figure>
+  <figure>
+    <figcaption>{{ view.outputLabel }}</figcaption>
+    <canvas [labRaster]="view.output" role="img" [attr.aria-label]="view.outputLabel"></canvas>
+    <small>
+      @if (mode() === 'image-resolution') {
+        {{ sampleSize() }} × {{ sampleSize() }} pixels, ampliados sem suavização
+      } @else if (mode() === 'image-reconstruction') {
+        Ampliada sem recuperar detalhes descartados
+      } @else {
+        {{ view.output.size }} × {{ view.output.size }} pixels
+      }
+    </small>
+  </figure>
+</div>
+@if (mode() === 'image-depth') {
+  <div class="gray-palette" aria-label="Paleta de tons de cinza possíveis">
+    @for (level of levels(); track level) {
+      <span [style.background-color]="'rgb(' + level + ',' + level + ',' + level + ')'"></span>
+    }
+  </div>
+}
+@if (mode() === 'image-rle') {
+  <div class="run-panel">
+    <small>Primeira linha codificada como (valor × comprimento):</small>
+    <div class="run-list">
+      @for (run of view.rows[0]; track $index) {
+        <span>{{ run.value }} × {{ run.length }}</span>
+      }
+    </div>
+    <small>Cada par usa 1 bit para o valor e 5 para comprimento − 1. As dimensões são conhecidas.</small>
+  </div>
+}
+@if (mode() === 'image-lossy' || mode() === 'image-reconstruction') {
+  <figure class="error-figure">
+    <figcaption>Mapa de diferenças absolutas por canal</figcaption>
+    <canvas [labRaster]="view.difference.image" role="img" aria-label="Mapa de diferenças: preto indica pixels iguais"></canvas>
+    <small>Preto = igualdade; intensidades maiores = diferenças maiores.</small>
+  </figure>
+}
+<dl class="image-readouts">
+  @for (stat of view.stats; track stat.label) {
+    <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+  }
+</dl>
+@if (mode() === 'image-rgb') {
+  <small>Os canais não selecionados são zerados. A imagem continua usando três canais de 8 bits.</small>
+} @else {
+  <small>Tamanho teórico dos dados de pixels, sem cabeçalhos, metadados ou preenchimento de arquivo.</small>
+}
