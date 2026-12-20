@@ -26,7 +26,7 @@ import { formatNumber } from '../../calculus.format';
 })
 export class DerivativeFunctionExplorerComponent implements OnInit {
   @ViewChild(PlotCanvasComponent) plot!: PlotCanvasComponent;
-  @Output() valueChange = new EventEmitter<number>();
+  @Output() valueChange = new EventEmitter<{ time: number; velocity: number }>();
 
   readonly x = signal(2);
   readonly formatNumber = formatNumber;
@@ -43,14 +43,18 @@ export class DerivativeFunctionExplorerComponent implements OnInit {
     this.draw(ctx, size);
 
   ngOnInit(): void {
-    this.valueChange.emit(this.x());
+    this.emitSample();
   }
 
   onX(event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
     this.x.set(value);
-    this.valueChange.emit(value);
+    this.emitSample();
     this.plot?.redraw();
+  }
+
+  private emitSample(): void {
+    this.valueChange.emit({ time: this.x(), velocity: this.metrics().velocity });
   }
 
   private draw(ctx: CanvasRenderingContext2D, size: PlotSize): void {

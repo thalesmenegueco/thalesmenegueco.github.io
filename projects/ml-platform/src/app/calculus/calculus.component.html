@@ -100,7 +100,7 @@
           }
           @case ('derivativeFunctionExplorer') {
             <app-derivative-function-explorer
-              (valueChange)="onWidgetValue($event)"
+              (valueChange)="onWidgetValue(step.validation.type === 'positiveDerivative' ? $event.velocity : $event.time)"
             />
           }
           @case ('rulePlayground') {

@@ -42,7 +42,7 @@ const drawers: Record<VisualizationType, Drawer> = {
   },
 
   braking: (ctx, size) => {
-    const bounds: PlotBounds = { xMin: 0, xMax: 5, yMin: 0, yMax: 55 };
+    const bounds: PlotBounds = { xMin: 0, xMax: 4, yMin: 0, yMax: 55 };
     const axis = drawGrid(ctx, size, bounds);
     drawCurve(
       ctx, size, axis, bounds,

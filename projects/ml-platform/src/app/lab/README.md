@@ -51,7 +51,7 @@ divergirem, o validador é o que a página aceita, e a spec está velha.
 
 1. **Gerar.** Abra um chat novo, anexe `MODULE_SPEC.md` e use o texto de [`PROMPT.md`](PROMPT.md),
    trocando `[TEMA]`. O resultado é um arquivo `.json` UTF-8.
-2. **Importar para testar.** Em `/experimentos`, clique em **Importar módulo** e escolha o arquivo.
+2. **Importar para testar.** Em `/experimentos`, abra **Importar um módulo próprio**, abaixo dos cartões, e escolha o arquivo.
    Se algo estiver fora do contrato, a página diz qual lição e qual campo, e nada é salvo. O módulo
    importado fica só neste navegador.
 3. **Guardar no repositório (opcional).** Coloque o JSON em `modules/` e acrescente o import em
@@ -102,6 +102,15 @@ Trilhas iniciais:
 | Linguagem e informação (`linguagem-e-informacao`) | `arquitetura-da-linguagem` |
 
 **Comportamento:**
+- O menu Experimentos abre `/experimentos` sem filtro; o retorno do hub aponta
+  para `/#experimentos`. A home chama a ação geral de “Ver todos os experimentos”.
+- A importação fica abaixo dos módulos, em um painel nativo recolhível “Importar um
+  módulo próprio”; o formato v1 e a lista de tipos ficam em uma subseção técnica
+  recolhível. O campo de arquivo permanece acessível por teclado, e mensagens de
+  erro permanecem no painel. O contrato e a validação não mudaram (VD-03).
+- O card mostra “Começar” quando não há lição concluída, “Continuar” quando há
+  pendências e “Revisar” quando todas estão concluídas; o último abre a primeira
+  lição como antes. Não houve mudança de progresso ou retomada (VD-04).
 - `/experimentos?trilha=<id>` filtra os módulos pelo ID da trilha. O hub oferece links para
   alternar entre as trilhas e para **Todos os módulos**.
 - `/experimentos` sem filtro (ou com um ID de trilha desconhecido) mostra todos os módulos uma
@@ -280,3 +289,13 @@ Ideias, não compromisso: nenhuma está planejada. Cada uma diz por que importa.
 - **(k) Conferência visual no navegador.** Ainda não foi feita. Os specs testam DOM e números, não o
   visual: layout, contraste e texto sobreposto podem estar errados com a suíte toda verde.
 
+## Precisão conceitual (VD-01, 2026-12-20)
+
+Correções pontuais nos módulos incluídos: códigos de comprimento fixo usam no mínimo
+⌈log₂ N⌉ bits; no mapa logístico em [0, 1] com 0 ≤ r ≤ 4, o ponto fixo não nulo
+existe para 1 < r ≤ 4 e a convergência não é necessariamente monotônica; dobrar
+cada dimensão de uma imagem quadrada quadruplica o número de pixels. A curva de
+autoinformação começa em p=0,01 (menor valor do controle), sem desenhar um valor finito
+em p=0. A curva de entropia mantém os extremos. Schema v1, IDs, trilhas e conclusões
+armazenadas não mudaram. Gate de conteúdo/matemática e matriz de verificação registrados
+na [linha de base](../../../docs/UX_DIDATICA_BASELINE.md).

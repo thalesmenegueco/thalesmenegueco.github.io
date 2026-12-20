@@ -12,12 +12,12 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     title: 'Velocidade de carregamento de um capacitor',
     scenarioTitle: 'Um sensor precisa carregar rapidamente',
     scenario:
-      'Um circuito RC alimenta um sensor. A tensão no capacitor cresce com o tempo, mas a velocidade desse crescimento diminui. O engenheiro precisa saber a taxa instantânea de aumento da tensão exatamente em t = 2 segundos para decidir se o sensor já pode ser ativado.',
+      'Um circuito RC alimenta um sensor. A tensão no capacitor cresce com o tempo, mas a velocidade desse crescimento diminui. O engenheiro precisa saber a taxa instantânea de aumento da tensão exatamente em t = 2 segundos para avaliar o carregamento. A decisão de ativar o sensor exigiria também um critério de ativação.',
     prompt:
       'Calcule a taxa instantânea de variação da tensão no capacitor no instante t = 2 s.',
     formula: String.raw`V(t)=5\left(1-e^{-0.5t}\right)\ \text{volts}`,
     answerLabel: 'Taxa de variação em volts por segundo',
-    answer: 1.8394,
+    answer: 0.9197,
     tolerance: 0.03,
     hint:
       'Derive V(t). A derivada de e^{-0.5t} envolve o fator -0.5. Depois substitua t = 2.',
@@ -37,7 +37,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     ],
     solution: [
       { latex: String.raw`V'(t)=5\cdot 0.5e^{-0.5t}=2.5e^{-0.5t}` },
-      { latex: String.raw`V'(2)=2.5e^{-1}\approx 1.8394\ \text{V/s}` },
+      { latex: String.raw`V'(2)=2.5e^{-1}\approx 0.9197\ \text{V/s}` },
     ],
     visualization: 'rc',
     takeaway:
@@ -50,7 +50,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     title: 'Distância de frenagem',
     scenarioTitle: 'Um veículo inicia uma frenagem',
     scenario:
-      'Durante um teste, a distância percorrida por um veículo depois do acionamento do freio é aproximada por s(t) = 24t - 3t², em metros, para os primeiros segundos. A equipe quer descobrir quando o veículo deixa de avançar e começa a estar completamente parado.',
+      'Durante um teste, a distância percorrida por um veículo depois do acionamento do freio é aproximada por s(t) = 24t - 3t², em metros, durante a frenagem, até o veículo atingir velocidade zero. A equipe quer descobrir quando o veículo atinge velocidade zero.',
     prompt:
       'Em quantos segundos o veículo atinge velocidade instantânea igual a zero?',
     formula: String.raw`s(t)=24t-3t^2\ \text{metros}`,
@@ -58,7 +58,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     answer: 4,
     tolerance: 0.02,
     hint:
-      'A velocidade é a derivada da distância. Derive s(t), iguale a zero e resolva a equação.',
+      'A velocidade é a derivada da posição. Derive s(t), iguale a zero e resolva a equação.',
     concepts: [
       {
         title: 'Posição e velocidade',
@@ -88,7 +88,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     title: 'Janela com área máxima',
     scenarioTitle: 'Projetar uma janela usando uma moldura limitada',
     scenario:
-      'Uma parede tem espaço para uma janela retangular. O arquiteto possui 20 metros de moldura para contornar a janela e quer obter a maior área envidraçada possível. A largura será x e a altura será 10 - x.',
+      'Uma parede tem espaço para uma janela retangular. O arquiteto possui 20 metros de moldura para contornar a janela e quer obter a maior área envidraçada possível. A largura será x e a altura será 10 - x, com 0 < x < 10.',
     prompt:
       'Qual deve ser a largura x, em metros, para maximizar a área da janela?',
     formula: String.raw`A(x)=x(10-x)=10x-x^2`,
@@ -165,7 +165,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     title: 'Preço que maximiza a receita',
     scenarioTitle: 'Uma loja precisa escolher seu preço',
     scenario:
-      'Uma loja estima que venderá q(p) = 120 - 4p unidades quando o preço for p reais. A receita é o preço multiplicado pela quantidade vendida. O gestor quer descobrir qual preço maximiza a receita.',
+      'Uma loja estima que venderá q(p) = 120 - 4p unidades quando o preço for p reais (0 a 30 reais neste modelo). A receita é o preço multiplicado pela quantidade vendida. O gestor quer descobrir qual preço maximiza a receita.',
     prompt: 'Qual preço p maximiza a receita estimada?',
     formula: String.raw`R(p)=p(120-4p)=120p-4p^2`,
     answerLabel: 'Preço ótimo em reais',
@@ -203,7 +203,7 @@ export const APPLIED_PROBLEMS: AppliedProblem[] = [
     title: 'Volume de água em um tanque',
     scenarioTitle: 'Controlar o nível de um tanque cilíndrico',
     scenario:
-      'Um tanque cilíndrico vertical tem raio constante de 2 metros. Uma bomba aumenta a altura da água segundo h(t) = 0,4t + 1. O sistema precisa saber a taxa instantânea de crescimento do volume quando t = 5 minutos.',
+      'Um tanque cilíndrico vertical tem raio constante de 2 metros. Uma bomba aumenta a altura da água segundo h(t) = 0,4t + 1, em metros, com t em minutos, enquanto o nível estiver abaixo da capacidade do tanque. O sistema precisa saber a taxa instantânea de crescimento do volume quando t = 5 minutos.',
     prompt:
       'Qual é a taxa de crescimento do volume do tanque em m³/min?',
     formula: String.raw`V(t)=\pi r^2h(t),\quad r=2,\quad h(t)=0.4t+1`,

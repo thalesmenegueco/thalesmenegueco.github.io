@@ -1,7 +1,7 @@
 <div class="widget">
   <div class="widget-header">
     <div class="widget-title">DerivativeFunctionExplorer</div>
-    <div class="widget-note">s(t) = t² e s'(t) = 2t</div>
+    <div class="widget-note">s(t) = t² e v(t) = 2t</div>
   </div>
 
   <app-plot-canvas [drawFn]="drawFn" />
@@ -9,7 +9,7 @@
   <div class="control-row">
     <div class="control-group">
       <label>
-        <span>Instante x</span>
+        <span>Tempo t (s)</span>
         <span class="value">{{ formatNumber(x(), 2) }}</span>
       </label>
       <input
@@ -25,11 +25,11 @@
 
   <div class="metric-grid">
     <div class="metric">
-      <span class="metric-label">posição s(x)</span>
+      <span class="metric-label">posição s(t) (m)</span>
       <span class="metric-value">{{ formatNumber(metrics().position) }}</span>
     </div>
     <div class="metric">
-      <span class="metric-label">velocidade s'(x)</span>
+      <span class="metric-label">velocidade v(t) (m/s)</span>
       <span class="metric-value">{{ formatNumber(metrics().velocity) }}</span>
     </div>
     <div class="metric">

@@ -3,18 +3,21 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  OnInit,
   ViewChild,
 } from '@angular/core';
 
 /**
- * A subtle, decorative "two scripts, one curve" emblem for the studies hero.
+ * A subtle, interactive "two scripts, one curve" emblem for the studies hero.
  *
  * A point traces a sine curve while its tangent line slides along with it —
  * the derivative made visible. Riding that same curve is 学习 ("to study"), the
  * platform's other lab in the same frame: the character is a drawing and the
  * curve is a drawing, and the same method reads both. The word slides along the
  * wave like a sled, tilting with it. It loops slowly, pauses when scrolled out
- * of view, and renders a static frame under `prefers-reduced-motion`.
+ * of view, and starts still under `prefers-reduced-motion`. Clicking or
+ * dragging along the curve (or using the keyboard) freezes the animation and
+ * moves the point: its tangent becomes the visitor's first experiment.
  *
  * Palette values derive from `DEFAULT_PLOT_THEME` (`@shared/plotting`), with
  * the axis and tangent strokes given extra transparency for this decorative
@@ -55,12 +58,41 @@ const PALETTE = {
   standalone: true,
   template: `
     <div class="wrap" #wrap>
-      <canvas #canvas aria-hidden="true"></canvas>
+      <canvas
+        #canvas
+        tabindex="0"
+        role="slider"
+        aria-label="Posição do ponto na curva"
+        aria-describedby="hero-motion-hint"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="positionPercent"
+        [attr.aria-valuetext]="positionPercent + '% da curva'"
+        (focus)="pause()"
+        (keydown)="onKeyDown($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="endDrag($event)"
+        (pointercancel)="endDrag($event)"
+        (lostpointercapture)="endDrag($event)"
+      ></canvas>
+    </div>
+    <div class="controls">
+      <p id="hero-motion-hint">Experimente mover o ponto.</p>
+      <button
+        type="button"
+        class="play-toggle"
+        [attr.aria-label]="playing ? 'Pausar animação' : 'Retomar animação'"
+        (click)="togglePlayback()"
+      >
+        <span aria-hidden="true" class="play-icon" [class.play-icon--paused]="!playing"></span>
+        {{ playing ? 'Pausar' : 'Retomar' }}
+      </button>
     </div>
   `,
   styleUrl: './hero-motion.component.scss',
 })
-export class HeroMotionComponent implements AfterViewInit, OnDestroy {
+export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('canvas', { static: true }) canvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('wrap', { static: true }) wrap!: ElementRef<HTMLDivElement>;
 
@@ -69,16 +101,31 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
   private resizeObserver: ResizeObserver | null = null;
   private visibilityObserver: IntersectionObserver | null = null;
 
-  private reducedMotion = false;
+  private motionPreference: MediaQueryList | null = null;
   private visible = false;
-  private startedAt = 0;
-  private time = 0;
+  private lastFrameAt = 0;
+  private sledTime = 0;
+  private pointPosition = 0;
+  private dragPointer: number | null = null;
+  playing = true;
+
+  get positionPercent(): number {
+    return Math.round(this.pointPosition * 100);
+  }
+
+  ngOnInit(): void {
+    if (typeof window.matchMedia === 'function') {
+      this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.motionPreference.addEventListener('change', this.onMotionPreferenceChange);
+      if (this.motionPreference.matches) {
+        this.playing = false;
+        this.pointPosition = 0.5;
+        this.sledTime = SLED_SECONDS / 6;
+      }
+    }
+  }
 
   ngAfterViewInit(): void {
-    this.reducedMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     this.ctx = this.canvas.nativeElement.getContext('2d');
 
     this.resizeObserver = new ResizeObserver(() => this.redraw());
@@ -90,8 +137,6 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
     });
     this.visibilityObserver.observe(this.canvas.nativeElement);
 
-    this.startedAt = performance.now();
-    this.time = this.reducedMotion ? LOOP_SECONDS / 2 : 0;
     this.redraw();
     this.syncLoop();
   }
@@ -100,6 +145,85 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
     this.stopLoop();
     this.resizeObserver?.disconnect();
     this.visibilityObserver?.disconnect();
+    this.motionPreference?.removeEventListener('change', this.onMotionPreferenceChange);
+  }
+
+  pause(): void {
+    if (this.playing) {
+      this.playing = false;
+      this.syncLoop();
+    }
+  }
+
+  togglePlayback(): void {
+    this.playing = !this.playing;
+    this.syncLoop();
+  }
+
+  onPointerDown(event: PointerEvent): void {
+    if (!event.isPrimary || event.button !== 0 || this.dragPointer !== null) {
+      return;
+    }
+    this.dragPointer = event.pointerId;
+    this.canvas.nativeElement.setPointerCapture(event.pointerId);
+    this.moveToPointer(event);
+  }
+
+  onPointerMove(event: PointerEvent): void {
+    if (event.pointerId === this.dragPointer) {
+      this.moveToPointer(event);
+    }
+  }
+
+  endDrag(event: PointerEvent): void {
+    if (event.pointerId === this.dragPointer) {
+      this.dragPointer = null;
+    }
+  }
+
+  onKeyDown(event: KeyboardEvent): void {
+    let next = this.pointPosition;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowDown':
+        next -= 0.02;
+        break;
+      case 'ArrowRight':
+      case 'ArrowUp':
+        next += 0.02;
+        break;
+      case 'PageDown':
+        next -= 0.1;
+        break;
+      case 'PageUp':
+        next += 0.1;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.movePoint(next);
+  }
+
+  private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
+    if (event.matches) this.pause();
+  };
+
+  private moveToPointer(event: PointerEvent): void {
+    const rect = this.canvas.nativeElement.getBoundingClientRect();
+    if (rect.width > 0) this.movePoint((event.clientX - rect.left) / rect.width);
+  }
+
+  private movePoint(position: number): void {
+    this.pause();
+    this.pointPosition = Math.max(0, Math.min(1, position));
+    this.redraw();
   }
 
   private redraw(): void {
@@ -115,7 +239,7 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
       canvas.height = height;
     }
 
-    if (!this.ctx) {
+    if (!this.ctx || rect.width <= 0 || rect.height <= 0) {
       return;
     }
 
@@ -124,9 +248,9 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
   }
 
   private syncLoop(): void {
-    if (this.visible && !this.reducedMotion) {
+    if (this.visible && this.playing) {
       if (this.rafId === null) {
-        this.startedAt = performance.now() - this.time * 1000;
+        this.lastFrameAt = performance.now();
         this.rafId = requestAnimationFrame(this.tick);
       }
       return;
@@ -145,10 +269,13 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
 
   private readonly tick = (now: number): void => {
     this.rafId = null;
-    this.time = (now - this.startedAt) / 1000;
+    const elapsed = Math.max(0, (now - this.lastFrameAt) / 1000);
+    this.lastFrameAt = now;
+    this.sledTime += elapsed;
+    this.pointPosition = (this.pointPosition + elapsed / LOOP_SECONDS) % 1;
     this.redraw();
 
-    if (this.visible && !this.reducedMotion) {
+    if (this.visible && this.playing) {
       this.rafId = requestAnimationFrame(this.tick);
     }
   };
@@ -193,10 +320,7 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
     ctx.stroke();
 
     // Point + tangent (the "movement").
-    const u = this.reducedMotion
-      ? 0.5
-      : (this.time % LOOP_SECONDS) / LOOP_SECONDS;
-    const xp = u * width;
+    const xp = this.pointPosition * width;
     const yp = centerY - amplitude * Math.sin(k * xp);
     const slope = -amplitude * k * Math.cos(k * xp);
 
@@ -230,9 +354,7 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
     // it; the fade at both edges hides the wrap from right to left, which would
     // otherwise read as a teleport.
     const wordSize = Math.round(Math.min(height * 0.28, width * 0.11));
-    const sledU = this.reducedMotion
-      ? 1 / 6
-      : (this.time % SLED_SECONDS) / SLED_SECONDS;
+    const sledU = (this.sledTime % SLED_SECONDS) / SLED_SECONDS;
     const sx = sledU * width;
 
     ctx.font = `${wordSize}px ${CJK_FONT}`;
@@ -254,9 +376,7 @@ export class HeroMotionComponent implements AfterViewInit, OnDestroy {
     const anchorX = (x0 + x1) / 2 + (chordSlope / normal) * (bulge + gap);
     const anchorY = chordY - (bulge + gap) / normal;
 
-    const fade = this.reducedMotion
-      ? 1
-      : Math.max(0, Math.min(1, Math.min(sledU, 1 - sledU) / 0.1));
+    const fade = Math.max(0, Math.min(1, Math.min(sledU, 1 - sledU) / 0.1));
 
     ctx.save();
     ctx.globalAlpha = 0.8 * fade;

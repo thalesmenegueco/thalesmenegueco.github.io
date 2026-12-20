@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
+import { SITE_NAVIGATION } from './site-navigation';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -29,4 +30,51 @@ describe('App', () => {
     expect(compiled.querySelector('.site-nav__brand')?.textContent).toContain('VisuaLab');
     expect(compiled.querySelector('.site-footer')?.textContent).toContain('Thales Menegueço');
   });
+
+  it('renders four persistent destinations in the home order', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.site-nav__links a'));
+    expect(links.map(link => link.textContent?.trim())).toEqual(SITE_NAVIGATION.map(item => item.label));
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/#calculo', '/experimentos', '/linguas', '/#outros-cursos',
+    ]);
+    expect(links.every(link => link.tabIndex === 0)).toBeTrue();
+  });
+
+  it('highlights section fragments, canonical and alias routes, hubs and readers', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const element = fixture.nativeElement as HTMLElement;
+    const destinations: [string, string | null][] = [
+      ['/', null],
+      ['/#calculo', 'Cálculo'],
+      ['/calculo/teoria', 'Cálculo'],
+      ['/curso/calculo/teoria/calculo-teoria', 'Cálculo'],
+      ['/experimentos?trilha=desconhecida', 'Experimentos'],
+      ['/experimentos/natureza/informacao', 'Experimentos'],
+      ['/linguas', 'Línguas'],
+      ['/linguas/mandarim/hsk1-meu-domingo', 'Línguas'],
+      ['/fundamentos/teoria', 'Outros Cursos'],
+      ['/curso/fundamentos/teoria/fundamentos-teoria', 'Outros Cursos'],
+      ['/#outros-cursos', 'Outros Cursos'],
+      ['/#linguas', 'Línguas'],
+      ['/#experimentos', 'Experimentos'],
+      ['/#desconhecido', null],
+    ];
+    for (const [url, label] of destinations) {
+      await router.navigateByUrl(url);
+      fixture.detectChanges();
+      const active = element.querySelectorAll('.site-nav__links a[aria-current="location"]');
+      expect(active.length).withContext(url).toBe(label ? 1 : 0);
+      if (label) expect(active[0].textContent?.trim()).withContext(url).toBe(label);
+      if (url.startsWith('/calculo/') || url.startsWith('/curso/calculo/')) {
+        expect(element.querySelector('.site-context a')?.getAttribute('href')).toBe('/#calculo');
+      } else {
+        expect(element.querySelector('.site-context')).toBeNull();
+      }
+    }
+  });
+
 });

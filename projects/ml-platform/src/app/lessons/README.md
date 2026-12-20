@@ -2,6 +2,15 @@
 
 Conteúdo gerado da Camada 3, o runtime que o acompanha, e o player que exibe os dois.
 
+## Entrada para o aluno (VD-03, 2026-12-20)
+
+A home identifica o piloto de Fundamentos como “Vetores: a matéria-prima dos dados”
+e anuncia 1 de 7 lições disponíveis; os demais módulos planejados aparecem em uma
+lista recolhível, sem links inativos. Na página da lição, o retorno aponta para
+`/#outros-cursos`. A nota sobre as seis lições futuras continua explícita, mas os
+detalhes de contratos, arquivos e autoria ficam em um painel recolhível após o
+player. Nenhum manifesto, conteúdo auditado, runtime ou chave de progresso mudou.
+
 ## A decisão: forma (b), em 2026-10-05
 
 Três formas estavam na mesa, e a escolha existia porque o piloto precisava ser jogável **antes**

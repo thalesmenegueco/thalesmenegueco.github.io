@@ -97,12 +97,12 @@ export const STUDY_SUBJECTS: StudySubject[] = [
         // `meta` line says "1 de 7" rather than "7 lições" for the same reason: the route
         // opens on a pilot, and the catalogue should not imply the module is finished.
         status: 'available',
-        title: 'Vetores, matrizes e derivadas',
+        title: 'Vetores: a matéria-prima dos dados',
         description:
-          'Um exemplo é um vetor, um dataset é uma matriz, e o erro tem uma direção. Explore as três ideias antes de encarar a notação.',
+          'Explore a representação de dados por vetores, a soma e a multiplicação por escalares na primeira lição disponível do curso.',
         route: '/fundamentos/teoria',
         icon: 'icons/fundamentals.svg',
-        meta: ['1 de 7 lições', 'Aprendizagem por descoberta'],
+        meta: ['1 de 7 lições disponíveis', 'Aprendizagem por descoberta'],
       },
       {
         id: 'fundamentos-aplicada',
@@ -113,7 +113,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Traduzir uma pergunta sobre dados em produto de matrizes e gradiente — e conferir o resultado na mão.',
         route: null,
         icon: 'icons/fundamentals.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
     ],
   },
@@ -131,7 +131,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'A reta que melhor explica os dados e a fronteira que melhor divide as classes.',
         route: null,
         icon: 'icons/regression.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
       {
         id: 'regressao-classificacao-aplicada',
@@ -142,7 +142,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Erro médio, acurácia, precisão e recall: o que cada número esconde.',
         route: null,
         icon: 'icons/regression.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
     ],
   },
@@ -160,7 +160,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Da soma ponderada à função de ativação, montando a rede peça por peça.',
         route: null,
         icon: 'icons/neural-networks.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
       {
         id: 'redes-neurais-aplicada',
@@ -171,7 +171,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Gradiente, épocas e overfitting vistos acontecendo, não só definidos.',
         route: null,
         icon: 'icons/neural-networks.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
     ],
   },
@@ -189,7 +189,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Como o algoritmo percebe que existem grupos nos dados quando nenhuma coluna diz a qual grupo cada ponto pertence.',
         route: null,
         icon: 'icons/unsupervised.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
       {
         id: 'nao-supervisionado-aplicada',
@@ -200,7 +200,7 @@ export const STUDY_SUBJECTS: StudySubject[] = [
           'Comprimir dezenas de variáveis em duas para revelar padrões que a tabela esconde.',
         route: null,
         icon: 'icons/unsupervised.svg',
-        meta: ['Em breve'],
+        meta: ['Planejado · indisponível'],
       },
     ],
   },

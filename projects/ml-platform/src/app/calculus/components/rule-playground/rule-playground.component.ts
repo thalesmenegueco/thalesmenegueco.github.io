@@ -12,7 +12,7 @@ type RuleType = 'power' | 'product' | 'chain';
 
 const RULE_CONTENT: Record<RuleType, { text: string; latex: string }> = {
   power: {
-    text: 'Uma única variável aparece elevada a uma potência. O expoente desce e a potência é reduzida.',
+    text: 'Para um expoente inteiro positivo n, multiplicamos pelo expoente e diminuímos a potência em uma unidade.',
     latex: String.raw`\frac{d}{dx}x^n = nx^{n-1}`,
   },
   product: {

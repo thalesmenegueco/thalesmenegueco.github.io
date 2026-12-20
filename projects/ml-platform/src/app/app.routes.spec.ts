@@ -1,5 +1,6 @@
 import { routes } from './app.routes';
 import { STUDY_SUBJECTS } from './studies/study-catalog';
+import { sectionForSubject } from './site-navigation';
 
 /**
  * Encodes the Phase 3 gate — "every module route loads lazily" — as an
@@ -38,6 +39,24 @@ describe('app routes', () => {
         expect(paths).toContain(module.route.replace(/^\//, ''));
         expect(paths).toContain(`curso/${subject.id}/${module.kind}/${module.id}`);
       }
+    }
+  });
+
+  it('assigns the same section metadata to both module paths and to nested hubs', () => {
+    for (const subject of STUDY_SUBJECTS) {
+      for (const module of subject.modules) {
+        if (module.status !== 'available' || !module.route) continue;
+        const canonical = routes.find(route => route.path === module.route!.slice(1));
+        const alias = routes.find(route => route.path === `curso/${subject.id}/${module.kind}/${module.id}`);
+        expect(canonical?.data?.['section']).toBe(sectionForSubject(subject.id));
+        expect(alias?.data?.['section']).toBe(canonical?.data?.['section']);
+      }
+    }
+    for (const route of routes.filter(route => route.path?.startsWith('experimentos'))) {
+      expect(route.data?.['section']).toBe('experimentos');
+    }
+    for (const route of routes.filter(route => route.path?.startsWith('linguas'))) {
+      expect(route.data?.['section']).toBe('linguas');
     }
   });
 

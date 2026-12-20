@@ -13,7 +13,7 @@
       "observe": "Compare as grades 8 × 8, 16 × 16 e 32 × 32. O que acontece com os contornos das montanhas e do sol? Ao dobrar a dimensão da grade, por quanto se multiplica o número de pixels armazenados?",
       "formula": "N = largura × altura; B = N × 24 bits",
       "explain": "Cada pixel tem três canais de 8 bits neste modelo RGB. Assim, uma grade quadrada de lado n contém n² pixels e requer 24n² bits de dados brutos. O experimento calcula a média de cada bloco de pixels para reduzir a resolução e amplia a amostra sem suavização. A fonte já é digital: não é uma medida da resolução da realidade física.",
-      "bridge": "Esse processo é uma forma de amostragem espacial. Aumentar a resolução dobra as amostras em cada dimensão e quadruplica a contagem de pixels. Assim, o custo em bits cresce quadraticamente com o lado da imagem.",
+      "bridge": "Esse processo é uma forma de amostragem espacial. Dobrar a resolução em cada dimensão quadruplica a contagem de pixels. Assim, o custo em bits cresce quadraticamente com o lado da imagem.",
       "quiz": {
         "question": "Quantos pixels uma grade de 32 × 32 contém em relação a uma de 16 × 16?",
         "options": ["Duas vezes mais", "Quatro vezes mais", "O mesmo número"],

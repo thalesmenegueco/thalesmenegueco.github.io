@@ -1,19 +1,27 @@
-<nav class="site-nav">
-  <a class="site-nav__brand" routerLink="/">
+<nav class="site-nav" aria-label="Navegação principal">
+  <a class="site-nav__brand" routerLink="/" aria-label="VisuaLab — início">
     Visua<span class="site-nav__brand-accent">Lab</span>
   </a>
 
   <ul class="site-nav__links">
-    <li>
-      <a routerLink="/">Formas</a>
-    </li>
-    <li>
-      <a routerLink="/linguas">Palavras</a>
-    </li>
+    @for (item of navigation; track item.id) {
+      <li>
+        <a
+          [routerLink]="item.route"
+          [fragment]="item.fragment"
+          [attr.aria-current]="location().section === item.id ? 'location' : null"
+        >{{ item.label }}</a>
+      </li>
+    }
   </ul>
 </nav>
 
 <main class="site-main">
+  @if (!location().home && location().section === 'calculo') {
+    <nav class="site-context" aria-label="Retorno">
+      <a routerLink="/" fragment="calculo">← Todos os módulos de Cálculo</a>
+    </nav>
+  }
   <router-outlet />
 </main>
 

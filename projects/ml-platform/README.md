@@ -35,13 +35,32 @@ disciplinas, e a teoria da informação é o fio condutor, não um limite do que
 ter três lições ou trinta, e os cursos são só uma das formas de entrar. O hub (`studies/`) lista
 os temas na ordem **Cálculo → Experimentos → Línguas → Outros Cursos**; cada módulo é uma página.
 
+O cabeçalho da home contém um microexperimento (`studies/hero-motion.component.ts`): uma
+onda senoidal, um ponto com sua reta tangente e a palavra 学习 que percorre a curva. A animação
+mantém sua composição original e inicia automaticamente, mas clicar ou arrastar horizontalmente
+na curva (com mouse ou toque) pausa o movimento e permite explorar a inclinação da tangente.
+O foco por teclado também pausa; setas, Home/End e Page Up/Down movem o ponto. O botão
+Pausar/Retomar controla a animação, que continua da posição escolhida e não roda fora da tela.
+Com `prefers-reduced-motion`, a home começa estática, sem impedir a exploração manual ou uma
+reprodução explicitamente solicitada. A pista "Experimente mover o ponto." é propositalmente
+discreta: a própria home exemplifica o método de observar antes de nomear, sem acrescentar
+um painel de parâmetros ou exigir conhecimento de derivadas.
+
 O catálogo de cursos (`studies/study-catalog.ts`) continua com cinco matérias: **Cálculo**
 (no ar, com três módulos) e os **quatro cursos de ML** —
 Fundamentos Matemáticos para ML, Aprendizado Supervisionado, Redes Neurais do Zero e Aprendizado
 Não-Supervisionado. Na home, Cálculo fica em destaque e os quatro cursos de ML aparecem sob
-**Outros Cursos**, sem alteração de rotas, IDs ou progresso. Só o primeiro dos cursos de ML
-tem lições contratadas; os outros três são `coming-soon` na tela, e a fonte deles (NNDL) ainda está vazia de propósito. Ver
+**Outros Cursos**, sem alteração de rotas, IDs ou progresso. A primeira lição de
+Fundamentos (vetores) é o único cartão disponível de ML. Os sete módulos planejados
+ficam numa lista recolhível, sem links mortos ou previsão de lançamento; a fonte dos
+cursos futuros (NNDL) ainda está vazia de propósito. Ver
 [`content-source/README.md`](content-source/README.md).
+
+**Navegação (VD-03, 2026-12-20):** menu persistente nas quatro áreas, com Cálculo
+e Outros Cursos ancorados na home, acesso direto aos hubs de Experimentos e Línguas,
+destaque da área ativa e retornos contextuais. A apresentação dos modos explorar,
+estudar e praticar não altera a ordem das seções. A contagem de leituras vem de
+metadados leves conferidos por teste. Ver [`src/app/studies/README.md`](src/app/studies/README.md).
 
 **A seção de Línguas é um dos temas do laboratório** — mesma ideia ("explore antes de
 nomear"), outro material. Em `/linguas` ficam textos curtos em mandarim organizados por nível HSK
@@ -161,6 +180,10 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 | [`src/app/lessons/runtime/README.md`](src/app/lessons/runtime/README.md) | "como o aluno é impedido de avançar de graça?" — o protocolo do snapshot, os três tipos de checagem, a fixture de bindings |
 | [`src/app/ml-engine/README.md`](src/app/ml-engine/README.md) | "por que os specs do motor não moram no motor?" — a restrição do Karma que explica a pasta |
 | [`src/app/languages/README.md`](src/app/languages/README.md) | "como funciona a seção de Línguas?" — por que é seção e não curso, o dicionário + parágrafos segmentados, os quatro controles e o gate de conteúdo |
+| [`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) | "o que melhorar na experiência e na didática, e em que ordem?" — diagnóstico holístico, backlog priorizado, dependências, critérios de aceite e registro de execução |
+| [`docs/UX_DIDATICA_BASELINE.md`](docs/UX_DIDATICA_BASELINE.md) | "o que foi verificado antes/depois da primeira entrega?" — matriz de fluxos, resultados automatizados e limitações |
+| [`src/app/studies/README.md`](src/app/studies/README.md) | "como a home e o menu orientam a jornada?" — âncoras, destaques, disponibilidade e metadados leves |
+| [`src/app/calculus/README.md`](src/app/calculus/README.md) | "como Cálculo distingue observação e checagem?" — formatos, correções conceituais e critérios locais |
 | [`src/app/lab/README.md`](src/app/lab/README.md) | "como funciona a seção de Experimentos?" — o que é um módulo, trilhas e filtros, o contrato JSON v1, como criar um e o registro de decisões |
 | [`lab-inbox/README.md`](lab-inbox/README.md) | "quero trazer um experimento novo, como faço?" — a caixa de entrada, os dois casos (módulo JSON ou experimento novo) e a skill `/portar-experimento` |
 | [`brand/README.md`](brand/README.md) | "de onde veio o ícone?" — arte de origem, os dois sha256, e por que o PNG não vai para `public/` |
@@ -170,6 +193,7 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 ```
 projects/ml-platform/
 ├── README.md               ← este índice
+├── docs/                  ← plano de evolução de UX/didática e linha de base
 ├── brand/                  ← arte de origem do ícone (fora do bundle) + registro
 ├── content-source/         ← Camada 1: a fonte, imutável
 │   ├── mml/ nndl/          ← um arquivo por capítulo do livro

@@ -142,6 +142,9 @@
   </div>
   <p class="big">{{ measure() }} bits</p>
   <small>{{ type() === 'entropy' ? 'Entropia média' : 'Autoinformação de A' }}</small>
+  @if (type() === 'surprise') {
+    <small>Curva exibida a partir de p = 1%. A autoinformação tende a infinito quando p se aproxima de zero.</small>
+  }
   <svg viewBox="0 0 390 215" role="img" aria-label="Gráfico do experimento">
     @for (line of gridlines(); track line.y) {
       <line class="grid" x1="40" x2="360" [attr.y1]="line.y" [attr.y2]="line.y" />

@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { ModuleKind } from '@shared/learning';
 import { StudiesComponent } from './studies/studies.component';
 import { STUDY_SUBJECTS } from './studies/study-catalog';
+import { sectionForSubject } from './site-navigation';
 
 /**
  * Which component renders which module.
@@ -55,7 +56,7 @@ function moduleKey(subjectId: string, kind: ModuleKind): string {
 const moduleRoutes: Routes = STUDY_SUBJECTS.flatMap((subject) =>
   subject.modules.flatMap((module) => {
     const loadComponent = MODULE_COMPONENTS[moduleKey(subject.id, module.kind)];
-    if (!loadComponent || !module.route) {
+    if (module.status !== 'available' || !loadComponent || !module.route) {
       return [];
     }
 
@@ -64,11 +65,13 @@ const moduleRoutes: Routes = STUDY_SUBJECTS.flatMap((subject) =>
         path: module.route.replace(/^\//, ''),
         loadComponent,
         title: module.title,
+        data: { section: sectionForSubject(subject.id) },
       },
       {
         path: `curso/${subject.id}/${module.kind}/${module.id}`,
         loadComponent,
         title: module.title,
+        data: { section: sectionForSubject(subject.id) },
       },
     ];
   }),
@@ -88,6 +91,7 @@ const languageRoutes: Routes = [
         (m) => m.LanguageHubComponent,
       ),
     title: 'VisuaLab — Línguas',
+    data: { section: 'linguas' },
   },
   {
     path: 'linguas/mandarim/:textId',
@@ -96,6 +100,7 @@ const languageRoutes: Routes = [
         (m) => m.MandarinReaderComponent,
       ),
     title: 'Leitura · Mandarim',
+    data: { section: 'linguas' },
   },
 ];
 
@@ -110,12 +115,14 @@ const labRoutes: Routes = [
     path: 'experimentos',
     loadComponent: () => import('./lab/lab-hub.component').then((m) => m.LabHubComponent),
     title: 'VisuaLab — Experimentos',
+    data: { section: 'experimentos' },
   },
   {
     path: 'experimentos/:moduleId/:lessonId',
     loadComponent: () =>
       import('./lab/lab-lesson.component').then((m) => m.LabLessonComponent),
     title: 'Experimento · VisuaLab',
+    data: { section: 'experimentos' },
   },
 ];
 

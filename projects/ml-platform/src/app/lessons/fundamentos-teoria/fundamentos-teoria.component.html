@@ -1,6 +1,6 @@
 <div class="module-shell">
   <header class="module-head">
-    <a class="back" href="/">← VisuaLab</a>
+    <a class="back" routerLink="/" fragment="outros-cursos">← Outros Cursos</a>
     <p class="eyebrow">Fundamentos Matemáticos para ML · teoria</p>
     <h1>{{ lesson.title }}</h1>
     <p class="objective">{{ lesson.objective }}</p>
@@ -9,7 +9,7 @@
       <li>≈ 12 min</li>
       <li>Fonte: MML §2.4 e §2.5</li>
       <li>
-        Módulo: 1 de {{ plannedLessonCount }} lições geradas
+        Módulo: 1 de {{ plannedLessonCount }} lições disponíveis
         @if (done()) {
           <strong class="done-badge">concluída</strong>
         }
@@ -21,23 +21,22 @@
     <app-lesson-player [lesson]="lesson" [runtime]="runtime" (finished)="onFinished($event)" />
 
     <aside class="module-note">
-      <h2>O que ainda falta neste módulo</h2>
+      <h2>Próximas lições</h2>
       <p>
-        As outras {{ plannedLessonCount - 1 }} lições de teoria têm contrato pronto em
-        <code>manifests/fundamentos-teoria-02…07</code> e passam no gate, mas ainda não têm
-        conteúdo gerado. Esta página é o piloto: existe para dar o que avaliar — o arco
-        pergunta → exploração → fórmula sobrevive à geração, e a interação revela o insight
-        que o manifesto promete?
+        As outras {{ plannedLessonCount - 1 }} lições deste módulo estão planejadas,
+        mas ainda indisponíveis. Você já pode estudar vetores nesta lição.
       </p>
-      <p>
-        O player consome dois artefatos separados: o conteúdo gerado
-        (<code>fundamentos-teoria-01.ts</code>) e a pedagogia escrita à mão
-        (<code>fundamentos-teoria-01.runtime.ts</code>), que decide como o aluno avança e quais
-        alternativas o passo da fórmula oferece. O avanço é conferido: cada passo tem uma
-        checagem sobre o estado da widget, e a lição só fecha quando todos os passos foram
-        cumpridos. A widget usada é a que o manifesto contrata, com os números do próprio
-        manifesto. O registro dessa decisão está em <code>src/app/lessons/README.md</code>.
-      </p>
+      <details class="authoring-note">
+        <summary>Sobre a autoria e a validação do conteúdo</summary>
+        <p>
+          Os contratos das outras lições (<code>fundamentos-teoria-02…07</code> em
+          <code>manifests/</code>) passam na validação, mas ainda não têm conteúdo gerado.
+          A lição atual combina conteúdo auditado (<code>fundamentos-teoria-01.ts</code>)
+          e regras de interação (<code>fundamentos-teoria-01.runtime.ts</code>).
+          O avanço é verificado passo a passo. O registro do processo de autoria está em
+          <code>src/app/lessons/README.md</code>.
+        </p>
+      </details>
     </aside>
   </main>
 </div>

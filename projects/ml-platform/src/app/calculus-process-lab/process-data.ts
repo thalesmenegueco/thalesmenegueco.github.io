@@ -112,7 +112,7 @@ export const RC_CHARGING_PROCESS: MathematicalProcess = {
       ],
       reasoning: {
         lead: 'Continuidade:',
-        text: 'como o modelo se aproxima da mesma tensão pelos dois lados e a função está definida em t = 3, o processo de tensão é contínuo no instante que queremos estudar.',
+        text: 'como o modelo se aproxima da mesma tensão pelos dois lados e esse limite é igual ao valor V(3), o modelo da tensão é contínuo no instante que queremos estudar.',
       },
       controls: 'approach',
     },
@@ -288,7 +288,7 @@ export const RC_CHARGING_PROCESS: MathematicalProcess = {
       ],
       reasoning: {
         lead: 'Conclusão:',
-        text: 'após 3 segundos, a tensão do capacitor é aproximadamente 7.585 V e ainda cresce a aproximadamente 1.4715 volts por segundo. A derivada responde à pergunta física original.',
+        text: 'após 3 segundos, a tensão do capacitor é aproximadamente 7.585 V e ainda cresce a aproximadamente 1.4715 volts por segundo. Para decidir se o sensor pode ser ativado, ainda seria necessário conhecer a taxa máxima aceitável. A derivada responde à pergunta sobre a taxa de carregamento.',
       },
       controls: 'result',
     },

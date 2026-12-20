@@ -56,7 +56,7 @@ export class LimitExplorerComponent implements OnInit {
   }
 
   private draw(ctx: CanvasRenderingContext2D, size: PlotSize): void {
-    const bounds = { xMin: 0.4, xMax: 3.6, yMin: 0, yMax: 8 };
+    const bounds = { xMin: 0.4, xMax: 3.6, yMin: 0, yMax: 10 };
     const axis = drawGrid(ctx, size, bounds);
     const fn = (x: number) => x * x;
 

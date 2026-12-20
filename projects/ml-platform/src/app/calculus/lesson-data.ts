@@ -12,10 +12,10 @@ export const LESSONS: Lesson[] = [
     unit: 'Unidade 1 — Limites e continuidade',
     title: 'O que é um limite?',
     description:
-      'Estime a velocidade de um carro quando o velocímetro falha exatamente no ponto de interesse.',
+      'Estime a posição de um carro quando falta a medição no instante de interesse.',
     estimatedTime: '8 min',
     scenario:
-      'Você está analisando os dados de um carro entre os marcos 2 e 3 de uma estrada. O velocímetro falhou exatamente no marco 2, mas os dados de distância ao redor desse ponto ainda estão disponíveis. Como estimar o comportamento do carro quando ele se aproxima do marco 2?',
+      'Você está analisando a posição de um carro ao longo de uma estrada. A medição de posição falhou exatamente em t = 2 segundos, mas há dados nos instantes próximos. O gráfico representa o modelo estimado a partir desses dados, com tempo em segundos e posição em metros, inclusive no instante sem medição. Para qual posição os valores parecem se aproximar?',
     objectives: [
       'Interpretar aproximação como um padrão de valores.',
       'Comparar aproximações pela esquerda e pela direita.',
@@ -25,18 +25,22 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Observe a aproximação',
         instruction:
-          'Veja os valores da posição do carro conforme o tempo se aproxima de 2 segundos. Você não precisa saber o valor exatamente em t = 2 para observar para onde os valores estão indo.',
+          'Observe os dois valores da posição do carro na tabela. O controle aproxima os instantes de t = 2 segundos. Nesta etapa, explore livremente: não é necessário preencher a tabela.',
         widget: 'limitExplorer',
-        validation: { type: 'limitTableCompletion', target: 4 },
+        validation: { type: 'observation' },
         explanation:
-          'O limite descreve o valor que uma função se aproxima quando a variável se aproxima de determinado ponto. O foco não é necessariamente o valor da função no ponto, mas o comportamento ao redor dele.',
+          'O limite descreve o valor do qual uma função se aproxima quando a variável se aproxima de determinado ponto. O foco não é necessariamente o valor da função no ponto, mas o comportamento ao redor dele.',
       },
       {
         title: 'Compare os dois lados',
         instruction:
-          'Ajuste a distância da observação. Quando usamos valores menores que 2 e valores maiores que 2, os dois lados parecem se aproximar do mesmo número?',
+          'Reduza a diferença de tempo até 0,20 s ou menos. Quando usamos instantes menores e maiores que 2 s, os dois lados parecem se aproximar do mesmo número?',
         widget: 'limitExplorer',
-        validation: { type: 'limitTableCompletion', target: 0.2 },
+        validation: {
+          type: 'range',
+          targetParam: 'distance',
+          targetRange: [0.05, 0.2],
+        },
         explanation:
           'Quando as aproximações pela esquerda e pela direita chegam ao mesmo valor, temos evidência de que o limite existe. Esse raciocínio será útil mesmo quando a função não estiver definida exatamente no ponto.',
       },
@@ -90,7 +94,7 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Um salto no sinal',
         instruction:
-          'Escolha o modo de salto e observe o que acontece quando t se aproxima de 2 pela esquerda e pela direita.',
+          'Observe o modo de salto (selecionado inicialmente) quando t se aproxima de 2 pela esquerda e pela direita.',
         widget: 'discontinuityExplorer',
         validation: { type: 'modeSelection', target: 'jump' },
         explanation:
@@ -99,7 +103,7 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Uma explosão de valores',
         instruction:
-          'Mude para o modo de assíntota. Observe como os valores crescem sem se aproximar de um número finito.',
+          'Mude para o modo de assíntota. Observe como a magnitude dos valores cresce sem se aproximar de um número finito: pela esquerda, tendem a menos infinito; pela direita, a mais infinito.',
         widget: 'discontinuityExplorer',
         validation: { type: 'modeSelection', target: 'asymptote' },
         explanation:
@@ -108,14 +112,14 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Classifique o comportamento',
         instruction:
-          'Escolha a afirmação que melhor descreve o sinal no modo atualmente selecionado.',
+          'Retome o caso do salto: os sinais se aproximavam de 2 pela esquerda e de 5 pela direita. Qual relação entre os limites laterais descreve esse caso?',
         widget: 'formulaMatch',
         options: [
           {
             id: 'a',
             latex: String.raw`\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)`,
             feedback:
-              'Essa igualdade descreve um limite bilateral existente, não um salto.',
+              'Se ambos os limites laterais forem finitos e iguais, existe limite bilateral. No salto observado, eles são diferentes.',
           },
           {
             id: 'b',
@@ -126,7 +130,7 @@ export const LESSONS: Lesson[] = [
         ],
         validation: { type: 'formulaMatch', correctAnswer: 'b' },
         explanation:
-          'Os limites laterais são ferramentas para investigar o que ocorre de cada lado. O limite bilateral só existe quando os dois lados concordam.',
+          'Os limites laterais investigam o que ocorre de cada lado. Um limite bilateral finito existe quando ambos os limites laterais existem como números finitos e são iguais.',
       },
     ],
     summary: {
@@ -143,7 +147,7 @@ export const LESSONS: Lesson[] = [
     unit: 'Unidade 1 — Limites e continuidade',
     title: 'Continuidade',
     description:
-      'Descubra quando o caminho de uma função é suave e quando existe uma quebra.',
+      'Descubra quando uma função é contínua em um ponto e quando existe uma quebra.',
     estimatedTime: '7 min',
     scenario:
       'O sistema de controle de uma rampa ajusta sua altura continuamente. Se a posição calculada dá um salto repentino ou se há um buraco no caminho, o equipamento pode falhar. Como verificar matematicamente se a função representa uma transição contínua?',
@@ -156,7 +160,7 @@ export const LESSONS: Lesson[] = [
       {
         title: 'A função chega ao mesmo lugar?',
         instruction:
-          'Use o controle para escolher entre uma transição contínua e uma função com buraco. Observe o limite e o valor da função no ponto.',
+          'Observe o caso contínuo, selecionado inicialmente. Compare o limite e o valor da função em x = 2.',
         widget: 'continuityExplorer',
         validation: { type: 'continuityToggle', target: 'continuous' },
         explanation:
@@ -178,21 +182,21 @@ export const LESSONS: Lesson[] = [
         widget: 'formulaMatch',
         options: [
           {
-            id: 'a',
-            latex: String.raw`f(a)\text{ existe},\quad \lim_{x \to a}f(x)\text{ existe},\quad \lim_{x \to a}f(x)=f(a)`,
-            feedback:
-              'Correto. As três condições precisam ser satisfeitas.',
-          },
-          {
             id: 'b',
             latex: String.raw`\lim_{x \to a}f(x)=0\text{ sempre}`,
             feedback:
               'Continuidade não exige que o limite seja zero; exige que ele coincida com f(a).',
           },
+          {
+            id: 'a',
+            latex: String.raw`f(a)\text{ existe},\quad \lim_{x \to a}f(x)\text{ existe},\quad \lim_{x \to a}f(x)=f(a)`,
+            feedback:
+              'Correto. As três condições precisam ser satisfeitas.',
+          },
         ],
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
-          'A continuidade formaliza a ideia de poder percorrer o gráfico sem saltos, buracos ou interrupções naquele ponto.',
+          'A continuidade exige que os valores próximos convirjam para o valor da função naquele ponto. Uma função contínua não precisa ter uma inclinação definida em todos os pontos.',
       },
     ],
     summary: {
@@ -212,7 +216,7 @@ export const LESSONS: Lesson[] = [
       'Compare a velocidade média de um carro com sua velocidade instantânea.',
     estimatedTime: '9 min',
     scenario:
-      'Um carro percorre uma estrada. O computador informa a distância em diferentes instantes, mas você precisa saber a velocidade exatamente no instante t = 3 segundos. A velocidade média entre dois momentos é suficiente para responder?',
+      'Um carro percorre uma estrada. O computador informa a posição em diferentes instantes, mas você precisa saber a velocidade exatamente no instante t = 3 segundos. A velocidade média entre dois momentos é suficiente para responder?',
     objectives: [
       'Calcular uma taxa média de variação.',
       'Perceber por que um único intervalo é insuficiente.',
@@ -222,10 +226,10 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Calcule a velocidade média',
         instruction:
-          'Ajuste o segundo instante e observe a velocidade média entre t = 3 e o instante escolhido.',
+          'Observe a velocidade média entre t = 3 s e t = 4 s. Você também pode ajustar o segundo instante entre 4 e 5 s.',
         widget: 'averageSlopeExplorer',
         validation: { type: 'range', targetParam: 'b', targetRange: [4, 5] },
-        explanation: String.raw`A velocidade média é a variação da distância dividida pela variação do tempo: $$\frac{s(b)-s(a)}{b-a}$$.`,
+        explanation: String.raw`A velocidade média é a variação da posição dividida pela variação do tempo: $$\frac{s(b)-s(a)}{b-a}$$.`,
       },
       {
         title: 'Diminua o intervalo',
@@ -256,7 +260,7 @@ export const LESSONS: Lesson[] = [
             id: 'b',
             latex: String.raw`v(3)=s(3)\cdot 3`,
             feedback:
-              'Isso não compara variação de distância com variação de tempo.',
+              'Isso não compara variação de posição com variação de tempo.',
           },
         ],
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
@@ -281,7 +285,7 @@ export const LESSONS: Lesson[] = [
       'Veja a linha de velocidade média se transformar na velocidade instantânea.',
     estimatedTime: '10 min',
     scenario:
-      'Você está investigando o movimento de um carro cuja distância segue uma curva. Uma linha entre dois pontos mostra a velocidade média. Para descobrir a velocidade exatamente no instante t = 2, você fará o segundo ponto se aproximar do primeiro.',
+      'Você está investigando o movimento de um carro cuja posição segue uma curva. Uma linha entre dois pontos mostra a velocidade média. Para descobrir a velocidade exatamente no instante t = 2, você fará o segundo ponto se aproximar do primeiro.',
     objectives: [
       'Interpretar a reta secante.',
       'Observar a secante se aproximar da tangente.',
@@ -291,7 +295,7 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Dois pontos, uma média',
         instruction:
-          'Mova o ponto B para perto do ponto A. A reta que liga os dois pontos é a secante.',
+          'Observe a reta secante entre A e B com h = 1. Explore valores de h entre 0,60 e 1,40 para comparar as inclinações.',
         widget: 'tangentLineExplorer',
         validation: { type: 'range', targetParam: 'h', targetRange: [0.6, 1.4] },
         explanation:
@@ -300,7 +304,7 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Faça h diminuir',
         instruction:
-          'Continue aproximando B de A até que h fique pequeno. Observe a inclinação da reta.',
+          'Aproxime B de A até que h fique entre 0,03 e 0,25. Observe a inclinação da reta.',
         widget: 'tangentLineExplorer',
         validation: {
           type: 'range',
@@ -308,7 +312,7 @@ export const LESSONS: Lesson[] = [
           targetRange: [0.03, 0.25],
         },
         explanation:
-          'Quando h se aproxima de zero, a secante se aproxima da tangente. A inclinação da tangente é a derivada naquele ponto.',
+          'Neste gráfico, quando h se aproxima de zero pela direita, a secante se aproxima da tangente. A inclinação da tangente é a derivada naquele ponto.',
       },
       {
         title: 'Nomeie o que você viu',
@@ -317,16 +321,16 @@ export const LESSONS: Lesson[] = [
         widget: 'formulaMatch',
         options: [
           {
-            id: 'a',
-            latex: String.raw`f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}`,
-            feedback:
-              'Exatamente. A derivada é a inclinação limite das retas secantes.',
-          },
-          {
             id: 'b',
             latex: String.raw`f'(a)=f(a)\cdot h`,
             feedback:
               'O processo observado usa uma razão entre variações, não uma multiplicação.',
+          },
+          {
+            id: 'a',
+            latex: String.raw`f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}`,
+            feedback:
+              'Exatamente. A derivada é a inclinação limite das retas secantes.',
           },
         ],
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
@@ -337,7 +341,7 @@ export const LESSONS: Lesson[] = [
     summary: {
       title: 'O que você aprendeu',
       content:
-        'A derivada pode ser entendida como a taxa média de mudança quando o intervalo entre os pontos tende a zero.',
+        'A derivada, quando existe, é o limite da taxa média de mudança quando o intervalo entre os pontos tende a zero.',
       keyTakeaway:
         'As regras de derivação são atalhos para calcular esse mesmo processo em famílias inteiras de funções.',
     },
@@ -351,30 +355,30 @@ export const LESSONS: Lesson[] = [
       'Mapeie a velocidade do carro em todos os pontos da viagem.',
     estimatedTime: '9 min',
     scenario:
-      'Em vez de perguntar apenas a velocidade do carro em t = 2, você quer construir um painel que informe a velocidade instantânea ao longo de toda a viagem. Isso significa transformar uma única inclinação em uma nova função.',
+      'Em vez de perguntar apenas a velocidade do carro em t = 2, você quer construir um painel que informe a velocidade instantânea ao longo da viagem. Para o modelo s(t) = t², com t em segundos e s(t) em metros, cada instante tem uma inclinação correspondente.',
     objectives: [
       'Distinguir função original e função derivada.',
       'Relacionar crescimento à derivada positiva.',
-      'Visualizar duas funções simultaneamente.',
+      'Visualizar duas funções simultaneamente e distinguir velocidade de aceleração.',
     ],
     steps: [
       {
-        title: 'Observe distância e velocidade',
+        title: 'Observe posição e velocidade',
         instruction:
-          'Compare o gráfico da distância s(t) com o gráfico da velocidade v(t). Arraste o instante da viagem.',
+          'Compare os gráficos da posição s(t) e da velocidade v(t) no instante inicial t = 2 s. Explore instantes entre 1,5 e 2,5 s.',
         widget: 'derivativeFunctionExplorer',
-        validation: { type: 'range', targetParam: 'x', targetRange: [1.5, 2.5] },
+        validation: { type: 'range', targetParam: 't', targetRange: [1.5, 2.5] },
         explanation:
           'A derivada associa a cada instante uma inclinação. Por isso ela própria forma uma nova função.',
       },
       {
-        title: 'Onde o carro acelera?',
+        title: 'Quando o carro avança no sentido positivo?',
         instruction:
-          'Mova o ponto para uma região em que a velocidade instantânea seja positiva e observe a inclinação da curva original.',
+          'Compare t = 0 s (velocidade zero) com um instante positivo. Escolha um instante em que v(t) seja positiva e observe a inclinação da curva de posição.',
         widget: 'derivativeFunctionExplorer',
         validation: { type: 'positiveDerivative' },
         explanation:
-          'Quando a derivada é positiva, a função original está crescendo naquele ponto. Quando é negativa, a função está diminuindo.',
+          'Uma velocidade positiva indica movimento no sentido positivo do eixo de posição, não necessariamente aumento da velocidade. A aceleração é a derivada da velocidade. Neste modelo, v(t) = 2t e a(t) = 2 m/s².',
       },
       {
         title: 'Generalize',
@@ -427,11 +431,11 @@ export const LESSONS: Lesson[] = [
       {
         title: 'Uma variável elevada a uma potência',
         instruction:
-          'Ajuste o expoente e observe como a inclinação da função muda. Este é o cenário mais simples.',
+          'Observe a estrutura de potência x³, selecionada inicialmente, e compare-a com a regra geral para x elevado a um expoente inteiro positivo.',
         widget: 'rulePlayground',
         validation: { type: 'ruleSelection', target: 'power' },
         explanation:
-          'Para uma potência, a regra do produto entre o expoente e a potência reduzida organiza o limite em uma forma rápida.',
+          'Na regra da potência, multiplicamos pelo expoente e reduzimos o expoente em uma unidade. Por exemplo, a derivada de x³ é 3x².',
       },
       {
         title: 'Receita: preço vezes quantidade',
@@ -455,16 +459,16 @@ export const LESSONS: Lesson[] = [
         widget: 'formulaMatch',
         options: [
           {
-            id: 'a',
-            latex: String.raw`\text{Cada regra é uma forma organizada de calcular uma taxa de mudança}`,
-            feedback:
-              'Correto. As regras não substituem a ideia de derivada; elas tornam o cálculo mais eficiente.',
-          },
-          {
             id: 'b',
             latex: String.raw`\text{Cada regra é uma fórmula sem relação com limites}`,
             feedback:
               'As regras são consequências da definição da derivada e das propriedades dos limites.',
+          },
+          {
+            id: 'a',
+            latex: String.raw`\text{Cada regra é uma forma organizada de calcular uma taxa de mudança}`,
+            feedback:
+              'Correto. As regras não substituem a ideia de derivada; elas tornam o cálculo mais eficiente.',
           },
         ],
         validation: { type: 'formulaMatch', correctAnswer: 'a' },

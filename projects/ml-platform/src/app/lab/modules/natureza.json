@@ -41,8 +41,8 @@
         "initial": 3
       },
       "observe": "Aumente o número de bits e descubra como o espaço de possibilidades cresce.",
-      "formula": "N = 2ᵇ   ;   b = log₂ N",
-      "explain": "N é o número de possibilidades e b é a quantidade de bits. Para um código fixo com N símbolos, arredondamos log₂ N para cima quando necessário.",
+      "formula": "N ≤ 2ᵇ; b mín. = ⌈log₂ N⌉",
+      "explain": "Com b bits, há 2ᵇ códigos possíveis. Para distinguir N possibilidades com códigos de comprimento fixo, precisamos de pelo menos ⌈log₂ N⌉ bits: arredondamos para cima. No experimento, todas as 2ᵇ possibilidades são usadas.",
       "bridge": "Potenciação: 2³ = 2 × 2 × 2 = 8. O logaritmo inverte essa operação.",
       "quiz": {
         "question": "Quantas possibilidades podem ser distinguidas com 4 bits?",

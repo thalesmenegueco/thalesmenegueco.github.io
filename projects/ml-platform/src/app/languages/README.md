@@ -31,6 +31,18 @@ visualmente" para dizer "aprender visualmente".
 
 **Atualização (2026-12-19):** a home passou a ordenar as seções como Cálculo → Experimentos → Línguas → Outros Cursos. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
 
+**Atualização (2026-12-20, VD-01):** a introdução da home e do hub distingue
+caracteres de origem pictográfica daqueles que combinam pistas de significado e
+pronúncia. A leitura não pressupõe que todo caractere seja um desenho. Nenhum texto,
+apoio, filtro ou estado persistido mudou.
+
+**Atualização (2026-12-20, VD-03):** o menu Línguas abre `/linguas`; o hub
+retorna para `/#linguas`, e o leitor continua retornando para a lista de textos.
+O card da home lê `LanguageTrack.readingCount` no catálogo leve (22 textos).
+Alterações na coleção exigem atualizar esse campo; `mandarin-content.spec.ts`
+verifica a igualdade com `MANDARIN_TEXTS.length`. Nenhum texto ou dicionário entra
+no bundle inicial por causa da contagem. Retomada de filtros e apoios continua VD-04.
+
 ## O modelo de conteúdo: dicionário + parágrafos segmentados
 
 ```

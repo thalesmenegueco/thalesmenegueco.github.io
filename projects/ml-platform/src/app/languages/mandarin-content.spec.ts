@@ -1,4 +1,4 @@
-import { HSK_LEVELS, MANDARIN_FOCUS_ORDER } from './language-catalog';
+import { HSK_LEVELS, LANGUAGE_TRACKS, MANDARIN_FOCUS_ORDER } from './language-catalog';
 import {
   MAX_WORDS_PER_PARAGRAPH,
   MANDARIN_TEXTS,
@@ -22,6 +22,10 @@ describe('Mandarin reading content', () => {
   function wordTokens(tokens: MandarinToken[][]): MandarinToken[] {
     return tokens.flat().filter((token) => token.word !== null);
   }
+
+  it('keeps the lightweight home reading count in sync with the collection', () => {
+    expect(LANGUAGE_TRACKS.find(track => track.id === 'mandarim')?.readingCount).toBe(MANDARIN_TEXTS.length);
+  });
 
   it('resolves every paragraph token to a word or known punctuation', () => {
     const unresolved: string[] = [];

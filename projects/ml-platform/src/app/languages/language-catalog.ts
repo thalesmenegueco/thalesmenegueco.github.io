@@ -51,6 +51,8 @@ export interface LanguageTrack {
   nameZh: string;
   tagline: string;
   description: string;
+  /** Lightweight count, verified against MANDARIN_TEXTS in the content gate. */
+  readingCount: number;
   /** Asset path relative to `<base href="/">`. */
   icon: string;
   /** Route of the track's reading hub. */
@@ -65,6 +67,7 @@ export const LANGUAGE_TRACKS: readonly LanguageTrack[] = [
     tagline: 'Textos curtos com pinyin e glosas, do HSK 1 ao 5.',
     description:
       'Histórias do dia a dia, cultura e humor em chinês, com pinyin ligável, caracteres simplificados ou tradicionais e o significado de cada palavra ao passar o mouse.',
+    readingCount: 22,
     icon: 'icons/mandarin.svg',
     route: '/linguas',
   },

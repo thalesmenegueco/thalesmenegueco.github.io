@@ -38,8 +38,8 @@
         "initial": 280
       },
       "observe": "Experimente r = 2,00 e r = 2,80. Leia os últimos quatro estados e compare a trajetória inicial com a tardia. Para r = 3,20, o estado ainda converge para um único valor?",
-      "formula": "f(x*) = x*; x* = 0 ou x* = 1 − 1/r (r > 0)",
-      "explain": "Um ponto fixo é um estado que a regra não altera. Para r = 2, o ponto fixo não nulo é 0,5; para r = 2,8, é aproximadamente 0,642857. Nesses exemplos, a trajetória iniciada em 0,21 se aproxima do ponto fixo não nulo: ele é atrativo. Nem todo ponto fixo é atrativo. O que observamos é uma aproximação numérica.",
+      "formula": "f(x*) = x*; x* = 0; x* = 1 − 1/r (1 < r ≤ 4)",
+      "explain": "Um ponto fixo é um estado que a regra não altera. No domínio [0, 1], o ponto fixo não nulo 1 − 1/r só é admissível para 1 < r ≤ 4. Para r = 2, o ponto fixo não nulo é 0,5; para r = 2,8, é aproximadamente 0,642857. Nesses exemplos, a trajetória iniciada em 0,21 se aproxima do ponto fixo não nulo: ele é atrativo. Nem todo ponto fixo é atrativo. O que observamos é uma aproximação numérica.",
       "bridge": "Podemos encontrar pontos fixos resolvendo r x(1 − x) = x, sem precisar de cálculo diferencial. Em modelos iterativos de dados, um estado de equilíbrio é uma possível condição de parada.",
       "quiz": {
         "question": "Qual é o ponto fixo não nulo quando r = 2?",
@@ -131,7 +131,7 @@
       },
       "observe": "Compare r = 2,80 com r = 3,90. Observe quando as curvas se separam e leia o primeiro passo em que a diferença atinge 0,1. As trajetórias permanecem igualmente próximas nos dois casos?",
       "formula": "dₙ = |xₙ − yₙ|; d₀ = 0,00001",
-      "explain": "A diferença absoluta mede a distância entre os estados em cada passo. No caso atrativo de r = 2,8, ela diminui ao longo da evolução. Em r = 3,9, pode crescer muito e depois variar; crescimento não precisa ser monotônico. A sensibilidade às condições iniciais é uma característica do caos determinístico, mas este teste finito não é uma prova completa. Os cálculos usam precisão numérica finita.",
+      "explain": "A diferença absoluta mede a distância entre os estados em cada passo. No caso atrativo de r = 2,8, ela tende a zero, sem precisar diminuir a cada passo. Em r = 3,9, pode crescer muito e depois variar; crescimento não precisa ser monotônico. A sensibilidade às condições iniciais é uma característica do caos determinístico, mas este teste finito não é uma prova completa. Os cálculos usam precisão numérica finita.",
       "bridge": "A ideia ajuda a entender por que previsões de sistemas não lineares, inclusive alguns regimes do problema gravitacional dos três corpos, podem ter horizontes limitados. O mapa logístico é um modelo distinto, não uma simulação de órbitas gravitacionais.",
       "quiz": {
         "question": "Se as duas trajetórias se afastam usando a mesma regra, qual é a origem da diferença neste experimento?",

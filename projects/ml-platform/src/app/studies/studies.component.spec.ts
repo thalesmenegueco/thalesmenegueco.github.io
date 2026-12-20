@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterLink, provideRouter } from '@angular/router';
 import { PROGRESS_KEYS } from '@shared/progress';
+import { LANGUAGE_TRACKS } from '../languages/language-catalog';
+import { SITE_NAVIGATION } from '../site-navigation';
 import { LAB_TRACKS } from '../lab/lab-tracks';
 import { routes } from '../app.routes';
 import { StudiesComponent } from './studies.component';
@@ -28,20 +30,25 @@ describe('StudiesComponent (hub)', () => {
     return fixture;
   }
 
-  it('renders every subject in the catalogue', () => {
-    expect(
-      (render().nativeElement as HTMLElement).querySelectorAll('.subject').length,
-    ).toBe(STUDY_SUBJECTS.length);
+  it('keeps every subject represented by an available card or a planned list', () => {
+    const element = render().nativeElement as HTMLElement;
+    const subjectHeadings = Array.from(element.querySelectorAll('.subject > header > h2, .subject > header > h3, .planned-subject > h3'))
+      .map(heading => heading.textContent?.trim());
+
+    for (const subject of STUDY_SUBJECTS) {
+      expect(subjectHeadings).withContext(subject.id).toContain(subject.name);
+    }
   });
 
-  it('orders the four home sections and keeps ML in other courses', () => {
+  it('orders the four home sections and gives each a stable focusable anchor', () => {
     const element = render().nativeElement as HTMLElement;
-    const headings = Array.from(element.querySelectorAll('main > section > header > h2'));
-    expect(headings.map((heading) => heading.textContent?.trim())).toEqual([
-      'Cálculo', 'Experimentos', 'Línguas', 'Outros Cursos',
-    ]);
-    expect(element.querySelector('.other-courses')?.textContent).toContain('Fundamentos Matemáticos para ML');
-    expect(element.querySelectorAll('.other-courses .subject').length).toBe(STUDY_SUBJECTS.length - 1);
+    const sections = Array.from(element.querySelectorAll<HTMLElement>('.subjects > section'));
+    expect(sections.map(section => section.id)).toEqual(SITE_NAVIGATION.map(item => item.id));
+    expect(sections.map(section => section.querySelector('header > h2')?.textContent?.trim())).toEqual(
+      SITE_NAVIGATION.map(item => item.label),
+    );
+    expect(sections.every(section => section.tabIndex === -1)).toBeTrue();
+    expect(element.querySelector('app-hero-motion')).toBeTruthy();
   });
 
   it('renders each experimental track with an icon, concepts and a filtered link', () => {
@@ -70,21 +77,22 @@ describe('StudiesComponent (hub)', () => {
     expect(cta.injector.get(RouterLink, null)).toBeTruthy();
   });
 
-  it('shows a coming-soon module as unavailable and unlinked', () => {
+  it('keeps the available ML module visible and lists planned modules without dead links', () => {
     const element = render().nativeElement as HTMLElement;
-    const unavailable = STUDY_SUBJECTS.flatMap((s) => s.modules).filter(
-      (m) => m.status === 'coming-soon',
-    );
+    const available = STUDY_SUBJECTS.flatMap(s => s.modules).filter(m => m.status === 'available');
+    const unavailable = STUDY_SUBJECTS.flatMap(s => s.modules).filter(m => m.status === 'coming-soon');
+    const planned = element.querySelector<HTMLDetailsElement>('.planned-courses')!;
 
-    expect(unavailable.length).toBeGreaterThan(0);
-    expect(element.querySelectorAll('.module-card--muted').length).toBe(
-      unavailable.length,
-    );
-    expect(element.querySelector('.module-card--muted a.module-cta')).toBeNull();
-    expect(
-      element.querySelector('.module-card--muted .module-cta--disabled')
-        ?.textContent,
-    ).toContain('Em breve');
+    expect(element.querySelectorAll('.subject article.module-card').length).toBe(available.length);
+    expect(element.querySelector('.other-courses a.module-cta')?.getAttribute('href')).toBe('/fundamentos/teoria');
+    expect(element.querySelector('.other-courses .module-meta')?.textContent).toContain('1 de 7 lições disponíveis');
+    expect(planned.open).toBeFalse();
+    expect(planned.querySelector('summary')?.textContent).toContain(String(unavailable.length));
+    expect(planned.querySelectorAll('.planned-subject li').length).toBe(unavailable.length);
+    expect(planned.querySelector('a, button')).toBeNull();
+    for (const module of unavailable) {
+      expect(planned.textContent).withContext(module.id).toContain(module.title);
+    }
   });
 
   it('stays silent when nothing has been completed', () => {
@@ -105,6 +113,7 @@ describe('StudiesComponent (hub)', () => {
     expect(element.querySelectorAll('.languages .subject').length).toBe(0);
     expect(cta?.getAttribute('href')).toBe('/linguas');
     expect(languageSection?.textContent).toContain('Mandarim');
+    expect(languageSection?.textContent).toContain(LANGUAGE_TRACKS[0].readingCount + ' textos');
   });
 
   it('aggregates saved progress across the tracked modules', () => {

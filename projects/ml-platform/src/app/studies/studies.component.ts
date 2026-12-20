@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ModuleKind,
+  StudyModule,
   moduleKindLabel as labelForModuleKind,
 } from '@shared/learning';
 import { PROGRESS_KEYS, ProgressStore, type ProgressKey } from '@shared/progress';
@@ -39,7 +40,15 @@ const PROGRESS_KEY_BY_MODULE: Record<string, ProgressKey> = {
 export class StudiesComponent {
   readonly subjects = STUDY_SUBJECTS;
   readonly calculus = STUDY_SUBJECTS.find((subject) => subject.id === 'calculo')!;
-  readonly otherSubjects = STUDY_SUBJECTS.filter((subject) => subject.id !== 'calculo');
+  private readonly otherSubjects = STUDY_SUBJECTS.filter((subject) => subject.id !== 'calculo');
+  readonly availableOtherSubjects = this.otherSubjects
+    .map(subject => ({ ...subject, modules: subject.modules.filter(module => module.status === 'available' && module.route) }))
+    .filter(subject => subject.modules.length > 0);
+  readonly plannedOtherSubjects = this.otherSubjects
+    .map(subject => ({ ...subject, modules: subject.modules.filter(module => module.status === 'coming-soon') }))
+    .filter(subject => subject.modules.length > 0);
+  readonly plannedModuleCount = this.plannedOtherSubjects.reduce((count, subject) => count + subject.modules.length, 0);
+
 
   /**
    * The languages section — the hub's second lab, rendered after the experiments section.
@@ -51,10 +60,8 @@ export class StudiesComponent {
    * the track metadata, never the readings: the collection stays in the lazily
    * loaded `/linguas` chunk, exactly like a course's widgets do.
    *
-   * Because the readings are not imported here, the card cannot count them:
-   * "20 textos" is editorial and has to be revised when a reading is added.
-   * The focus count *is* derived, from the same list the languages hub filters
-   * by, so the two pages cannot disagree.
+   * The reading count is lightweight editorial metadata checked against the
+   * actual collection by the content gate. No reading data is imported here.
    */
   readonly languageTracks = LANGUAGE_TRACKS;
 
@@ -97,6 +104,15 @@ export class StudiesComponent {
 
   completedFor(moduleId: string): number {
     return this.completedByModule[moduleId] ?? 0;
+  }
+
+  moduleAction(module: StudyModule, subjectId: string): string {
+    if (subjectId !== 'calculo') return 'Abrir módulo disponível';
+    switch (module.kind) {
+      case 'teoria': return 'Estudar teoria';
+      case 'aplicada': return 'Resolver exercícios';
+      case 'processo': return 'Acompanhar processo';
+    }
   }
 
   moduleKindLabel(kind: ModuleKind): string {

@@ -39,7 +39,7 @@ interface Curve {
   cy: number;
 }
 
-/** Below this probability the surprise curve is clamped, as in the prototype. */
+/** The surprise control and plot begin at p = 0.01, not at the singularity p = 0. */
 const SURPRISE_FLOOR = 0.01;
 
 const formatBits = (n: number) =>
@@ -155,12 +155,12 @@ export class LabExperimentComponent {
   readonly curve = computed<Curve>(() => {
     const p = this.probability();
     const entropy = this.type() === 'entropy';
-    const fn = entropy
-      ? binaryEntropy
-      : (x: number) => -Math.log2(Math.max(SURPRISE_FLOOR, x));
+    const fn = entropy ? binaryEntropy : selfInformation;
     const max = entropy ? 1 : -Math.log2(SURPRISE_FLOOR);
-    const points = Array.from({ length: 101 }, (_, i) => {
-      return `${40 + i * 3.2},${180 - (fn(i / 100) / max) * 150}`;
+    const first = entropy ? 0 : SURPRISE_FLOOR * 100;
+    const points = Array.from({ length: 101 - first }, (_, i) => {
+      const percent = first + i;
+      return `${40 + percent * 3.2},${180 - (fn(percent / 100) / max) * 150}`;
     }).join(' ');
     return { points, cx: 40 + p * 320, cy: 180 - (fn(p) / max) * 150 };
   });

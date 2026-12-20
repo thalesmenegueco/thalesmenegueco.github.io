@@ -86,7 +86,7 @@ h1 {
   }
 
   &__title {
-    margin: 14px 0 10px;
+    margin: 0 0 10px;
     font-size: 1.15rem;
     line-height: 1.25;
   }
@@ -100,6 +100,7 @@ h1 {
 
   &__actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 16px;
     margin-top: auto;
@@ -108,6 +109,7 @@ h1 {
 
 .badge {
   align-self: flex-start;
+  margin-bottom: 14px;
   padding: 5px 10px;
   border: 1px solid rgba(79, 179, 166, 0.5);
   border-radius: 99px;
@@ -184,23 +186,78 @@ h1 {
 
 .import {
   margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--color-border);
+  padding: 12px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
 
-  h2 {
-    margin: 0 0 8px;
-    font-size: 1.25rem;
+  summary {
+    padding: 12px 0;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-text);
+    }
   }
 
   p {
     max-width: 680px;
+    margin-bottom: 16px;
     color: var(--color-text-muted);
     font-size: 0.92rem;
     line-height: 1.6;
   }
 }
 
-.notice {
+.import-file {
+  position: relative;
+
+  // The native file input remains keyboard and screen-reader accessible.
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--color-study-teal);
+    outline-offset: 3px;
+  }
+}
+
+.authoring {
+  margin-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.experiment-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.back:focus-visible,
+.cta:focus-visible,
+.link:focus-visible,
+.import summary:focus-visible,
+.track-filters a:focus-visible {
+  outline: 2px solid var(--color-study-teal);
+  outline-offset: 3px;
+}
+
+.notice,
+.import p.notice {
   margin: 16px 0 0;
   color: var(--color-danger);
   font-size: 0.9rem;

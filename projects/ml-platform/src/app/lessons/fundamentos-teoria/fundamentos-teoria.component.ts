@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
 import { FUNDAMENTOS_TEORIA_01 } from './fundamentos-teoria-01';
 import { FUNDAMENTOS_TEORIA_01_RUNTIME } from './fundamentos-teoria-01.runtime';
@@ -25,7 +26,7 @@ import { LessonPlayerComponent } from '../lesson-player/lesson-player.component'
 @Component({
   selector: 'app-fundamentos-teoria',
   standalone: true,
-  imports: [LessonPlayerComponent],
+  imports: [LessonPlayerComponent, RouterLink],
   templateUrl: './fundamentos-teoria.component.html',
   styleUrl: './fundamentos-teoria.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

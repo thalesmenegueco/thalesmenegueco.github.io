@@ -41,6 +41,11 @@ describe('LanguageHubComponent', () => {
     };
   }
 
+  it('returns to the languages section on the home', () => {
+    const { element } = render();
+    expect(element.querySelector('.back')?.getAttribute('href')).toBe('/#linguas');
+  });
+
   function cards(element: HTMLElement): HTMLElement[] {
     return Array.from(element.querySelectorAll<HTMLElement>('.text-card'));
   }

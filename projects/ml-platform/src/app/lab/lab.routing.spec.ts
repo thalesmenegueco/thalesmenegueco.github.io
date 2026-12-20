@@ -36,6 +36,31 @@ describe('lab routing and lesson flow', () => {
     );
   });
 
+  it('separates import and authoring details from the learning catalogue', async () => {
+    const harness = await RouterTestingHarness.create('/experimentos');
+    const el = harness.routeNativeElement!;
+    expect(el.querySelector('.back')?.getAttribute('href')).toBe('/#experimentos');
+    expect(el.querySelector('.lead')?.textContent).not.toContain('JSON');
+    const importer = el.querySelector<HTMLDetailsElement>('details.import')!;
+    expect(importer.open).toBeFalse();
+    const authoring = importer.querySelector<HTMLDetailsElement>('details.authoring')!;
+    expect(authoring.open).toBeFalse();
+    expect(authoring.querySelectorAll('code').length).toBeGreaterThan(0);
+    const file = importer.querySelector<HTMLInputElement>('input[type="file"]')!;
+    expect(file.hidden).toBeFalse();
+    expect(file.disabled).toBeFalse();
+  });
+
+  it('offers review rather than continuing a fully completed module', async () => {
+    const store = TestBed.inject(LabStore);
+    for (const lesson of module.lessons) store.markDone(module.id, lesson.id);
+    const harness = await RouterTestingHarness.create('/experimentos');
+    const card = Array.from(harness.routeNativeElement!.querySelectorAll('.card'))
+      .find(item => item.querySelector('h2')?.textContent?.trim() === module.title)!;
+    expect(card.querySelector('a.cta')?.textContent).toContain('Revisar');
+    expect(card.querySelector('a.cta')?.getAttribute('href')).toBe(lessonUrl(0));
+  });
+
   it('filters by track and shares module progress across overlapping tracks', async () => {
     const shared = BUNDLED_LAB_MODULES.find((m) => m.id === 'arquitetura-da-linguagem')!;
     const store = TestBed.inject(LabStore);
@@ -68,6 +93,19 @@ describe('lab routing and lesson flow', () => {
     el.querySelector<HTMLButtonElement>('.btn--primary')!.click();
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe(lessonUrl(1) + query);
+  });
+
+  it('does not plot a finite self-information value at probability zero', async () => {
+    const harness = await RouterTestingHarness.create('/experimentos/natureza/informacao');
+    const el = harness.routeNativeElement!;
+    const slider = el.querySelector<HTMLInputElement>('app-lab-experiment input[type="range"]')!;
+    expect(slider.min).toBe('1');
+    const curve = el.querySelector('app-lab-experiment polyline.curve')!;
+    expect(Number(curve.getAttribute('points')!.split(' ')[0].split(',')[0])).toBeCloseTo(43.2);
+    slider.value = '1';
+    slider.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+    expect(el.querySelector('.big')?.textContent).toContain('6,644 bits');
   });
 
   it('opens a lesson with its title and an experiment', async () => {

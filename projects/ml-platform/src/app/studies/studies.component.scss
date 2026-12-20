@@ -80,42 +80,26 @@ h4 {
 
 .path-step {
   flex: 1;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  min-width: 0;
 }
 
-.path-step__number {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-study-sage);
-  font-size: 0.95rem;
-  font-weight: 800;
+.path-step + .path-step {
+  border-inline-start: 1px solid var(--color-border);
+  padding-inline-start: 14px;
 }
 
-.path-step__body strong {
+.path-step strong {
   display: block;
   margin-bottom: 4px;
-  color: var(--color-text);
+  color: var(--color-study-sage);
   font-size: 0.95rem;
 }
 
-.path-step__body p {
+.path-step p {
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.84rem;
   line-height: 1.55;
-}
-
-.path-arrow {
-  align-self: center;
-  color: var(--color-study-teal);
-  font-size: 1.3rem;
 }
 
 // ---------- Subjects ----------
@@ -162,16 +146,6 @@ h4 {
 .module-card:hover {
   border-color: rgba(79, 179, 166, 0.55);
   transform: translateY(-3px);
-}
-
-.module-card--muted {
-  opacity: 0.72;
-  box-shadow: none;
-}
-
-.module-card--muted:hover {
-  border-color: var(--color-border);
-  transform: none;
 }
 
 .module-card__top {
@@ -256,14 +230,6 @@ h4 {
   text-decoration: none;
 }
 
-.module-cta--disabled {
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  background: transparent;
-  font-weight: 700;
-  cursor: default;
-}
-
 // The completion chip reuses `.module-meta li`'s shape, with the study teal so
 // "you have done this" cannot be mistaken for "this is what it costs". The
 // selector repeats `li` because `.module-meta li` sets the same two properties.
@@ -321,13 +287,78 @@ h4 {
   background: rgba(176, 106, 163, 0.1);
 }
 
+.home-section {
+  scroll-margin-top: 20px;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-study-teal);
+    outline-offset: 6px;
+  }
+}
+
+.planned-courses {
+  margin-top: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: rgba(24, 32, 35, 0.45);
+
+  summary {
+    padding: 16px 20px;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+
+.planned-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+  padding: 0 20px 20px;
+}
+
+.planned-subject {
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+  }
+
+  li {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  li + li {
+    margin-top: 4px;
+  }
+}
+
+.module-cta:focus-visible,
+.lab-all:focus-visible,
+.planned-courses summary:focus-visible {
+  outline: 2px solid var(--color-study-teal);
+  outline-offset: 3px;
+}
+
 @media (max-width: 720px) {
   .path {
     flex-direction: column;
   }
 
-  .path-arrow {
-    align-self: center;
-    transform: rotate(90deg);
+  .path-step + .path-step {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: 14px;
   }
 }

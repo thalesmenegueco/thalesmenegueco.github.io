@@ -12,35 +12,29 @@
 
   <app-hero-motion />
 
-  <section class="path" aria-label="Como funciona">
+  <section class="path" aria-label="Maneiras de aprender">
     <div class="path-step">
-      <span class="path-step__number">1</span>
-      <div class="path-step__body">
-        <strong>Teoria</strong>
-        <p>
-          Explore o problema, observe as variáveis mudarem e descubra o
-          conceito antes da fórmula.
-        </p>
-      </div>
+      <strong>Explore</strong>
+      <p>Investigue uma ideia em experimentos interativos, sem ordem obrigatória.</p>
     </div>
-    <div class="path-arrow" aria-hidden="true">→</div>
     <div class="path-step">
-      <span class="path-step__number">2</span>
-      <div class="path-step__body">
-        <strong>Aplicação</strong>
-        <p>Use o que aprendeu em problemas reais e fixe o conteúdo.</p>
-      </div>
+      <strong>Estude</strong>
+      <p>Construa conceitos passo a passo, da observação à fórmula.</p>
+    </div>
+    <div class="path-step">
+      <strong>Pratique</strong>
+      <p>Aplique conhecimentos em problemas e desenvolva a leitura no seu ritmo.</p>
     </div>
   </section>
 
-  <main class="subjects">
+  <div class="subjects">
     @if (completedTotal > 0) {
       <p class="hub-progress">
         {{ completedTotal }} itens concluídos até agora, salvos neste navegador.
       </p>
     }
 
-    <section class="subject" aria-labelledby="calculus-title">
+    <section class="subject home-section" id="calculo" tabindex="-1" aria-labelledby="calculus-title">
       <header class="subject-header">
         <h2 id="calculus-title">{{ calculus.name }}</h2>
         <p>{{ calculus.tagline }}</p>
@@ -48,7 +42,7 @@
       <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: calculus }" />
     </section>
 
-    <section class="lab" aria-labelledby="lab-title">
+    <section class="lab home-section" id="experimentos" tabindex="-1" aria-labelledby="lab-title">
       <header class="subject-header">
         <h2 id="lab-title">Experimentos</h2>
         <p>
@@ -79,15 +73,14 @@
           </article>
         }
       </div>
-      <a class="lab-all" routerLink="/experimentos">Ver todos os módulos e importar novos →</a>
+      <a class="lab-all" routerLink="/experimentos">Ver todos os experimentos →</a>
     </section>
 
-    <section class="languages" aria-label="Línguas">
+    <section class="languages home-section" id="linguas" tabindex="-1" aria-labelledby="languages-title">
       <header class="subject-header">
-        <h2>Línguas</h2>
+        <h2 id="languages-title">Línguas</h2>
         <p>
-          Um caractere chinês é um desenho que carrega sentido e uma história. Aqui
-          você aprende a ler as palavras - e seus caracteres - com histórias.
+          Explore como palavras e caracteres chineses ganham sentido no contexto. Aqui você aprende a ler com histórias e apoios de pronúncia e significado.
         </p>
       </header>
 
@@ -104,7 +97,7 @@
             <p class="module-desc">{{ track.description }}</p>
 
             <ul class="module-meta">
-              <li>20 textos</li>
+              <li>{{ track.readingCount }} textos</li>
               <li>HSK 1–5</li>
               <li>{{ focusCount }} focos</li>
             </ul>
@@ -115,13 +108,13 @@
       </div>
     </section>
 
-    <section class="other-courses" aria-labelledby="other-courses-title">
+    <section class="other-courses home-section" id="outros-cursos" tabindex="-1" aria-labelledby="other-courses-title">
       <header class="subject-header">
         <h2 id="other-courses-title">Outros Cursos</h2>
-        <p>Explore os fundamentos e as aplicações de aprendizado de máquina.</p>
+        <p>Explore fundamentos e aplicações de aprendizado de máquina.</p>
       </header>
 
-      @for (subject of otherSubjects; track subject.id) {
+      @for (subject of availableOtherSubjects; track subject.id) {
         <section class="subject other-subject">
           <header class="subject-header">
             <h3>{{ subject.name }}</h3>
@@ -130,53 +123,65 @@
           <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: subject }" />
         </section>
       }
+      @if (plannedModuleCount > 0) {
+        <details class="planned-courses">
+          <summary>{{ plannedModuleCount }} módulos planejados · ainda indisponíveis</summary>
+          <div class="planned-list">
+            @for (subject of plannedOtherSubjects; track subject.id) {
+              <section class="planned-subject">
+                <h3>{{ subject.name }}</h3>
+                <ul>
+                  @for (module of subject.modules; track module.id) {
+                    <li>{{ module.title }} <span>· {{ moduleKindLabel(module.kind) }}</span></li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </details>
+      }
     </section>
-  </main>
+  </div>
 </div>
 
 <ng-template #courseModules let-subject>
   <div class="module-grid">
     @for (module of subject.modules; track module.id) {
-      <article
-        class="module-card"
-        [class.module-card--muted]="module.status === 'coming-soon'"
-      >
-        <div class="module-card__top">
-          <span
-            class="module-kind"
-            [class.module-kind--applied]="module.kind === 'aplicada'"
-            [class.module-kind--processo]="module.kind === 'processo'"
-          >
-            {{ moduleKindLabel(module.kind) }}
-          </span>
-        </div>
+      @if (module.status === 'available' && module.route) {
+        <article class="module-card">
+          <div class="module-card__top">
+            <span
+              class="module-kind"
+              [class.module-kind--applied]="module.kind === 'aplicada'"
+              [class.module-kind--processo]="module.kind === 'processo'"
+            >
+              {{ moduleKindLabel(module.kind) }}
+            </span>
+          </div>
 
-        <img class="module-icon" [src]="module.icon" alt="" />
+          <img class="module-icon" [src]="module.icon" alt="" />
 
-        @if (subject.id === calculus.id) {
-          <h3 class="module-title">{{ module.title }}</h3>
-        } @else {
-          <h4 class="module-title">{{ module.title }}</h4>
-        }
-        <p class="module-desc">{{ module.description }}</p>
-
-        <ul class="module-meta">
-          @for (item of module.meta; track $index) {
-            <li>{{ item }}</li>
+          @if (subject.id === calculus.id) {
+            <h3 class="module-title">{{ module.title }}</h3>
+          } @else {
+            <h4 class="module-title">{{ module.title }}</h4>
           }
-          @if (completedFor(module.id) > 0) {
-            <li class="module-meta__done">
-              {{ completedFor(module.id) }} concluídos
-            </li>
-          }
-        </ul>
+          <p class="module-desc">{{ module.description }}</p>
 
-        @if (module.status === 'available' && module.route) {
-          <a class="module-cta" [routerLink]="module.route">Começar →</a>
-        } @else {
-          <span class="module-cta module-cta--disabled">Em breve</span>
-        }
-      </article>
+          <ul class="module-meta">
+            @for (item of module.meta; track $index) {
+              <li>{{ item }}</li>
+            }
+            @if (completedFor(module.id) > 0) {
+              <li class="module-meta__done">
+                {{ completedFor(module.id) }} concluídos
+              </li>
+            }
+          </ul>
+
+          <a class="module-cta" [routerLink]="module.route">{{ moduleAction(module, subject.id) }} →</a>
+        </article>
+      }
     }
   </div>
 </ng-template>

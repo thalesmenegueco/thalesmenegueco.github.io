@@ -4,6 +4,7 @@ import { KatexComponent } from '@shared/katex';
 import { ProblemVisualizationComponent } from './problem-visualization.component';
 import { AREA_LABELS, AppliedProblem, ProblemArea } from './calculus-practice.types';
 import { APPLIED_PROBLEMS } from './problem-data';
+import { parseAppliedAnswer } from './calculus-practice.engine';
 import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
 
 type AreaFilter = ProblemArea | 'all';
@@ -37,7 +38,7 @@ export class CalculusPracticeComponent {
   readonly showSolution = signal(false);
   readonly feedback = signal<Feedback | null>(null);
 
-  answerText = '';
+  answerText: number | string | null = '';
 
   readonly visibleProblems = computed(() =>
     this.problems
@@ -99,7 +100,7 @@ export class CalculusPracticeComponent {
 
   checkAnswer(): void {
     const problem = this.currentProblem();
-    const answer = this.parseAnswer();
+    const answer = parseAppliedAnswer(this.answerText);
 
     if (answer === null) {
       this.feedback.set({
@@ -141,15 +142,6 @@ export class CalculusPracticeComponent {
     this.progress.save(this.progressKey, []);
     this.currentIndex.set(0);
     this.resetExerciseState();
-  }
-
-  private parseAnswer(): number | null {
-    const raw = this.answerText.trim();
-    if (raw === '') {
-      return null;
-    }
-    const value = Number(raw.replace(',', '.'));
-    return Number.isFinite(value) ? value : null;
   }
 
   private resetExerciseState(): void {

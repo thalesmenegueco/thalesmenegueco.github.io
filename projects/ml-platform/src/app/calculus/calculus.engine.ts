@@ -17,8 +17,8 @@ export function validateStep(
   switch (validation.type) {
     case 'formulaMatch':
       return value === validation.correctAnswer;
-    // The limit table is a read-only pattern observation; it always passes.
-    case 'limitTableCompletion':
+    // Free observation is intentional, not a demonstrated answer.
+    case 'observation':
       return true;
     case 'modeSelection':
       return value === validation.target;
@@ -32,7 +32,7 @@ export function validateStep(
         value <= validation.targetRange[1]
       );
     case 'positiveDerivative':
-      return typeof value === 'number' && value > 0;
+      return typeof value === 'number' && Number.isFinite(value) && value > 0;
     case 'ruleSelection':
       return value === validation.target;
     default:

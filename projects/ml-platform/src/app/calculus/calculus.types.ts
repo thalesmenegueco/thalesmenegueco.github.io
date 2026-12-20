@@ -24,7 +24,7 @@ export interface FormulaOption {
 
 export type Validation =
   | { type: 'formulaMatch'; correctAnswer: string }
-  | { type: 'limitTableCompletion'; target: number }
+  | { type: 'observation' }
   | { type: 'modeSelection'; target: string }
   | { type: 'continuityToggle'; target: string }
   | { type: 'range'; targetParam: string; targetRange: [number, number] }
