@@ -18,7 +18,7 @@
   </header>
 
   <main class="module-body">
-    <app-lesson-player [lesson]="lesson" [runtime]="runtime" (finished)="onFinished($event)" />
+    <app-lesson-player [lesson]="lesson" [runtime]="runtime" [initialPosition]="position" (positionChange)="onPosition($event)" (finished)="onFinished($event)" />
 
     <aside class="module-note">
       <h2>Próximas lições</h2>

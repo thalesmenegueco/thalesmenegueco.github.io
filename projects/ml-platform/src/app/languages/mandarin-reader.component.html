@@ -1,7 +1,7 @@
 <section class="reader">
   <div class="page-top">
     <nav class="breadcrumb" aria-label="Navegação">
-      <a class="back" routerLink="/linguas">← Todos os textos</a>
+      <a class="back" routerLink="/linguas">← Voltar aos textos</a>
     </nav>
 
   <button
@@ -99,6 +99,7 @@
         Tradução
         <span class="toggle-state">{{ showTranslation() ? 'ligada' : 'desligada' }}</span>
       </button>
+      <button type="button" class="toggle" (click)="progress.resetAids()">Restaurar apoios</button>
     </div>
 
     <p class="hint">
@@ -160,6 +161,19 @@
         }
       </aside>
     }
+
+    <section class="toolbar reading-status" aria-label="Progresso de leitura">
+      <button type="button" class="toggle" [class.on]="progress.isRead(text.id)"
+        [attr.aria-pressed]="progress.isRead(text.id)" (click)="progress.toggleRead(text.id)">
+        {{ progress.isRead(text.id) ? 'Lido ✓ · Desmarcar' : 'Marcar como lido' }}
+      </button>
+      @if (progress.isRead(text.id)) {
+        <p class="hint" role="status">Texto marcado como lido. Você pode voltar para revisar quando quiser.</p>
+      }
+      @if (progress.storageFailed() || session.storageFailed()) {
+        <p class="hint" role="status">Não foi possível salvar as preferências ou o progresso neste navegador.</p>
+      }
+    </section>
 
     <section class="glossary" aria-label="Glossário do texto">
       <h2>Glossário</h2>

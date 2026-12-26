@@ -28,7 +28,44 @@ Um módulo que fuja desta especificação é rejeitado por inteiro na importaç�
   ]
 }
 ```
-Todos os campos são obrigatórios, exceto os parâmetros específicos: coefficients (obrigatório apenas no tipo function), waveParameter (obrigatório apenas no tipo wave) e logisticView (obrigatório apenas no tipo logistic-map). Textos simples, Unicode permitido; não use HTML/Markdown/LaTeX esperando renderização. Use notação Unicode legível. correct é índice inteiro iniciado em zero. Cada exercício tem de 2 a 8 opções e uma resposta correta.
+Todos os campos do exemplo são obrigatórios, exceto os parâmetros específicos: coefficients (obrigatório apenas no tipo function), waveParameter (obrigatório apenas no tipo wave) e logisticView (obrigatório apenas no tipo logistic-map). Textos simples, Unicode permitido; não use HTML/Markdown/LaTeX esperando renderização. Use notação Unicode legível. correct é índice inteiro iniciado em zero. Cada exercício tem de 2 a 8 opções e uma resposta correta.
+
+### Feedback por alternativa (extensão opcional v1 — VD-02)
+
+O exemplo mínimo acima continua válido, sem alteração de versão. Para novos conteúdos,
+prefira enriquecer o objeto `quiz`:
+
+```json
+{
+  "question": "Quanto vale f(2) se f(x) = 2x?",
+  "options": ["2", "4", "8"],
+  "correct": 1,
+  "feedback": "Substituindo x por 2, temos 2 × 2 = 4.",
+  "optionFeedback": [
+    "Você usou apenas o valor da entrada. Observe o que a função faz com ela.",
+    null,
+    "O coeficiente 2 indica multiplicação por 2, uma única vez."
+  ],
+  "retryHint": "No gráfico, encontre x = 2 e leia a altura correspondente."
+}
+```
+
+- `feedback` permanece obrigatório: explica o raciocínio após o acerto, sem prefixos como "Correto!".
+- `optionFeedback` é opcional. Se presente, deve ter exatamente o tamanho e a ordem de `options`:
+  `null` no índice `correct` e texto não vazio (menos de 20.000 caracteres) nos demais.
+  Ao errar, aparece a pista daquela alternativa; sem o campo, uma orientação geral
+  para retomar o experimento. Se reordenar alternativas, reordene as pistas e ajuste o índice correto.
+- `retryHint` é texto opcional, não vazio e menor que 20.000 caracteres. Após uma escolha incorreta,
+  oferece voluntariamente uma segunda pista mais concreta. Pode existir sem `optionFeedback`.
+- As extensões são renderizadas como texto simples; campos fornecidos com estrutura inválida
+  causam rejeição do módulo com indicação do campo. Sem eles, os módulos v1 legados continuam
+  importáveis. Tentativas e pistas não são pontuadas nem persistidas.
+
+Escreva distratores plausíveis, associados a distinções reais (unidade, sinal, escala,
+variável, hipótese etc.). A primeira pista ajuda a reconhecer o equívoco, sem entregar
+o gabarito; a segunda sugere uma comparação ou passo concreto. No acerto, explique por quê.
+O piloto está em `modules/matematica-dos-ciclos.json`. O critério de conclusão é o mesmo:
+acertar o quiz e acionar "Concluir e continuar", ou revisar uma lição já concluída.
 
 ## Experimentos disponíveis
 | type | initial | Comportamento |

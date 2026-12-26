@@ -334,6 +334,26 @@ describe('LessonPlayerComponent — o avanço é conferido', () => {
     return (fixture.nativeElement as HTMLElement).querySelector('h2')?.textContent ?? '';
   }
 
+  it('retoma a etapa salva sem inferir checagens não satisfeitas', async () => {
+    await TestBed.configureTestingModule({ imports: [LessonPlayerComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(LessonPlayerComponent);
+    fixture.componentRef.setInput('lesson', FUNDAMENTOS_TEORIA_01);
+    fixture.componentRef.setInput('runtime', FUNDAMENTOS_TEORIA_01_RUNTIME);
+    fixture.componentRef.setInput('initialPosition', { stepId: FUNDAMENTOS_TEORIA_01.steps[1].id, checked: [FUNDAMENTOS_TEORIA_01.steps[0].id, 'removed'] });
+    fixture.detectChanges();
+    expect(heading(fixture)).toContain(FUNDAMENTOS_TEORIA_01.steps[1].title);
+    expect(fixture.nativeElement.querySelectorAll('.dot.done').length).toBe(1);
+    click(fixture, '.player-nav .primary');
+    expect(heading(fixture)).toContain(FUNDAMENTOS_TEORIA_01.steps[1].title);
+    const positions: { stepId?: string; checked: string[] }[] = [];
+    fixture.componentInstance.positionChange.subscribe(p => positions.push(p));
+    widgetOf(fixture).onSlider('lambda', sliderEvent(-2));
+    fixture.detectChanges();
+    click(fixture, '.player-nav .primary');
+    expect(positions.at(-1)?.stepId).toBe(FUNDAMENTOS_TEORIA_01.steps[2].id);
+    expect(positions.at(-1)?.checked).toEqual(FUNDAMENTOS_TEORIA_01.steps.slice(0, 2).map(s => s.id));
+  });
+
   it('não avança enquanto a checagem do passo não foi cumprida, e diz por quê', async () => {
     const fixture = await renderPlayer();
     const element = fixture.nativeElement as HTMLElement;

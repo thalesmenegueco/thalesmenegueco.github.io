@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, OnInit, output, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import type { LessonContent, LessonContentStep } from '@ml/engine';
 import { KatexComponent } from '@shared/katex';
@@ -8,6 +8,7 @@ import { RichTextComponent } from '../rich-text.component';
 import type { LessonRuntime, WidgetSnapshot } from '../runtime/lesson-runtime.types';
 import { validateStep, validationMessage } from '../runtime/validate-step';
 import { hasWidgetComponent } from './widget-registry';
+import type { CoursePosition } from '../../progress/learning-state';
 
 /**
  * Renders a generated `LessonContent` against its `LessonRuntime`, one step at a time.
@@ -56,12 +57,28 @@ import { hasWidgetComponent } from './widget-registry';
   styleUrl: './lesson-player.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LessonPlayerComponent {
+export class LessonPlayerComponent implements OnInit {
   readonly lesson = input.required<LessonContent>();
   readonly runtime = input.required<LessonRuntime>();
 
   /** Emitted when the student marks the lesson finished, once every step's check was met. */
   readonly finished = output<string>();
+  /** The host owns persistence; generic players still work without a saved position. */
+  readonly initialPosition = input<CoursePosition | undefined>(undefined);
+  readonly positionChange = output<CoursePosition>();
+
+  ngOnInit(): void {
+    const position = this.initialPosition();
+    const steps = this.lesson().steps;
+    const checked = steps.filter(step => position?.checked.includes(step.id)).map(step => step.id);
+    this.satisfiedIds.set(checked);
+    const index = steps.findIndex(step => step.id === position?.stepId);
+    this.index.set(index >= 0 ? index : 0);
+  }
+
+  private remember(): void {
+    this.positionChange.emit({ stepId: this.step().id, checked: [...this.satisfiedIds()] });
+  }
 
   protected readonly index = signal(0);
   protected readonly revealed = signal(false);
@@ -114,6 +131,7 @@ export class LessonPlayerComponent {
     if (clamped !== this.index()) {
       this.index.set(clamped);
       this.resetStepState();
+      this.remember();
     }
   }
 
@@ -191,6 +209,8 @@ export class LessonPlayerComponent {
     this.satisfiedIds.update((ids) =>
       ids.includes(this.step().id) ? ids : [...ids, this.step().id],
     );
+
+    this.remember();
 
     if (!this.everyStepSatisfied()) {
       const missing = this.lesson().steps.filter((s) => !this.satisfiedIds().includes(s.id));

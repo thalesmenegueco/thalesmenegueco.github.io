@@ -185,6 +185,17 @@ function validateQuiz(lessonId: string, quiz: unknown): void {
   if (!Number.isInteger(correct) || (correct as number) < 0 || (correct as number) >= options.length) {
     fail(where, '"correct" deve ser um índice inteiro (a partir de 0) de uma opção existente.');
   }
+  const optionFeedback = quiz['optionFeedback'];
+  if (optionFeedback !== undefined && (
+    !Array.isArray(optionFeedback) ||
+    optionFeedback.length !== options.length ||
+    !options.every((_, i) => i === correct ? optionFeedback[i] === null : isText(optionFeedback[i]))
+  )) {
+    fail(where, '"optionFeedback" precisa ter uma pista de texto por alternativa incorreta e null na correta, na ordem de "options".');
+  }
+  if (quiz['retryHint'] !== undefined && !isText(quiz['retryHint'])) {
+    fail(where, '"retryHint" precisa ser um texto não vazio.');
+  }
 }
 
 /** Parses and validates the text of an imported file. */

@@ -5,7 +5,7 @@ import { ProblemVisualizationComponent } from './problem-visualization.component
 import { AREA_LABELS, AppliedProblem, ProblemArea } from './calculus-practice.types';
 import { APPLIED_PROBLEMS } from './problem-data';
 import { parseAppliedAnswer } from './calculus-practice.engine';
-import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
+import { LearningSession } from '../progress/learning-session';
 
 type AreaFilter = ProblemArea | 'all';
 
@@ -57,10 +57,18 @@ export class CalculusPracticeComponent {
     () => (this.completedIds().length / this.problems.length) * 100,
   );
 
-  private readonly progressKey = PROGRESS_KEYS.calculusPractice;
+  private readonly moduleId = 'calculo-aplicada';
+  constructor(private session: LearningSession) {
+    this.completedIds.set(this.session.completed(this.moduleId));
+    const index = this.problems.findIndex(p => p.id === this.session.current(this.moduleId));
+    this.currentIndex.set(index >= 0 ? index : Math.max(0, this.problems.findIndex(p => !this.completedIds().includes(p.id))));
+    this.remember();
+  }
 
-  constructor(private progress: ProgressStore) {
-    this.completedIds.set(this.progress.load(this.progressKey));
+  started(id: string): boolean { return this.session.started(this.moduleId, id); }
+
+  private remember(): void {
+    this.session.visitCourse(this.moduleId, this.currentProblem().id);
   }
 
   areaLabel(area: ProblemArea): string {
@@ -68,8 +76,10 @@ export class CalculusPracticeComponent {
   }
 
   selectProblem(index: number): void {
+    if (!this.problems[index]) return;
     this.currentIndex.set(index);
     this.resetExerciseState();
+    this.remember();
     this.scrollToTop();
   }
 
@@ -83,23 +93,24 @@ export class CalculusPracticeComponent {
     );
     const next =
       currentVisibleIndex === -1 ? 0 : (currentVisibleIndex + 1) % visible.length;
-    this.currentIndex.set(visible[next].index);
-    this.resetExerciseState();
-    this.scrollToTop();
+    this.selectProblem(visible[next].index);
   }
 
   onFilterChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
+    if (value !== 'all' && !this.areas.includes(value as ProblemArea)) return;
     this.filter.set(value as AreaFilter);
     const first = this.visibleProblems()[0];
     if (first) {
       this.currentIndex.set(first.index);
     }
     this.resetExerciseState();
+    this.remember();
   }
 
   checkAnswer(): void {
     const problem = this.currentProblem();
+    this.remember();
     const answer = parseAppliedAnswer(this.answerText);
 
     if (answer === null) {
@@ -115,7 +126,7 @@ export class CalculusPracticeComponent {
     if (correct) {
       if (!this.completedIds().includes(problem.id)) {
         this.completedIds.update((ids) => [...ids, problem.id]);
-        this.progress.save(this.progressKey, this.completedIds());
+        this.session.saveCompleted(this.moduleId, this.completedIds());
       }
       this.feedback.set({
         kind: 'success',
@@ -125,9 +136,15 @@ export class CalculusPracticeComponent {
     } else {
       this.feedback.set({
         kind: 'error',
-        text: 'Ainda não. Use a dica, observe a visualização e revise qual quantidade deve ser derivada.',
+        text: 'Ainda não. Revise o raciocínio com a dica a seguir e tente novamente.',
       });
+      this.showHint.set(true);
     }
+  }
+
+  onAnswerChange(value: number | string | null): void {
+    this.answerText = value;
+    this.feedback.set(null);
   }
 
   toggleHint(): void {
@@ -139,7 +156,9 @@ export class CalculusPracticeComponent {
       return;
     }
     this.completedIds.set([]);
-    this.progress.save(this.progressKey, []);
+    this.session.saveCompleted(this.moduleId, []);
+    this.session.resetCourse(this.moduleId);
+    this.filter.set('all');
     this.currentIndex.set(0);
     this.resetExerciseState();
   }

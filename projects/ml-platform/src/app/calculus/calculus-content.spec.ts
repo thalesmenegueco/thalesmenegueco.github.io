@@ -1,4 +1,4 @@
-import { validateStep } from './calculus.engine';
+import { formulaChoiceFeedback, validateStep, validationMessage } from './calculus.engine';
 import { LESSONS } from './lesson-data';
 import { APPLIED_PROBLEMS } from '../calculus-practice/problem-data';
 import { parseAppliedAnswer } from '../calculus-practice/calculus-practice.engine';
@@ -28,6 +28,22 @@ describe('calculus content precision', () => {
     expect(Math.abs(positions[0] - positions[1])).toBeLessThanOrEqual(1);
   });
 
+  it('uses specific feedback for both choices and has an optional second hint in all seven lessons', () => {
+    for (const lesson of LESSONS) {
+      const step = lesson.steps.at(-1)!;
+      expect(formulaChoiceFeedback(step, undefined)).toBeNull();
+      expect(formulaChoiceFeedback(step, 'unknown')).toBeNull();
+      expect(step.retryHint?.trim()).withContext(lesson.id).toBeTruthy();
+      for (const option of step.options!) {
+        const correct = validateStep(step.validation, option.id);
+        expect(formulaChoiceFeedback(step, option.id)).toBe(
+          (correct ? 'Correto! ' : 'Ainda não. ') + option.feedback,
+        );
+        expect(option.feedback.trim()).toBeTruthy();
+      }
+    }
+  });
+
   it('distinguishes open observation from a required approach to a limit', () => {
     const [observe, approach] = LESSONS.find(lesson => lesson.id === 'what-is-a-limit')!.steps;
     expect(observe.validation.type).toBe('observation');
@@ -39,6 +55,7 @@ describe('calculus content precision', () => {
     expect(validateStep(approach.validation, 0.05)).toBeTrue();
     expect(validateStep(approach.validation, 0)).toBeFalse();
     expect(validateStep(approach.validation, NaN)).toBeFalse();
+    expect(validationMessage(approach.validation)).toContain('0,05 e 0,2 s');
     // The positions at the closest supported observation bracket the limit 4.
     expect(1.95 ** 2).toBeLessThan(4);
     expect(2.05 ** 2).toBeGreaterThan(4);

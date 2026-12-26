@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { PROGRESS_KEYS } from '@shared/progress';
 import { routes } from '../app.routes';
 import { CalculusComponent } from './calculus.component';
+import { CalculusProcessLabComponent } from '../calculus-process-lab/calculus-process-lab.component';
 import { CalculusPracticeComponent } from '../calculus-practice/calculus-practice.component';
 
 describe('calculus precision in the learning flow', () => {
@@ -30,10 +31,28 @@ describe('calculus precision in the learning flow', () => {
     harness.detectChanges();
     expect(component.currentStep().widget).toBe('formulaMatch');
     const options = el.querySelectorAll<HTMLButtonElement>('.formula-option');
+    expect(el.querySelector('.formula-option input')).toBeNull();
+    expect(el.querySelector('.lesson-card > .explanation')).toBeNull();
+    component.next();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback')?.textContent).toContain('Escolha uma fórmula');
     options[1].click();
+    harness.detectChanges();
+    expect(options[1].getAttribute('aria-pressed')).toBe('true');
+    expect(el.querySelector('[role="status"] .feedback')?.textContent).toContain('tempo tende a 4');
+    expect(el.querySelector('.lesson-card > .explanation')).toBeNull();
+    el.querySelector<HTMLButtonElement>('.extra-hint')!.click();
+    harness.detectChanges();
+    expect(el.querySelector('[role="status"] .explanation')?.textContent).toContain('4 m');
     component.next();
     expect(component.completedIds()).toEqual([]);
     options[0].click();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback')?.textContent).toContain('Correto!');
+    expect(el.querySelector('.feedback')?.textContent).toContain('se aproxima de 4');
+    expect(el.querySelector('.lesson-card > .explanation')).toBeTruthy();
+    expect(el.querySelector('.extra-hint')).toBeNull();
+    expect(component.completedIds()).toEqual([]);
     component.next();
     expect(component.completedIds()).toEqual(['what-is-a-limit']);
   });
@@ -68,6 +87,9 @@ describe('calculus precision in the learning flow', () => {
     input.dispatchEvent(new Event('input'));
     component.checkAnswer();
     expect(component.feedback()?.kind).toBe('error');
+    expect(component.showHint()).toBeTrue();
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('[role="status"] .hint')?.textContent).toContain('fator -0.5');
     expect(component.completedIds()).toEqual([]);
     input.value = '0.9197';
     input.dispatchEvent(new Event('input'));
@@ -79,5 +101,30 @@ describe('calculus precision in the learning flow', () => {
     input.dispatchEvent(new Event('input'));
     component.checkAnswer();
     expect(component.feedback()?.kind).toBe('error');
+  });
+  it('returns to the most recent theory step without counting a visit as completion', async () => {
+    const harness = await RouterTestingHarness.create();
+    const initial = await harness.navigateByUrl('/calculo/teoria', CalculusComponent);
+    initial.next();
+    expect(initial.currentStep().id).toBe('compare-sides');
+    await harness.navigateByUrl('/');
+    const resumed = await harness.navigateByUrl('/calculo/teoria', CalculusComponent);
+    expect(resumed.currentStep().id).toBe('compare-sides');
+    expect(resumed.completedIds()).toEqual([]);
+    expect(resumed).not.toBe(initial);
+  });
+
+  it('restores exercise and process independently', async () => {
+    const harness = await RouterTestingHarness.create();
+    const practice = await harness.navigateByUrl('/calculo/aplicada', CalculusPracticeComponent);
+    practice.selectProblem(3);
+    const process = await harness.navigateByUrl('/calculo/processo', CalculusProcessLabComponent);
+    process.selectStage(4);
+    const restoredPractice = await harness.navigateByUrl('/calculo/aplicada', CalculusPracticeComponent);
+    expect(restoredPractice.currentProblem().id).toBe(practice.problems[3].id);
+    expect(restoredPractice.completedIds()).toEqual([]);
+    const restoredProcess = await harness.navigateByUrl('/calculo/processo', CalculusProcessLabComponent);
+    expect(restoredProcess.currentStage().id).toBe(process.process.stages[4].id);
+    expect(restoredProcess.completedIds()).toEqual([]);
   });
 });

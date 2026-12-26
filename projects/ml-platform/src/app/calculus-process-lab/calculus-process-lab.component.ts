@@ -4,7 +4,7 @@ import { ProcessVisualizationComponent } from './process-visualization.component
 import { RC_CHARGING_PROCESS } from './process-data';
 import { computeMetrics } from './process-engine';
 import { Metric, ProcessStage } from './process.types';
-import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
+import { LearningSession } from '../progress/learning-session';
 
 @Component({
   selector: 'app-calculus-process-lab',
@@ -56,10 +56,18 @@ export class CalculusProcessLabComponent {
     );
   });
 
-  private readonly progressKey = PROGRESS_KEYS.calculusProcess;
+  private readonly moduleId = 'calculo-processo';
+  constructor(private session: LearningSession) {
+    this.completedIds.set(this.session.completed(this.moduleId));
+    const index = this.process.stages.findIndex(s => s.id === this.session.current(this.moduleId));
+    this.currentStageIndex.set(index >= 0 ? index : Math.max(0, this.process.stages.findIndex(s => !this.completedIds().includes(s.id))));
+    this.remember();
+  }
 
-  constructor(private progress: ProgressStore) {
-    this.completedIds.set(this.progress.load(this.progressKey));
+  started(id: string): boolean { return this.session.started(this.moduleId, id); }
+
+  private remember(): void {
+    this.session.visitCourse(this.moduleId, this.currentStage().id);
   }
 
   isCompleted(stage: ProcessStage): boolean {
@@ -67,7 +75,9 @@ export class CalculusProcessLabComponent {
   }
 
   selectStage(index: number): void {
+    if (!this.process.stages[index]) return;
     this.currentStageIndex.set(index);
+    this.remember();
     this.scrollToTop();
   }
 
@@ -75,23 +85,22 @@ export class CalculusProcessLabComponent {
     if (this.currentStageIndex() === 0) {
       return;
     }
-    this.currentStageIndex.update((i) => i - 1);
-    this.scrollToTop();
+    this.selectStage(this.currentStageIndex() - 1);
   }
 
   goNext(): void {
     if (this.currentStageIndex() >= this.process.stages.length - 1) {
       return;
     }
-    this.currentStageIndex.update((i) => i + 1);
-    this.scrollToTop();
+    this.selectStage(this.currentStageIndex() + 1);
   }
 
   completeStage(): void {
     const stage = this.currentStage();
+    this.remember();
     if (!this.completedIds().includes(stage.id)) {
       this.completedIds.update((ids) => [...ids, stage.id]);
-      this.progress.save(this.progressKey, this.completedIds());
+      this.session.saveCompleted(this.moduleId, this.completedIds());
     }
   }
 
@@ -100,7 +109,8 @@ export class CalculusProcessLabComponent {
       return;
     }
     this.completedIds.set([]);
-    this.progress.save(this.progressKey, []);
+    this.session.saveCompleted(this.moduleId, []);
+    this.session.resetCourse(this.moduleId);
     this.currentStageIndex.set(0);
     this.time.set(3);
     this.h.set(1);

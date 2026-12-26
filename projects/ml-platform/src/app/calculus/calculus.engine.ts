@@ -1,4 +1,12 @@
-import { Validation } from './calculus.types';
+import { LessonStep, Validation } from './calculus.types';
+
+/** Feedback on an actual choice, not on a visit or an unanswered question. */
+export function formulaChoiceFeedback(step: LessonStep, value: unknown): string | null {
+  if (step.validation.type !== 'formulaMatch') return null;
+  const option = step.options?.find(item => item.id === value);
+  if (!option) return null;
+  return (validateStep(step.validation, value) ? 'Correto! ' : 'Ainda não. ') + option.feedback;
+}
 
 /**
  * Pure, framework-free step validation.
@@ -43,20 +51,31 @@ export function validateStep(
 export function validationMessage(
   validation: Validation | undefined,
 ): string {
+  if (validation?.type === 'range') {
+    const format = (value: number) => value.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    const descriptions: Record<string, string> = {
+      distance: 'a diferença de tempo',
+      b: 'o segundo instante b',
+      h: 'a distância h entre os pontos',
+      t: 'o tempo t',
+    };
+    const [min, max] = validation.targetRange;
+    const unit = ['distance', 'b', 't'].includes(validation.targetParam) ? ' s' : '';
+    return `Ajuste ${descriptions[validation.targetParam] ?? 'o controle'} para um valor entre ${format(min)} e ${format(max)}${unit} e compare o gráfico.`;
+  }
   const messages: Record<string, string> = {
     formulaMatch: 'Escolha uma fórmula antes de continuar.',
     modeSelection:
-      'Explore o comportamento solicitado no controle do widget.',
+      'Selecione o comportamento indicado na instrução e compare o gráfico.',
     continuityToggle:
       'Alterne o estado da função para o modo indicado na instrução.',
-    range: 'Aproxime o controle da faixa indicada e observe novamente.',
     positiveDerivative:
-      'Mova o ponto para uma região em que a derivada seja positiva.',
+      'Escolha um instante em que a velocidade v(t) seja maior que zero; compare os gráficos de posição e velocidade.',
     ruleSelection:
       'Selecione a estrutura matemática indicada na instrução.',
   };
 
   return validation
-    ? (messages[validation.type] ?? 'Explore o widget e tente novamente.')
-    : 'Explore o widget e tente novamente.';
+    ? (messages[validation.type] ?? 'Explore o gráfico e tente novamente.')
+    : 'Explore o gráfico e tente novamente.';
 }

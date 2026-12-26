@@ -44,6 +44,17 @@ describe('LabStore', () => {
     );
   });
 
+  it('persists and reloads optional quiz hints with the same v1 storage key', () => {
+    const store = fresh();
+    const pilot = BUNDLED_LAB_MODULES.find(m => m.id === 'matematica-dos-ciclos')!;
+    const imported = store.importText(JSON.stringify({ ...pilot, id: 'ciclos-importado' }));
+    store.markDone(imported.id, imported.lessons[0].id);
+    const restored = fresh();
+    expect(restored.findModule(imported.id)?.lessons[0].quiz).toEqual(imported.lessons[0].quiz);
+    expect(restored.isDone(imported.id, imported.lessons[0].id)).toBeTrue();
+    expect(JSON.parse(localStorage.getItem(LAB_STORAGE_KEY)!).modules[0].version).toBe(1);
+  });
+
   it('refuses to import over a bundled id', () => {
     const store = fresh();
     const clash = JSON.stringify({ ...funcoesExemplo, id: first.id });

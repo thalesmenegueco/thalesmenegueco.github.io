@@ -1,0 +1,510 @@
+{
+  "courses": {
+    "calculo-teoria": [
+      {
+        "id": "what-is-a-limit",
+        "title": "O que é um limite?",
+        "steps": [
+          {
+            "id": "observe-approach",
+            "title": "Observe a aproximação"
+          },
+          {
+            "id": "compare-sides",
+            "title": "Compare os dois lados"
+          },
+          {
+            "id": "name-pattern",
+            "title": "Dê nome ao padrão"
+          }
+        ]
+      },
+      {
+        "id": "limits-do-not-exist",
+        "title": "Quando os limites não existem",
+        "steps": [
+          {
+            "id": "jump",
+            "title": "Um salto no sinal"
+          },
+          {
+            "id": "divergence",
+            "title": "Uma explosão de valores"
+          },
+          {
+            "id": "classify",
+            "title": "Classifique o comportamento"
+          }
+        ]
+      },
+      {
+        "id": "continuity",
+        "title": "Continuidade",
+        "steps": [
+          {
+            "id": "same-value",
+            "title": "A função chega ao mesmo lugar?"
+          },
+          {
+            "id": "create-gap",
+            "title": "Crie uma quebra"
+          },
+          {
+            "id": "conditions",
+            "title": "Nomeie as condições"
+          }
+        ]
+      },
+      {
+        "id": "slope-of-curve",
+        "title": "A inclinação de uma curva",
+        "steps": [
+          {
+            "id": "average-velocity",
+            "title": "Calcule a velocidade média"
+          },
+          {
+            "id": "shorten-interval",
+            "title": "Diminua o intervalo"
+          },
+          {
+            "id": "instantaneous",
+            "title": "A pergunta instantânea"
+          }
+        ]
+      },
+      {
+        "id": "secant-to-tangent",
+        "title": "Da secante à tangente",
+        "steps": [
+          {
+            "id": "two-points",
+            "title": "Dois pontos, uma média"
+          },
+          {
+            "id": "decrease-h",
+            "title": "Faça h diminuir"
+          },
+          {
+            "id": "tangent-definition",
+            "title": "Nomeie o que você viu"
+          }
+        ]
+      },
+      {
+        "id": "derivative-as-function",
+        "title": "A derivada como função",
+        "steps": [
+          {
+            "id": "position-velocity",
+            "title": "Observe posição e velocidade"
+          },
+          {
+            "id": "positive-motion",
+            "title": "Quando o carro avança no sentido positivo?"
+          },
+          {
+            "id": "generalize",
+            "title": "Generalize"
+          }
+        ]
+      },
+      {
+        "id": "derivative-rules",
+        "title": "Regras da potência, do produto e da cadeia",
+        "steps": [
+          {
+            "id": "power",
+            "title": "Uma variável elevada a uma potência"
+          },
+          {
+            "id": "product",
+            "title": "Receita: preço vezes quantidade"
+          },
+          {
+            "id": "chain",
+            "title": "Raio, volume e tempo"
+          },
+          {
+            "id": "rules-summary",
+            "title": "As regras são atalhos"
+          }
+        ]
+      }
+    ],
+    "calculo-aplicada": [
+      {
+        "id": "rc-circuit",
+        "title": "Velocidade de carregamento de um capacitor"
+      },
+      {
+        "id": "braking-distance",
+        "title": "Distância de frenagem"
+      },
+      {
+        "id": "architectural-window",
+        "title": "Janela com área máxima"
+      },
+      {
+        "id": "algorithm-cost",
+        "title": "Custo marginal de um algoritmo"
+      },
+      {
+        "id": "revenue-max",
+        "title": "Preço que maximiza a receita"
+      },
+      {
+        "id": "tank-flow",
+        "title": "Volume de água em um tanque"
+      }
+    ],
+    "calculo-processo": [
+      {
+        "id": "situation",
+        "title": "Comece pela situação física"
+      },
+      {
+        "id": "model",
+        "title": "Construa o modelo"
+      },
+      {
+        "id": "limit-continuity",
+        "title": "Pergunte se o processo é contínuo"
+      },
+      {
+        "id": "find-limit",
+        "title": "Encontre o limite"
+      },
+      {
+        "id": "secant",
+        "title": "Da variação média à secante"
+      },
+      {
+        "id": "tangent",
+        "title": "Deixe a secante virar tangente"
+      },
+      {
+        "id": "differentiate",
+        "title": "Transforme a fórmula"
+      },
+      {
+        "id": "result",
+        "title": "Chegue ao resultado de engenharia"
+      }
+    ],
+    "fundamentos-teoria": [
+      {
+        "id": "fundamentos-teoria-01",
+        "title": "Vetores: a matéria-prima dos dados",
+        "steps": [
+          {
+            "id": "passo-1",
+            "title": "Dois números, uma posição"
+          },
+          {
+            "id": "passo-2",
+            "title": "Somar e esticar"
+          },
+          {
+            "id": "passo-3",
+            "title": "A fórmula da combinação linear"
+          }
+        ]
+      }
+    ]
+  },
+  "lab": [
+    {
+      "id": "natureza",
+      "title": "A natureza da informação",
+      "lessons": [
+        {
+          "id": "informacao",
+          "title": "O que é informação?"
+        },
+        {
+          "id": "bit",
+          "title": "O bit como unidade"
+        },
+        {
+          "id": "surpresa",
+          "title": "Probabilidade e surpresa"
+        },
+        {
+          "id": "entropia",
+          "title": "Entropia de Shannon"
+        },
+        {
+          "id": "redundancia",
+          "title": "Entropia e redundância"
+        },
+        {
+          "id": "log",
+          "title": "Logaritmos: a matemática da informação"
+        }
+      ]
+    },
+    {
+      "id": "natureza-das-funcoes",
+      "title": "A natureza das funções",
+      "lessons": [
+        {
+          "id": "entrada-e-saida",
+          "title": "Uma entrada, uma saída"
+        },
+        {
+          "id": "dominio-e-imagem",
+          "title": "O que pode entrar e sair?"
+        },
+        {
+          "id": "crescimento-linear",
+          "title": "Quando o crescimento é constante"
+        },
+        {
+          "id": "raizes",
+          "title": "Onde a curva cruza o zero?"
+        },
+        {
+          "id": "simetria-e-extremos",
+          "title": "A curva tem um espelho?"
+        },
+        {
+          "id": "crescimento-nao-linear",
+          "title": "Crescer não significa crescer sempre do mesmo jeito"
+        }
+      ]
+    },
+    {
+      "id": "matematica-dos-ciclos",
+      "title": "A matemática dos ciclos",
+      "lessons": [
+        {
+          "id": "medindo-rotacoes",
+          "title": "Como medir uma volta?"
+        },
+        {
+          "id": "projecoes",
+          "title": "Duas ondas nascem de um círculo"
+        },
+        {
+          "id": "periodicidade",
+          "title": "Quando uma curva volta a se repetir"
+        },
+        {
+          "id": "amplitude",
+          "title": "A altura de uma onda"
+        },
+        {
+          "id": "frequencia-e-periodo",
+          "title": "Quantos ciclos cabem em um segundo?"
+        },
+        {
+          "id": "fase",
+          "title": "O mesmo ciclo, em outro instante"
+        }
+      ]
+    },
+    {
+      "id": "da-ordem-ao-caos",
+      "title": "Da ordem ao caos",
+      "lessons": [
+        {
+          "id": "iteracao",
+          "title": "Quando a saída se torna a entrada"
+        },
+        {
+          "id": "pontos-fixos",
+          "title": "Quando a mudança desaparece"
+        },
+        {
+          "id": "ciclos",
+          "title": "De um estado a vários estados"
+        },
+        {
+          "id": "bifurcacoes",
+          "title": "Um mapa de muitos futuros"
+        },
+        {
+          "id": "comportamento-caotico",
+          "title": "A ordem escondida no caos"
+        },
+        {
+          "id": "sensibilidade",
+          "title": "O efeito de uma diferença quase invisível"
+        }
+      ]
+    },
+    {
+      "id": "realidade-em-bits",
+      "title": "A realidade em bits",
+      "lessons": [
+        {
+          "id": "mundo-em-pixels",
+          "title": "O mundo em pixels"
+        },
+        {
+          "id": "tons-de-cinza",
+          "title": "Quantos tons existem?"
+        },
+        {
+          "id": "matematica-das-cores",
+          "title": "A matemática das cores"
+        },
+        {
+          "id": "menos-dados-mesma-imagem",
+          "title": "Menos dados, mesma imagem"
+        },
+        {
+          "id": "preco-da-simplificacao",
+          "title": "O preço da simplificação"
+        },
+        {
+          "id": "reconstruindo-a-realidade",
+          "title": "Reconstruindo a realidade"
+        }
+      ]
+    },
+    {
+      "id": "arquitetura-da-linguagem",
+      "title": "A arquitetura da linguagem",
+      "lessons": [
+        {
+          "id": "impressao-digital",
+          "title": "A impressão digital de uma língua"
+        },
+        {
+          "id": "lei-de-zipf",
+          "title": "Palavras não são igualmente prováveis"
+        },
+        {
+          "id": "surpresa-da-proxima-palavra",
+          "title": "A surpresa da próxima palavra"
+        },
+        {
+          "id": "redundancia",
+          "title": "A linguagem é redundante?"
+        },
+        {
+          "id": "cadeias-de-markov",
+          "title": "É possível gerar uma língua?"
+        },
+        {
+          "id": "informacao-sem-significado",
+          "title": "A informação sem o significado"
+        }
+      ]
+    },
+    {
+      "id": "quando-o-simples-se-torna-complexo",
+      "title": "Quando o simples se torna complexo",
+      "lessons": [
+        {
+          "id": "uma-celula-um-universo",
+          "title": "Uma célula, um universo"
+        },
+        {
+          "id": "um-mundo-de-regras",
+          "title": "Um mundo de 256 regras"
+        },
+        {
+          "id": "uma-pequena-diferenca",
+          "title": "Uma pequena diferença inicial"
+        },
+        {
+          "id": "ordem-sem-organizador",
+          "title": "Ordem sem um organizador"
+        }
+      ]
+    }
+  ],
+  "mandarin": [
+    {
+      "id": "hsk1-meu-domingo",
+      "title": "Meu domingo"
+    },
+    {
+      "id": "hsk1-quem-e-wang-ming",
+      "title": "Quem é Wang Ming?"
+    },
+    {
+      "id": "hsk2-mudanca",
+      "title": "Mudança"
+    },
+    {
+      "id": "hsk2-cha",
+      "title": "O chá"
+    },
+    {
+      "id": "hsk3-chaves",
+      "title": "As chaves"
+    },
+    {
+      "id": "hsk3-primeiro-jiaozi",
+      "title": "Primeira vez fazendo jiaozi"
+    },
+    {
+      "id": "hsk4-trem-perdido",
+      "title": "O trem que perdi"
+    },
+    {
+      "id": "hsk4-agua-quente",
+      "title": "Por que água quente?"
+    },
+    {
+      "id": "hsk5-duas-noticias",
+      "title": "Uma boa e uma má notícia"
+    },
+    {
+      "id": "hsk5-vermelho-do-ano-novo",
+      "title": "O vermelho do Ano Novo"
+    },
+    {
+      "id": "hsk1-gato-no-computador",
+      "title": "O gato no computador"
+    },
+    {
+      "id": "hsk1-xicara-de-cafe",
+      "title": "Uma xícara de café"
+    },
+    {
+      "id": "hsk2-numeros-e-sorte",
+      "title": "Números e sorte"
+    },
+    {
+      "id": "hsk2-guarda-chuva",
+      "title": "O guarda-chuva"
+    },
+    {
+      "id": "hsk3-cardapio-dificil",
+      "title": "O prato recomendado"
+    },
+    {
+      "id": "hsk3-danca-da-praca",
+      "title": "A dança da praça"
+    },
+    {
+      "id": "hsk4-livro-antigo",
+      "title": "O cartão-postal no livro usado"
+    },
+    {
+      "id": "hsk3-toco-e-o-coelho",
+      "title": "O toco e o coelho"
+    },
+    {
+      "id": "hsk3-cobra-e-os-pes",
+      "title": "Os pés da cobra"
+    },
+    {
+      "id": "hsk4-sapo-no-poco",
+      "title": "O sapo do poço"
+    },
+    {
+      "id": "hsk2-huo-dao-lao",
+      "title": "Mais uma vez"
+    },
+    {
+      "id": "hsk2-ultimo-bolo",
+      "title": "O último pedaço de bolo"
+    }
+  ]
+}

@@ -1,17 +1,13 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { BUNDLED_LAB_MODULES } from './lab-catalog';
-import { LabValidationError, parseLabModule, validateLabModule } from './lab-validator';
+import { LabValidationError, parseLabModule } from './lab-validator';
 import type { LabLesson, LabModule } from './lab.types';
 
-/** Own key: the standalone prototype's `information-lab-v1` is not reused. */
-export const LAB_STORAGE_KEY = 'visualab-lab-v1';
-
-interface PersistedState {
-  modules: unknown[];
-  done: Record<string, true>;
-}
-
-const lessonKey = (moduleId: string, lessonId: string) => `${moduleId}/${lessonId}`;
+import { LearningSession } from '../progress/learning-session';
+import { writeLocal } from '../progress/local-state';
+import { LAB_STORAGE_KEY, lessonKey, loadLabState, type LabPersistedState } from './lab-storage';
+import { LabSummary } from './lab-summary';
+export { LAB_STORAGE_KEY } from './lab-storage';
 
 /**
  * Modules the student imported, plus which lessons are done.
@@ -23,6 +19,8 @@ const lessonKey = (moduleId: string, lessonId: string) => `${moduleId}/${lessonI
  */
 @Injectable({ providedIn: 'root' })
 export class LabStore {
+  private readonly summary = inject(LabSummary);
+  private readonly session = inject(LearningSession);
   private readonly imported = signal<LabModule[]>([]);
   private readonly doneMap = signal<Record<string, true>>({});
 
@@ -35,7 +33,10 @@ export class LabStore {
   ]);
 
   constructor() {
-    this.load();
+    const state = loadLabState();
+    this.imported.set(state.modules);
+    this.doneMap.set(state.done);
+    this.summary.publish(state, true);
   }
 
   isBundled(moduleId: string): boolean {
@@ -65,6 +66,7 @@ export class LabStore {
   }
 
   markDone(moduleId: string, lessonId: string): void {
+    if (!this.findLesson(moduleId, lessonId)) return;
     this.doneMap.update((m) => ({ ...m, [lessonKey(moduleId, lessonId)]: true }));
     this.save();
   }
@@ -89,6 +91,7 @@ export class LabStore {
     }
     const prefix = `${moduleId}/`;
     this.imported.update((list) => list.filter((m) => m.id !== moduleId));
+    this.session.forgetLab(moduleId);
     this.doneMap.update((m) =>
       Object.fromEntries(Object.entries(m).filter(([k]) => !k.startsWith(prefix))) as Record<
         string,
@@ -98,55 +101,10 @@ export class LabStore {
     this.save();
   }
 
-  private load(): void {
-    let raw: string | null = null;
-    try {
-      raw = localStorage.getItem(LAB_STORAGE_KEY);
-    } catch {
-      return;
-    }
-    if (!raw) {
-      return;
-    }
-
-    let parsed: Partial<PersistedState>;
-    try {
-      parsed = JSON.parse(raw) as Partial<PersistedState>;
-    } catch {
-      return;
-    }
-
-    const modules: LabModule[] = [];
-    for (const candidate of Array.isArray(parsed.modules) ? parsed.modules : []) {
-      try {
-        const module = validateLabModule(candidate);
-        if (!this.isBundled(module.id) && !modules.some((m) => m.id === module.id)) {
-          modules.push(module);
-        }
-      } catch {
-        // Dropped on purpose: see the class comment.
-      }
-    }
-    this.imported.set(modules);
-
-    const done: Record<string, true> = {};
-    if (parsed.done && typeof parsed.done === 'object') {
-      for (const [key, value] of Object.entries(parsed.done)) {
-        if (value === true) {
-          done[key] = true;
-        }
-      }
-    }
-    this.doneMap.set(done);
-  }
-
   private save(): void {
-    const state: PersistedState = { modules: this.imported(), done: this.doneMap() };
-    try {
-      localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(state));
-      this.storageFailed.set(false);
-    } catch {
-      this.storageFailed.set(true);
-    }
+    const state: LabPersistedState = { modules: this.imported(), done: this.doneMap() };
+    const saved = writeLocal(LAB_STORAGE_KEY, state);
+    this.storageFailed.set(!saved);
+    this.summary.publish(state, saved);
   }
 }

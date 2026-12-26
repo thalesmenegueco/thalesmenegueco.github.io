@@ -1,28 +1,23 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   HSK_LEVELS,
   LANGUAGE_TRACKS,
   MANDARIN_FOCUS_ORDER,
   focusLabel,
-  type HskLevel,
   type MandarinFocus,
 } from './language-catalog';
 import { MANDARIN_TEXTS } from './mandarin-content';
 import { LanguageTheme } from './language-theme';
-
-/** `0` means "every level": the filter is a display choice, not a level value. */
-type LevelFilter = HskLevel | 0;
-type FocusFilter = MandarinFocus | 'todos';
+import { MandarinProgress } from './mandarin-progress';
+import type { LevelFilter, FocusFilter } from './mandarin-progress-state';
 
 /**
  * The reading hub of the languages section: one track, its texts, and the two
  * filters the collection is organised by (HSK level and editorial focus).
  *
- * The filters are local display state over a static collection. Nothing here
- * fetches, pages or scores: there are seventeen readings, and the honest UI for
- * seventeen
- * readings is a filter bar plus a grid, not a search engine.
+ * Filters are display preferences over a static collection, retained locally
+ * across navigation and reload. They do not score the student's reading.
  *
  * Today the grid is the Mandarin collection. A second language needs its own
  * reader and its own filter scope inside that track's `<section>`, not a second
@@ -40,6 +35,7 @@ type FocusFilter = MandarinFocus | 'todos';
 })
 export class LanguageHubComponent {
   readonly theme = inject(LanguageTheme);
+  readonly progress = inject(MandarinProgress);
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -47,8 +43,8 @@ export class LanguageHubComponent {
   readonly levels = HSK_LEVELS;
   readonly focuses = MANDARIN_FOCUS_ORDER;
 
-  readonly level = signal<LevelFilter>(0);
-  readonly focus = signal<FocusFilter>('todos');
+  readonly level = computed(() => this.progress.value().level);
+  readonly focus = computed(() => this.progress.value().focus);
 
   readonly texts = computed(() =>
     MANDARIN_TEXTS.filter((text) => {
@@ -72,11 +68,11 @@ export class LanguageHubComponent {
   }
 
   setLevel(level: LevelFilter): void {
-    this.level.set(level);
+    this.progress.setLevel(level);
   }
 
   setFocus(focus: FocusFilter): void {
-    this.focus.set(focus);
+    this.progress.setFocus(focus);
   }
 
   focusName(focus: MandarinFocus): string {

@@ -42,7 +42,9 @@
           (click)="selectProblem(item.index)"
         >
           <span class="problem-index">{{ item.index + 1 }}</span>
-          <span class="problem-button-title">{{ item.problem.title }}</span>
+          <span class="problem-button-title">{{ item.problem.title }}
+                @if (completedIds().includes(item.problem.id)) { <small> · Concluído</small> } @else if (started(item.problem.id)) { <small> · Em andamento</small> }
+              </span>
         </button>
       }
     </div>
@@ -94,7 +96,8 @@
               type="number"
               step="any"
               placeholder="Digite sua resposta"
-              [(ngModel)]="answerText"
+              [ngModel]="answerText"
+              (ngModelChange)="onAnswerChange($event)"
               (keydown.enter)="checkAnswer()"
             />
             <button type="button" class="primary-button" (click)="checkAnswer()">
@@ -102,24 +105,27 @@
             </button>
           </div>
 
+          <div role="status" aria-live="polite" aria-atomic="true">
+            @if (feedback(); as fb) {
+              <div
+                class="feedback visible"
+                [class.success]="fb.kind === 'success'"
+                [class.error]="fb.kind === 'error'"
+              >
+                {{ fb.text }}
+              </div>
+            }
+          </div>
           <div class="hint-area">
             <button type="button" class="hint-button" (click)="toggleHint()">
               {{ showHint() ? 'Ocultar dica' : 'Mostrar dica' }}
             </button>
-            @if (showHint()) {
-              <div class="hint visible">{{ problem.hint }}</div>
-            }
-          </div>
-
-          @if (feedback(); as fb) {
-            <div
-              class="feedback visible"
-              [class.success]="fb.kind === 'success'"
-              [class.error]="fb.kind === 'error'"
-            >
-              {{ fb.text }}
+            <div role="status" aria-live="polite">
+              @if (showHint()) {
+                <div class="hint visible">{{ problem.hint }}</div>
+              }
             </div>
-          }
+          </div>
         </div>
 
         @if (showSolution()) {

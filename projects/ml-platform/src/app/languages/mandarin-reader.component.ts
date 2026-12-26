@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -13,6 +14,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { focusLabel, type MandarinFocus } from './language-catalog';
 import { LanguageTheme } from './language-theme';
+import { MandarinProgress } from './mandarin-progress';
+import { LearningSession } from '../progress/learning-session';
 import { findMandarinText } from './mandarin-content';
 import type { MandarinToken, MandarinWord } from './mandarin.types';
 
@@ -20,12 +23,9 @@ import type { MandarinToken, MandarinWord } from './mandarin.types';
  * The Mandarin reading surface: one short text with the four reading aids this
  * feature exists for.
  *
- * The aids are **independent local state**, not route state: pinyin, script,
- * word spacing and translation are reading preferences for the current passage,
- * and none of them changes which text is open. They persist for the life of the
- * component and reset on the next reading — deliberately, because the defaults
- * (pinyin on, simplified, no spacing) are the ones a learner should start from
- * on every new text.
+ * The four aids are independent, reversible browser preferences, not route state.
+ * Defaults remain pinyin on, simplified, no spacing and no translation.
+ * Opening a passage records a visit; only the explicit toggle marks it as read.
  *
  * The component renders only through `text()`; every branch of the template
  * hangs off the same resolved reading, and an unknown `:textId` gets an honest
@@ -42,6 +42,8 @@ import type { MandarinToken, MandarinWord } from './mandarin.types';
 })
 export class MandarinReaderComponent {
   readonly theme = inject(LanguageTheme);
+  readonly progress = inject(MandarinProgress);
+  readonly session = inject(LearningSession);
 
   private readonly route = inject(ActivatedRoute);
   private readonly pageTitle = inject(Title);
@@ -55,11 +57,11 @@ export class MandarinReaderComponent {
   readonly text = computed(() => findMandarinText(this.textId()));
 
   /** Pinyin is shown by default: it is the aid a reading product should not hide. */
-  readonly showPinyin = signal(true);
-  readonly showSpaces = signal(false);
-  readonly showTranslation = signal(false);
+  readonly showPinyin = computed(() => this.progress.value().aids.pinyin);
+  readonly showSpaces = computed(() => this.progress.value().aids.spaces);
+  readonly showTranslation = computed(() => this.progress.value().aids.translation);
   /** `false` = simplified (the authored form), `true` = traditional. */
-  readonly traditional = signal(false);
+  readonly traditional = computed(() => this.progress.value().aids.traditional);
 
   /** The word whose tooltip is pinned by click/tap — hover is handled by CSS alone. */
   readonly pinned = signal<MandarinToken | null>(null);
@@ -72,6 +74,11 @@ export class MandarinReaderComponent {
 
     effect(() => {
       const text = this.text();
+      this.pinned.set(null);
+      if (text) untracked(() => {
+        this.progress.visit(text.id);
+        this.session.visit({ kind: 'reading', textId: text.id });
+      });
       this.pageTitle.setTitle(
         text ? `${text.title} — Mandarim · VisuaLab` : 'Texto não encontrado — VisuaLab',
       );
@@ -92,23 +99,23 @@ export class MandarinReaderComponent {
   }
 
   togglePinyin(): void {
-    this.showPinyin.update((on) => !on);
+    this.progress.setAid('pinyin', !this.showPinyin());
   }
 
   toggleSpaces(): void {
-    this.showSpaces.update((on) => !on);
+    this.progress.setAid('spaces', !this.showSpaces());
   }
 
   toggleTranslation(): void {
-    this.showTranslation.update((on) => !on);
+    this.progress.setAid('translation', !this.showTranslation());
   }
 
   useSimplified(): void {
-    this.traditional.set(false);
+    this.progress.setAid('traditional', false);
   }
 
   useTraditional(): void {
-    this.traditional.set(true);
+    this.progress.setAid('traditional', true);
   }
 
   togglePin(token: MandarinToken): void {

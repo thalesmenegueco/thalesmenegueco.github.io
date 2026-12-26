@@ -8,6 +8,10 @@ import { LAB_TRACKS } from '../lab/lab-tracks';
 import { routes } from '../app.routes';
 import { StudiesComponent } from './studies.component';
 import { STUDY_SUBJECTS } from './study-catalog';
+import { COURSE_INDEX, LAB_INDEX } from '../progress/learning-index';
+import { LearningSession } from '../progress/learning-session';
+import { LAB_STORAGE_KEY } from '../lab/lab-storage';
+import { MANDARIN_PROGRESS_KEY } from '../languages/mandarin-progress-state';
 
 /**
  * The hub is the platform's front door: it renders the catalogue, links what is
@@ -116,16 +120,32 @@ describe('StudiesComponent (hub)', () => {
     expect(languageSection?.textContent).toContain(LANGUAGE_TRACKS[0].readingCount + ' textos');
   });
 
-  it('aggregates saved progress across the tracked modules', () => {
-    localStorage.setItem(
-      PROGRESS_KEYS.calculus,
-      JSON.stringify(['lesson-1', 'lesson-2']),
-    );
-    localStorage.setItem(PROGRESS_KEYS.calculusPractice, JSON.stringify(['p1']));
-
+  it('keeps progress types separate and filters stale or duplicate legacy IDs', () => {
+    const lesson = COURSE_INDEX['calculo-teoria'][0];
+    const problem = COURSE_INDEX['calculo-aplicada'][0];
+    localStorage.setItem(PROGRESS_KEYS.calculus, JSON.stringify([lesson.id, lesson.id, 'removed']));
+    localStorage.setItem(PROGRESS_KEYS.calculusPractice, JSON.stringify([problem.id]));
+    const lab = LAB_INDEX[0];
+    localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify({ modules: [], done: { [lab.id + '/' + lab.lessons[0].id]: true } }));
+    localStorage.setItem(MANDARIN_PROGRESS_KEY, JSON.stringify({ read: ['hsk1-meu-domingo'] }));
     const element = render().nativeElement as HTMLElement;
+    expect(element.querySelector('.hub-progress')).toBeNull();
+    expect(element.querySelector('#calculo')?.textContent).toContain('1/7 lições concluídas');
+    expect(element.querySelector('#calculo')?.textContent).toContain('1/6 exercícios resolvidos');
+    expect(element.querySelector('#experimentos .section-progress')?.textContent).toContain('1/');
+    expect(element.querySelector('#linguas')?.textContent).toContain('1/22 textos marcados como lidos');
+  });
 
-    expect(element.querySelector('.hub-progress')?.textContent).toContain('3');
-    expect(element.querySelectorAll('.module-meta__done').length).toBe(2);
+  it('links to the last valid lab activity with its trail and hides a removed activity', () => {
+    const lab = LAB_INDEX.find(m => m.id === 'arquitetura-da-linguagem')!;
+    const session = TestBed.inject(LearningSession);
+    session.visit({ kind: 'lab', moduleId: lab.id, lessonId: lab.lessons[0].id, trackId: 'linguagem-e-informacao' });
+    const fixture = render();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.resume a')?.getAttribute('href')).toBe(
+      '/experimentos/' + lab.id + '/' + lab.lessons[0].id + '?trilha=linguagem-e-informacao');
+    session.visit({ kind: 'lab', moduleId: 'removed', lessonId: 'old' });
+    fixture.detectChanges();
+    expect(element.querySelector('.resume')).toBeNull();
   });
 });

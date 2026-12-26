@@ -1,13 +1,19 @@
 # VisuaLab — plano de evolução de UX e didática
 
 **Origem:** análise holística do projeto em 2026-12-19.  
-**Estado:** etapas 0 e 1 em andamento; entregas e limitações estão no controle de execução e na [linha de base](UX_DIDATICA_BASELINE.md).  
+**Estado:** VD-00 concluído em 2026-12-26. As demais entregas implementadas das etapas 0 a 2 mantêm seus critérios de aceite. Evidências e limitações no controle de execução e na [linha de base](UX_DIDATICA_BASELINE.md).
 **Objetivo:** consolidar a experiência existente antes de ampliar significativamente o catálogo.
 
 Este documento é a referência para a priorização das melhorias transversais do VisuaLab. Os
 READMEs de cada seção e as especificações dos contratos continuam sendo a referência sobre o
 comportamento efetivamente implementado. Ao entregar uma etapa, atualizar ambos: este plano
 (com estado e evidências) e os documentos locais afetados (com o comportamento real).
+
+O [roadmap de SEO](SEO_ROADMAP.md), validado em 2026-12-25, complementa este plano.
+Após o aceite da VD-02 e o commit das alterações pendentes, SEO-01–04 têm prioridade
+temporária para tornar o catálogo descobrível. Em seguida, retomar a VD-05; integrar
+SEO-05–08 às entregas de acessibilidade (VD-07), metadados (VD-09) e conexões (VD-10),
+sem duplicar implementações nem mudar a ordem didática interna.
 
 ## 1. Diagnóstico e linha de base
 
@@ -104,7 +110,7 @@ permitir referências em issues, commits e revisões.
 
 ### Etapa 0 — Confiabilidade e linha de base
 
-- [ ] **VD-00 · P0 — Estabelecer referência verificável.** Em andamento: inventário, testes e matriz registrados; fluxos/capturas em navegador pendentes.
+- [x] **VD-00 · P0 — Estabelecer referência verificável.** Concluído em 2026-12-26, com [matriz B01–B12, capturas e resultados dos testes](UX_DIDATICA_BASELINE.md#execução-da-vd-00-em-2026-12-26).
   - **Justificativa:** há análise estática e build, mas nenhuma observação em navegador nesta
     revisão. Não atribuir notas de usabilidade como se fossem medidas de usuários.
   - **Implementação:** registrar capturas e fluxos representativos em desktop e celular:
@@ -113,6 +119,32 @@ permitir referências em issues, commits e revisões.
   - **Aceite:** existe uma matriz de verificações com resultados, limitações e regressões
     reproduzíveis; defeitos bloqueadores viram tarefas P0. Se o navegador não estiver
     disponível, marcar os casos como não verificados e não apresentá-los como aprovados.
+
+- [ ] **VD-00.1 · P0 — Nomear os controles essenciais das investigações.** B12 confirmou
+  sliders sem nome acessível no limite de Cálculo I, no limite do processo RC e no
+  widget de vetores. Associar os rótulos a seus controles e revisar os demais
+  sliders desses componentes. Conferir que a árvore de acessibilidade distingue
+  c₁ de c₂ e anuncia nome, valor e unidade quando aplicável. Percorrer a atividade
+  com teclado e leitor de tela. Esta correção bloqueadora integra a VD-07.
+  [Reprodução](UX_DIDATICA_BASELINE.md#achados-reproduzíveis)
+
+- [ ] **VD-00.2 · P2 — Exibir zero sem sinal negativo em autoinformação.** B07 mostrou
+  `-0,000 bits` a 100% em navegador. Normalizar a exibição de zero, preservando o
+  arredondamento dos valores não nulos e o domínio da curva. Integra a VD-08.
+  [Reprodução](UX_DIDATICA_BASELINE.md#achados-reproduzíveis)
+
+- [ ] **VD-00.3 · P1 — Aplicar a folha de estilos quando a fonte remota falhar.**
+  Em B09, a configuração de produção sem otimização de fontes deixou a folha
+  principal em modo de impressão após uma falha de DNS. Garantir a aplicação dos
+  estilos e da paleta de Mandarim em tela, usando a fonte de fallback quando
+  necessário.
+  [Reprodução](UX_DIDATICA_BASELINE.md#achados-reproduzíveis)
+
+- [ ] **VD-00.4 · P2 — Ajustar os cartões de Cálculo aplicado a 320 px.** O
+  teste de largura abaixo de B04 confirmou corte da margem direita dos cartões
+  do exercício e das ideias mobilizadas. Preservar a leitura e a operação do
+  formulário nesse tamanho. Integra a VD-07.
+  [Reprodução](UX_DIDATICA_BASELINE.md#achados-reproduzíveis)
 
 - [ ] **VD-01 · P0/P1 — Revisar precisão conceitual e qualidade das questões.** Em andamento: correções implementadas; aceite visual/interativo pendente.
   - **Justificativa:** uma explicação incorreta compromete a confiança; padrões previsíveis
@@ -144,7 +176,7 @@ permitir referências em issues, commits e revisões.
     links diretos e retorno funcionam; não há botões mortos; catálogos declaram com
     honestidade o que está disponível, em construção ou concluído.
 
-- [ ] **VD-04 · P1 — Progresso local e retomada contextual.** (Depende de VD-03.)
+- [ ] **VD-04 · P1 — Progresso local e retomada contextual.** Implementado; usuário confirmou a validação das últimas mudanças em 2026-12-21. Matriz formal e suíte DOM ainda sem resultados completos registrados. (Depende de VD-03.)
   - **Justificativa:** reduzir esforço para reencontrar uma atividade; o número total da
     home hoje não contempla Experimentos e combina tipos de conclusão distintos.
   - **Implementação:** registrar uma referência leve à última atividade (seção, ID e
@@ -164,7 +196,7 @@ permitir referências em issues, commits e revisões.
 
 ### Etapa 2 — Qualidade da aprendizagem
 
-- [ ] **VD-02 · P1 — Aperfeiçoar feedback e vocabulário das lições.**
+- [ ] **VD-02 · P1 — Aperfeiçoar feedback e vocabulário das lições.** Em andamento: implementado; aceite visual/interativo pendente.
   - **Justificativa:** "Ainda não, tente novamente" não orienta a correção do modelo mental;
     nomes de componentes não são conceitos que o aluno precisa memorizar.
   - **Implementação:** usar títulos legíveis em português em widgets de Cálculo e manter
@@ -350,8 +382,15 @@ ajuste. Atualizar os documentos locais apenas quando o comportamento/contrato re
 | --- | --- | --- |
 | 2026-12-19 | Plano registrado | Diagnóstico estático e build de desenvolvimento; nenhuma mudança de funcionalidade nesta entrega. |
 | 2026-12-20 | VD-00/VD-01 iniciados; correções implementadas | [Linha de base e revisão](UX_DIDATICA_BASELINE.md): 82 → 89 specs puros aprovados, gate de manifests com 0 erros e build final de produção offline aprovado (329,16 kB iniciais, três avisos preexistentes). Após reconexão, build normal bloqueado por DNS das fontes e execução do Karma por restrição de portas; ver matriz. Corrigidos também o gabarito e o campo numérico do capacitor. Nenhum ID, chave de progresso ou contrato de importação alterado. Sem commit nesta entrega. |
-| 2026-12-20 | VD-03 implementado | Por solicitação do usuário, avançamos apesar do aceite visual pendente da etapa 0. Menu, âncoras, retorno, destaque, oferta de ML, contagem leve e importação/autoria reorganizados; [documentação local](../src/app/studies/README.md) e [matriz](UX_DIDATICA_BASELINE.md#entrega-vd-03--navegação-e-hierarquia). 93 specs puros aprovados, gate sem erros e build offline aprovado (339,17 kB iniciais); Karma compilou e não iniciou por EPERM. Sem commit nesta entrega. |
+| 2026-12-20 | VD-03 implementado | Por solicitação do usuário, avançamos apesar do aceite visual pendente da etapa 0. Menu, âncoras, retorno, destaque, oferta de ML, contagem leve e importação/autoria reorganizados; [documentação local](../src/app/studies/README.md) e [matriz](UX_DIDATICA_BASELINE.md#entrega-vd-03--navegação-e-hierarquia). 93 specs puros aprovados, gate sem erros e build offline aprovado (339,17 kB iniciais); Karma compilou e não iniciou por EPERM. Sem commit na entrega original; registro posterior em `292382a`. |
+| 2026-12-21 | VD-04 implementado; etapa anterior confirmada no histórico | Commit anterior `292382a` (VD0–VD3), árvore limpa no início. [Contrato](../src/app/progress/README.md) e [matriz de verificação](UX_DIDATICA_BASELINE.md#entrega-vd-04--continuidade-local). 101 specs puros e smoke dos serviços aprovados; manifests sem erros; build normal aprovado (369,97 kB iniciais, mesmos três avisos de Cálculo). Karma compilou e iniciou servidor, mas Chrome bloqueado por socket. VD-04 ainda sem commit. |
+| 2026-12-21 | VD-02 implementado em Cálculo e no piloto A matemática dos ciclos | Usuário validou as últimas mudanças e autorizou avançar. Sete questões teóricas, oito títulos de visualização, dicas dos exercícios aplicados e seis quizzes do piloto; extensão opcional v1 documentada. 105 specs puros, smoke de importação/persistência e gate de manifests aprovados; build otimizado offline 360,22 kB iniciais. Karma compilou mas porta 9876 bloqueada. [Matriz VD-02](UX_DIDATICA_BASELINE.md#entrega-vd-02--feedback-e-vocabulário). VD-04 e VD-02 permanecem sem novo commit. |
+| 2026-12-25 | Roadmap de SEO validado | Prioridade temporária para SEO-01–04 após o aceite da VD-02 e o commit pendente. Integração com VD-07/09/10 registrada no [plano de SEO](SEO_ROADMAP.md). Nenhuma mudança de implementação nesta entrega. |
+| 2026-12-26 | VD-00 concluído | [B01–B12 executados](UX_DIDATICA_BASELINE.md#execução-da-vd-00-em-2026-12-26) no Chrome 159 em desktop e celular emulado; 27 capturas, 303 specs Karma aprovados, 1 ignorado e 0 falhas. Build otimizado com fallback de fontes. Quatro achados com reprodução, incluindo o bloqueio P0 de nomes acessíveis. |
 
-**Próximo passo de aceite:** confirmar VD-00/VD-01/VD-03 em navegador e executar
-o gate integral em ambiente com recursos necessários. A próxima implementação
-funcional é VD-04 (progresso local e retomada contextual), sem antecipar VD-06.
+**Próximos passos de aceite:** corrigir o bloqueio VD-00.1 e verificar a VD-02 em navegador
+pelos fluxos B25–B30, incluindo a checagem com leitor de tela. A matriz histórica registra
+quais casos ainda precisam de verificação. Após aceite do feedback e consolidação das
+alterações pendentes, priorizar SEO-01–04 conforme o [plano validado de SEO](SEO_ROADMAP.md).
+Retomar a próxima implementação didática pela VD-05 (prever → experimentar → comparar
+→ explicar), sem antecipar VD-06 ou a expansão para os demais módulos.

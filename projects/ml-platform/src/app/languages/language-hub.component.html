@@ -38,6 +38,9 @@
             {{ track.name }} <span class="track-name-zh" lang="zh-Hans">{{ track.nameZh }}</span>
           </h2>
           <p class="track-tagline">{{ track.tagline }}</p>
+          @if (progress.value().read.length > 0) {
+            <p class="track-tagline">{{ progress.value().read.length }}/{{ track.readingCount }} textos marcados como lidos</p>
+          }
         </div>
       </header>
 
@@ -47,7 +50,7 @@
           <button
             type="button"
             class="chip filter-level"
-            [class.on]="level() === 0"
+            [class.on]="level() === 0" [attr.aria-pressed]="level() === 0"
             (click)="setLevel(0)"
           >
             Todos
@@ -56,7 +59,7 @@
             <button
               type="button"
               class="chip filter-level"
-              [class.on]="level() === lvl"
+              [class.on]="level() === lvl" [attr.aria-pressed]="level() === lvl"
               [attr.data-level]="lvl"
               (click)="setLevel(lvl)"
             >
@@ -70,7 +73,7 @@
           <button
             type="button"
             class="chip filter-focus"
-            [class.on]="focus() === 'todos'"
+            [class.on]="focus() === 'todos'" [attr.aria-pressed]="focus() === 'todos'"
             (click)="setFocus('todos')"
           >
             Todos
@@ -79,7 +82,7 @@
             <button
               type="button"
               class="chip filter-focus"
-              [class.on]="focus() === f"
+              [class.on]="focus() === f" [attr.aria-pressed]="focus() === f"
               [attr.data-focus]="f"
               (click)="setFocus(f)"
             >
@@ -121,6 +124,11 @@
             <span class="text-card__badges">
               <span class="badge badge--level">HSK {{ text.level }}</span>
               <span class="badge">{{ focusName(text.focus) }}</span>
+              @if (progress.isRead(text.id)) {
+                <span class="badge">Lido · revisar</span>
+              } @else if (progress.isVisited(text.id)) {
+                <span class="badge">Iniciado</span>
+              }
             </span>
             <h3 class="text-card__title">{{ text.title }}</h3>
             <p class="text-card__title-zh" lang="zh-Hans">{{ text.titleZh }}</p>

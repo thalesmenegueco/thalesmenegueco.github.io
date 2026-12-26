@@ -29,7 +29,9 @@
           (click)="selectStage(idx)"
         >
           <span class="stage-index">{{ idx + 1 }}</span>
-          <span class="stage-name">{{ stage.title }}</span>
+          <span class="stage-name">{{ stage.title }}
+                @if (isCompleted(stage)) { <small> · Concluída</small> } @else if (started(stage.id)) { <small> · Em andamento</small> }
+              </span>
         </button>
       }
     </nav>

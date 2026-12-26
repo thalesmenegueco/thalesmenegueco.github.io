@@ -1,23 +1,19 @@
 <div class="widget">
   <div class="widget-header">
-    <div class="widget-title">FormulaMatch</div>
+    <div class="widget-title">Escolha a representação matemática</div>
     <div class="widget-note">Escolha a interpretação que corresponde ao que você observou</div>
   </div>
 
-  <div class="formula-options">
+  <div class="formula-options" role="group" aria-label="Alternativas">
     @for (option of options; track option.id) {
       <button
         type="button"
         class="formula-option"
         [class.selected]="selectedId() === option.id"
+        [attr.aria-pressed]="selectedId() === option.id"
         (click)="select(option.id)"
       >
-        <input
-          type="radio"
-          name="formula-choice"
-          [checked]="selectedId() === option.id"
-          (click)="select(option.id)"
-        />
+        <span class="choice-indicator" aria-hidden="true"></span>
         <app-katex [latex]="option.latex" />
       </button>
     }

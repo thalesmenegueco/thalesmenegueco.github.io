@@ -22,7 +22,9 @@
         "question": "Quantos radianos correspondem a meia volta (180°)?",
         "options": ["π/2", "π", "2π"],
         "correct": 1,
-        "feedback": "Meia volta percorre metade da circunferência: π vezes o raio. Dividindo pelo raio, obtemos π radianos."
+        "feedback": "Meia volta percorre metade da circunferência: π vezes o raio. Dividindo pelo raio, obtemos π radianos.",
+        "optionFeedback": ["π/2 corresponde a um quarto de volta, não a meia volta. Compare 90° e 180° no círculo.", null, "2π é a medida de uma volta inteira. Compare o arco de 180° com o de 360°."],
+        "retryHint": "Uma volta mede 2π radianos. Para meia volta, divida essa medida por dois."
       },
       "connection": "Agora que sabemos medir a rotação, investigaremos como a posição do ponto produz duas funções."
     },
@@ -44,7 +46,9 @@
         "question": "Quais são o seno e o cosseno em 90°?",
         "options": ["Seno = 0; cosseno = 1", "Seno = −1; cosseno = 0", "Seno = 1; cosseno = 0"],
         "correct": 2,
-        "feedback": "Aos 90°, o ponto está no topo do círculo: sua coordenada vertical é 1 e a horizontal é 0."
+        "feedback": "Aos 90°, o ponto está no topo do círculo: sua coordenada vertical é 1 e a horizontal é 0.",
+        "optionFeedback": ["Esses valores descrevem a posição inicial, à direita do círculo. Localize o ponto após 90°.", "O seno negativo corresponde à metade inferior do círculo. O ponto girou no sentido anti-horário.", null],
+        "retryHint": "Seno é a coordenada vertical; cosseno, a horizontal. Em 90°, o ponto está sobre o eixo vertical, acima da origem."
       },
       "connection": "Ao continuar girando, o ponto retorna a posições já visitadas. O que isso revela sobre as curvas?"
     },
@@ -66,7 +70,9 @@
         "question": "Em qual ângulo o ponto volta à mesma posição de 60° após uma volta completa?",
         "options": ["420°", "120°", "360°"],
         "correct": 0,
-        "feedback": "Somamos uma volta inteira, 360°, ao ângulo inicial: 60° + 360° = 420°."
+        "feedback": "Somamos uma volta inteira, 360°, ao ângulo inicial: 60° + 360° = 420°.",
+        "optionFeedback": [null, "Dobrar o ângulo inicial não equivale a completar uma volta. Compare as posições de 60° e 120°.", "360° retorna à posição inicial de 0°, não à posição de 60°."],
+        "retryHint": "Mantenha o ângulo inicial de 60° e acrescente os 360° de uma volta inteira."
       },
       "connection": "Até aqui as ondas tinham a mesma forma e altura. Vamos investigar o que acontece quando mudamos apenas a escala vertical."
     },
@@ -89,7 +95,9 @@
         "question": "Qual é a diferença entre o valor máximo e o mínimo de uma onda centrada em zero com amplitude 2?",
         "options": ["2 unidades", "4 unidades", "1 unidade"],
         "correct": 1,
-        "feedback": "O máximo é 2 e o mínimo é −2. A diferença pico a pico é 2 − (−2) = 4."
+        "feedback": "O máximo é 2 e o mínimo é −2. A diferença pico a pico é 2 − (−2) = 4.",
+        "optionFeedback": ["Esse valor representa a distância da linha central ao pico, não a distância do vale ao pico.", null, "A amplitude mede a distância da linha central ao extremo. Aqui ela foi dada como 2."],
+        "retryHint": "Marque o vale em −2 e o pico em 2. Some as duas distâncias até a linha central."
       },
       "connection": "A amplitude controla a escala vertical. Vamos modificar a quantidade de ciclos sem alterar a escala vertical."
     },
@@ -112,7 +120,9 @@
         "question": "Qual é o período de uma onda com frequência de 2 Hz?",
         "options": ["2 segundos", "4 segundos", "0,5 segundo"],
         "correct": 2,
-        "feedback": "Dois ciclos por segundo significam que cada ciclo dura 1/2 segundo."
+        "feedback": "Dois ciclos por segundo significam que cada ciclo dura 1/2 segundo.",
+        "optionFeedback": ["Você usou o número de ciclos por segundo como se fosse o número de segundos por ciclo. Compare as unidades.", "Quatro segundos é a janela do gráfico, não a duração de um ciclo. Conte quantas repetições cabem nessa janela.", null],
+        "retryHint": "Ajuste a frequência para 2 Hz. Se dois ciclos cabem em um segundo, divida esse segundo em duas partes iguais."
       },
       "connection": "Mesmo com amplitude e frequência iguais, duas ondas podem estar em etapas diferentes do mesmo ciclo."
     },
@@ -135,7 +145,9 @@
         "question": "Qual é o valor da onda em t = 0 s quando a amplitude é 1 e a fase é 90°?",
         "options": ["1", "0", "−1"],
         "correct": 0,
-        "feedback": "Com t = 0, a saída vale sen(π/2) = 1. A onda começa no pico, sem mudar amplitude nem frequência."
+        "feedback": "Com t = 0, a saída vale sen(π/2) = 1. A onda começa no pico, sem mudar amplitude nem frequência.",
+        "optionFeedback": [null, "Em t = 0, a onda de referência vale zero; a fase desloca a onda explorada. Compare as duas alturas.", "O vale aparece com fase de 270°, não de 90°. Observe o sentido da rotação."],
+        "retryHint": "Com fase de 90°, a onda começa um quarto de ciclo adiantada. Compare essa posição com o pico da onda de referência."
       },
       "connection": "Você relacionou rotações e ondas e descobriu como três parâmetros modificam uma oscilação. Uma extensão futura é combinar ondas para investigar sinais mais complexos."
     }

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { SITE_NAVIGATION, activeSection } from './site-navigation';
+import { LearningSession } from './progress/learning-session';
 
 /**
  * Persistent navigation and a contextual return for Calculus. The route's
@@ -18,6 +19,7 @@ import { SITE_NAVIGATION, activeSection } from './site-navigation';
 export class App {
   private readonly router = inject(Router);
   readonly navigation = SITE_NAVIGATION;
+  readonly session = inject(LearningSession);
 
   private readLocation() {
     const route = this.router.routerState.snapshot.root.firstChild;

@@ -20,6 +20,8 @@ describe('languages routing', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
+  afterEach(() => localStorage.clear());
+
   it('declares the hub and the reader as lazy routes', () => {
     for (const path of ['linguas', 'linguas/mandarim/:textId']) {
       const route = languageRoute(path);
@@ -59,5 +61,29 @@ describe('languages routing', () => {
     await harness.navigateByUrl('/linguas/mandarim/nao-existe', MandarinReaderComponent);
 
     expect(harness.routeNativeElement?.querySelector('.reader-missing')).toBeTruthy();
+  });
+  it('keeps filters, aids and explicit reading status when returning to the hub', async () => {
+    const harness = await RouterTestingHarness.create();
+    const hub = await harness.navigateByUrl('/linguas', LanguageHubComponent);
+    hub.setLevel(1);
+    hub.setFocus('historias');
+    const reader = await harness.navigateByUrl('/linguas/mandarim/hsk1-meu-domingo', MandarinReaderComponent);
+    expect(reader.progress.isRead('hsk1-meu-domingo')).toBeFalse();
+    reader.togglePinyin();
+    reader.useTraditional();
+    reader.toggleSpaces();
+    reader.toggleTranslation();
+    reader.progress.toggleRead('hsk1-meu-domingo');
+    const restoredHub = await harness.navigateByUrl('/linguas', LanguageHubComponent);
+    expect(restoredHub.level()).toBe(1);
+    expect(restoredHub.focus()).toBe('historias');
+    const restored = await harness.navigateByUrl('/linguas/mandarim/hsk1-meu-domingo', MandarinReaderComponent);
+    expect(restored.showPinyin()).toBeFalse();
+    expect(restored.traditional()).toBeTrue();
+    expect(restored.showSpaces()).toBeTrue();
+    expect(restored.showTranslation()).toBeTrue();
+    expect(restored.progress.isRead('hsk1-meu-domingo')).toBeTrue();
+    restored.progress.toggleRead('hsk1-meu-domingo');
+    expect(restored.progress.isRead('hsk1-meu-domingo')).toBeFalse();
   });
 });

@@ -1,12 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ModuleKind,
   StudyModule,
   moduleKindLabel as labelForModuleKind,
 } from '@shared/learning';
-import { PROGRESS_KEYS, ProgressStore, type ProgressKey } from '@shared/progress';
+import { LearningSession } from '../progress/learning-session';
+import { COURSE_INDEX, MANDARIN_INDEX, isCourseId } from '../progress/learning-index';
+import { LabSummary } from '../lab/lab-summary';
+import { MandarinProgress } from '../languages/mandarin-progress';
 import {
   LANGUAGE_TRACKS,
   MANDARIN_FOCUS_ORDER,
@@ -14,21 +17,6 @@ import {
 import { LAB_TRACKS } from '../lab/lab-tracks';
 import { HeroMotionComponent } from './hero-motion.component';
 import { STUDY_SUBJECTS } from './study-catalog';
-
-/**
- * Which storage key holds each module's completion list.
- *
- * The key strings themselves live in `@shared/progress` and are byte-identical
- * to the ones the three original per-feature services persisted, so a student's
- * saved progress survives this move intact. A module with no entry here is
- * simply not tracked yet — every `coming-soon` course.
- */
-const PROGRESS_KEY_BY_MODULE: Record<string, ProgressKey> = {
-  'calculo-teoria': PROGRESS_KEYS.calculus,
-  'calculo-aplicada': PROGRESS_KEYS.calculusPractice,
-  'calculo-processo': PROGRESS_KEYS.calculusProcess,
-  'fundamentos-teoria': PROGRESS_KEYS.mlFundamentos,
-};
 
 @Component({
   selector: 'app-studies',
@@ -55,7 +43,7 @@ export class StudiesComponent {
    *
    * It is a second **kind** of learning on the same hub, so it is not a
    * `StudySubject` — different module vocabulary, different content model, and
-   * no shared progress key (see `languages/README.md`). The hub still owns the
+   * its own reading progress (see `languages/README.md`). The hub still owns the
    * front door, so it links there with a card of its own — and it imports only
    * the track metadata, never the readings: the collection stays in the lazily
    * loaded `/linguas` chunk, exactly like a course's widgets do.
@@ -71,42 +59,58 @@ export class StudiesComponent {
   /** Track metadata only: experiment content stays in the lazy-loaded lab. */
   readonly labTracks = LAB_TRACKS;
 
-  private readonly progress = inject(ProgressStore);
+  readonly session = inject(LearningSession);
+  readonly lab = inject(LabSummary);
+  readonly mandarin = inject(MandarinProgress);
 
-  /** Completed items per module id. Only tracked modules get an entry. */
-  private readonly completedByModule: Record<string, number> = {};
-
-  /** Completed items across every tracked module — the hub's aggregate. */
-  readonly completedTotal: number;
-
-  constructor() {
-    // Read once: the hub is a static index, and returning to it re-creates the
-    // component, so the numbers are fresh on every visit without subscribing to
-    // anything. The keys are read through ProgressStore, which already guards
-    // the absent / unparseable / storage-unavailable cases.
-    let total = 0;
-
-    for (const subject of this.subjects) {
-      for (const module of subject.modules) {
-        const key = PROGRESS_KEY_BY_MODULE[module.id];
-        if (!key) {
-          continue;
-        }
-
-        const completed = this.progress.load(key).length;
-        this.completedByModule[module.id] = completed;
-        total += completed;
-      }
+  readonly resume = computed(() => {
+    const last = this.session.last();
+    if (!last) return null;
+    if (last.kind === 'course') {
+      const module = this.subjects.flatMap(s => s.modules).find(m => m.id === last.moduleId && m.status === 'available');
+      const item = COURSE_INDEX[last.moduleId].find(i => i.id === last.itemId);
+      if (!module?.route || !item) return null;
+      const stepId = this.session.position(last.moduleId, item.id)?.stepId;
+      const step = item.steps?.find(s => s.id === stepId);
+      return {
+        title: item.title, detail: step?.title ?? module.title, link: [module.route], query: {},
+        reviewing: this.session.completed(last.moduleId).includes(item.id),
+      };
     }
-
-    this.completedTotal = total;
-  }
+    if (last.kind === 'reading') {
+      const text = MANDARIN_INDEX.find(t => t.id === last.textId);
+      return text ? {
+        title: text.title, detail: 'Mandarim', link: ['/linguas', 'mandarim', text.id],
+        query: {}, reviewing: this.mandarin.isRead(text.id),
+      } : null;
+    }
+    const resolved = this.lab.resolve(last.moduleId, last.lessonId, last.trackId);
+    return resolved ? {
+      title: resolved.lesson.title, detail: resolved.module.title,
+      link: ['/experimentos', resolved.module.id, resolved.lesson.id],
+      query: resolved.trackId ? { trilha: resolved.trackId } : {},
+      reviewing: this.lab.done(resolved.module.id, resolved.lesson.id),
+    } : null;
+  });
 
   completedFor(moduleId: string): number {
-    return this.completedByModule[moduleId] ?? 0;
+    return isCourseId(moduleId) ? this.session.completed(moduleId).length : 0;
+  }
+
+  progressLabel(moduleId: string): string | null {
+    if (!isCourseId(moduleId)) return null;
+    const count = this.completedFor(moduleId);
+    const total = COURSE_INDEX[moduleId].length;
+    const unit = moduleId === 'calculo-aplicada' ? 'exercícios resolvidos' :
+      moduleId === 'calculo-processo' ? 'etapas concluídas' : 'lições concluídas';
+    return `${count}/${total} ${unit}`;
   }
 
   moduleAction(module: StudyModule, subjectId: string): string {
+    if (isCourseId(module.id)) {
+      if (this.completedFor(module.id) === COURSE_INDEX[module.id].length) return 'Revisar';
+      if (this.session.current(module.id)) return 'Continuar';
+    }
     if (subjectId !== 'calculo') return 'Abrir módulo disponível';
     switch (module.kind) {
       case 'teoria': return 'Estudar teoria';

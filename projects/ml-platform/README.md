@@ -62,6 +62,23 @@ destaque da área ativa e retornos contextuais. A apresentação dos modos explo
 estudar e praticar não altera a ordem das seções. A contagem de leituras vem de
 metadados leves conferidos por teste. Ver [`src/app/studies/README.md`](src/app/studies/README.md).
 
+**Continuidade (VD-04, 2026-12-21):** a home oferece “Continuar aprendendo” ou
+“Retomar revisão” para a última atividade válida. O progresso local é exibido por
+tipo (lições, exercícios, etapas, experimentos e textos marcados como lidos);
+não há pontuação agregada. Cálculo e ML retomam posições por IDs, Experimentos
+preserva o contexto da trilha, e o mandarim mantém filtros e apoios reversíveis.
+As chaves de conclusão legadas permanecem intactas. Ao alterar o catálogo
+de conteúdo, execute `node scripts/generate-learning-index.cjs` nesta pasta.
+Ver [contrato de persistência](src/app/progress/README.md).
+
+**Feedback e vocabulário (VD-02, 2026-12-21):** Cálculo apresenta as oito
+visualizações com títulos em português e feedback específico nas questões teóricas,
+com segunda pista opcional; o Cálculo aplicado orienta a revisão com a dica do
+exercício. O piloto de Experimentos "A matemática dos ciclos" usa pistas por
+alternativa e uma pista adicional, através de campos opcionais compatíveis com o
+contrato v1. O progresso e os critérios de conclusão não mudam. Ver
+[Cálculo](src/app/calculus/README.md) e [especificação do lab](src/app/lab/MODULE_SPEC.md).
+
 **A seção de Línguas é um dos temas do laboratório** — mesma ideia ("explore antes de
 nomear"), outro material. Em `/linguas` ficam textos curtos em mandarim organizados por nível HSK
 (1–5) e por foco (histórias, cultura, humor, expressões), com quatro controles de leitura: pinyin que
@@ -180,8 +197,10 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 | [`src/app/lessons/runtime/README.md`](src/app/lessons/runtime/README.md) | "como o aluno é impedido de avançar de graça?" — o protocolo do snapshot, os três tipos de checagem, a fixture de bindings |
 | [`src/app/ml-engine/README.md`](src/app/ml-engine/README.md) | "por que os specs do motor não moram no motor?" — a restrição do Karma que explica a pasta |
 | [`src/app/languages/README.md`](src/app/languages/README.md) | "como funciona a seção de Línguas?" — por que é seção e não curso, o dicionário + parágrafos segmentados, os quatro controles e o gate de conteúdo |
+| [`src/app/progress/README.md`](src/app/progress/README.md) | "como retomar e contabilizar progresso sem carregar conteúdo na home?" — chaves, IDs, índice e fallbacks |
 | [`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) | "o que melhorar na experiência e na didática, e em que ordem?" — diagnóstico holístico, backlog priorizado, dependências, critérios de aceite e registro de execução |
 | [`docs/UX_DIDATICA_BASELINE.md`](docs/UX_DIDATICA_BASELINE.md) | "o que foi verificado antes/depois da primeira entrega?" — matriz de fluxos, resultados automatizados e limitações |
+| [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md) | "como tornar os conteúdos públicos descobríveis na busca?" — diagnóstico, oito tarefas de SEO aprovadas, critérios de aceite e integração com UX/didática |
 | [`src/app/studies/README.md`](src/app/studies/README.md) | "como a home e o menu orientam a jornada?" — âncoras, destaques, disponibilidade e metadados leves |
 | [`src/app/calculus/README.md`](src/app/calculus/README.md) | "como Cálculo distingue observação e checagem?" — formatos, correções conceituais e critérios locais |
 | [`src/app/lab/README.md`](src/app/lab/README.md) | "como funciona a seção de Experimentos?" — o que é um módulo, trilhas e filtros, o contrato JSON v1, como criar um e o registro de decisões |
@@ -301,6 +320,11 @@ de alguém lembrar de rodar o gate.
   e mova as pendências que ela fecha.
 
 ## Próximos passos
+
+**Ciclo prioritário validado em 2026-12-25:** concluir o aceite da VD-02 e commitar as
+alterações pendentes; implementar SEO-01–04; retomar a VD-05; integrar SEO-05–08 às
+melhorias transversais de UX e conteúdo. Acompanhar os dois planos em
+[`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) e [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md).
 
 Em linguagem de produto. A lista completa, com o motivo de cada item, está em
 [`src/app/lab/README.md`](src/app/lab/README.md#ideias-para-o-futuro).

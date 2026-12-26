@@ -183,9 +183,15 @@ o `explanation` do Cálculo nunca teve.
 ## Progresso
 
 `PROGRESS_KEYS.mlFundamentos` (`ml-fundamentos-teoria-completed`) é a chave do módulo. As três
-chaves `calculo-*` são dados de usuário congelados e não foram tocadas; esta é nova. O hub lê
-o total por módulo em `PROGRESS_KEY_BY_MODULE` (`studies.component.ts`) — um módulo sem
-entrada ali simplesmente não é rastreado, que é o caso dos outros cursos.
+chaves `calculo-*` são dados de usuário congelados e não foram tocadas. O hub usa
+`COURSE_PROGRESS_KEYS` em `progress/learning-session.ts` para ler as mesmas listas.
+Desde VD-04, o player recebe uma posição inicial opcional e emite `positionChange` com
+o ID de passo e IDs de checagens satisfeitas; o host persiste esse estado em chave separada.
+O widget e as respostas não são restaurados. Saltar por pontos não conta como satisfazer
+checagens; a conclusão continua exigindo a checagem de todos os passos. O estado salvo
+é filtrado pelos IDs válidos e o player também filtra seus inputs. A home exibe apenas
+a lição disponível e seu progresso, não as seis planejadas como pendências do aluno.
+Ver [contrato de continuidade](../progress/README.md).
 
 A conclusão continua sendo um botão — "marcar lição como concluída" no último passo —, mas desde
 2026-10-05 ela exige que **todos** os passos tenham tido a checagem cumprida. O que o botão não

@@ -1,7 +1,7 @@
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-kicker">Calculus I</div>
+      <div class="brand-kicker">Cálculo I</div>
       <h1>Entender antes de memorizar</h1>
       <p>
         Explore o problema, observe as variáveis mudarem e só então nomeie a
@@ -32,7 +32,9 @@
               (click)="selectLesson(item.index)"
             >
               <span class="lesson-number">{{ item.index + 1 }}</span>
-              <span class="lesson-button-title">{{ item.lesson.title }}</span>
+              <span class="lesson-button-title">{{ item.lesson.title }}
+                @if (completedIds().includes(item.lesson.id)) { <small> · Concluída</small> } @else if (started(item.lesson.id)) { <small> · Em andamento</small> }
+              </span>
             </button>
           }
         </div>
@@ -115,12 +117,28 @@
         }
       }
 
-      <div class="explanation">
-        <app-rich-math-text [text]="step.explanation" />
+      <div role="status" aria-live="polite" aria-atomic="true">
+        @if (displayFeedback(); as message) {
+          <div class="feedback show" [class.success]="formulaCorrect() && !feedback()"
+            [class.error]="!formulaCorrect() || !!feedback()">{{ message }}</div>
+        }
+      </div>
+      @if (choiceFeedback() && !formulaCorrect() && step.retryHint) {
+        <button type="button" class="secondary-button extra-hint"
+          [attr.aria-expanded]="showRetryHint()" (click)="showRetryHint.set(!showRetryHint())">
+          {{ showRetryHint() ? 'Ocultar outra pista' : 'Ver outra pista' }}
+        </button>
+      }
+      <div role="status" aria-live="polite">
+        @if (showRetryHint() && !formulaCorrect() && step.retryHint) {
+          <p class="explanation">{{ step.retryHint }}</p>
+        }
       </div>
 
-      @if (feedback()) {
-        <div class="feedback show error">{{ feedback() }}</div>
+      @if (step.widget !== 'formulaMatch' || formulaCorrect()) {
+        <div class="explanation">
+          <app-rich-math-text [text]="step.explanation" />
+        </div>
       }
 
       <div class="footer-actions">

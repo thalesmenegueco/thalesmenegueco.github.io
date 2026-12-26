@@ -34,9 +34,9 @@ import { StudySubject } from '@shared/learning';
  *
  * **Ids are deliberately unchanged.** They are internal keys rather than display
  * text, and the three surviving ML ids still describe their subject accurately
- * (`regressao-classificacao` *is* supervised learning). Only the three
- * `calculo-*` ids are bound to persisted progress keys — see
- * `PROGRESS_KEY_BY_MODULE` in `studies.component.ts` — so renaming an ML subject
+ * (`regressao-classificacao` *is* supervised learning). The three
+ * `calculo-*` ids and the available ML module are bound to persisted progress keys — see
+ * `COURSE_PROGRESS_KEYS` in `progress/learning-session.ts` — so renaming an ML subject
  * cannot orphan anyone's saved progress.
  *
  * Icons: one per subject is enough, since a module that does not exist yet has

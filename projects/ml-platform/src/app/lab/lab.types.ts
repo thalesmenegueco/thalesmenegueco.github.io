@@ -71,7 +71,12 @@ export interface LabQuiz {
   options: string[];
   /** Zero-based index into `options`. */
   correct: number;
+  /** Explanation of the correct answer (required since v1). */
   feedback: string;
+  /** Optional, aligned to options: null at correct, a useful hint at each distractor. */
+  optionFeedback?: (string | null)[];
+  /** Optional additional hint that the learner can reveal after a wrong choice. */
+  retryHint?: string;
 }
 
 export interface LabLesson {

@@ -12,6 +12,21 @@
 
   <app-hero-motion />
 
+  @if (resume(); as activity) {
+    <section class="resume" aria-labelledby="resume-title">
+      <div>
+        <h2 id="resume-title">{{ activity.reviewing ? 'Retomar revisão' : 'Continuar aprendendo' }}</h2>
+        <p><strong>{{ activity.title }}</strong> · {{ activity.detail }}</p>
+      </div>
+      <a class="module-cta" [routerLink]="activity.link" [queryParams]="activity.query">
+        {{ activity.reviewing ? 'Revisar atividade' : 'Retomar atividade' }} →
+      </a>
+    </section>
+  }
+  @if (session.storageFailed() || lab.storageFailed() || mandarin.storageFailed()) {
+    <p class="storage-notice" role="status">Não foi possível salvar todo o progresso neste navegador. Parte dele pode ser perdida ao recarregar.</p>
+  }
+
   <section class="path" aria-label="Maneiras de aprender">
     <div class="path-step">
       <strong>Explore</strong>
@@ -28,11 +43,6 @@
   </section>
 
   <div class="subjects">
-    @if (completedTotal > 0) {
-      <p class="hub-progress">
-        {{ completedTotal }} itens concluídos até agora, salvos neste navegador.
-      </p>
-    }
 
     <section class="subject home-section" id="calculo" tabindex="-1" aria-labelledby="calculus-title">
       <header class="subject-header">
@@ -49,6 +59,9 @@
           Explore ideias por meio de módulos interativos, agrupados por tema.
           Escolha uma trilha e descubra os conceitos no seu ritmo, sem pré-requisitos.
         </p>
+        @if (lab.completed() > 0) {
+          <p class="section-progress">{{ lab.completed() }}/{{ lab.total() }} lições experimentais concluídas</p>
+        }
       </header>
 
       <div class="module-grid">
@@ -98,6 +111,9 @@
 
             <ul class="module-meta">
               <li>{{ track.readingCount }} textos</li>
+              @if (mandarin.value().read.length > 0) {
+                <li class="module-meta__done">{{ mandarin.value().read.length }}/{{ track.readingCount }} textos marcados como lidos</li>
+              }
               <li>HSK 1–5</li>
               <li>{{ focusCount }} focos</li>
             </ul>
@@ -173,9 +189,7 @@
               <li>{{ item }}</li>
             }
             @if (completedFor(module.id) > 0) {
-              <li class="module-meta__done">
-                {{ completedFor(module.id) }} concluídos
-              </li>
+              <li class="module-meta__done">{{ progressLabel(module.id) }}</li>
             }
           </ul>
 

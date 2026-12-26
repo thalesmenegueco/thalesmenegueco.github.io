@@ -1,8 +1,8 @@
 import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
 import { LESSONS } from './lesson-data';
 import { Lesson } from './calculus.types';
-import { validateStep, validationMessage } from './calculus.engine';
-import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
+import { formulaChoiceFeedback, validateStep, validationMessage } from './calculus.engine';
+import { LearningSession } from '../progress/learning-session';
 import { RichMathTextComponent } from '@shared/katex';
 import { LimitExplorerComponent } from './components/limit-explorer/limit-explorer.component';
 import { DiscontinuityExplorerComponent } from './components/discontinuity-explorer/discontinuity-explorer.component';
@@ -40,6 +40,7 @@ export class CalculusComponent {
   readonly completedIds = signal<string[]>([]);
   readonly widgetValue = signal<unknown>(undefined);
   readonly feedback = signal<string | null>(null);
+  readonly showRetryHint = signal(false);
   readonly showSummary = signal(false);
 
   readonly currentLesson = computed(
@@ -48,6 +49,12 @@ export class CalculusComponent {
   readonly currentStep = computed(
     () => this.currentLesson().steps[this.currentStepIndex()],
   );
+  readonly choiceFeedback = computed(() => formulaChoiceFeedback(this.currentStep(), this.widgetValue()));
+  readonly formulaCorrect = computed(() =>
+    this.currentStep().validation.type === 'formulaMatch' &&
+    validateStep(this.currentStep().validation, this.widgetValue()),
+  );
+  readonly displayFeedback = computed(() => this.feedback() ?? this.choiceFeedback());
   readonly isLastStep = computed(
     () => this.currentStepIndex() === this.currentLesson().steps.length - 1,
   );
@@ -70,19 +77,41 @@ export class CalculusComponent {
     return [...groups.entries()].map(([unit, items]) => ({ unit, items }));
   });
 
-  private readonly progressKey = PROGRESS_KEYS.calculus;
+  private readonly moduleId = 'calculo-teoria';
+  private checked: string[] = [];
+  constructor(private session: LearningSession) {
+    this.completedIds.set(this.session.completed(this.moduleId));
+    const saved = this.session.current(this.moduleId);
+    const index = this.lessons.findIndex(l => l.id === saved);
+    this.selectLesson(index >= 0 ? index : Math.max(0, this.lessons.findIndex(l => !this.completedIds().includes(l.id))));
+  }
 
-  constructor(private progress: ProgressStore) {
-    this.completedIds.set(this.progress.load(this.progressKey));
+  started(id: string): boolean { return this.session.started(this.moduleId, id); }
+
+  private remember(): void {
+    this.session.visitCourse(this.moduleId, this.currentLesson().id, {
+      stepId: this.currentStep().id, checked: this.checked,
+    });
   }
 
   selectLesson(index: number): void {
+    const lesson = this.lessons[index];
+    if (!lesson) return;
+    const position = this.session.position(this.moduleId, lesson.id);
     this.currentLessonIndex.set(index);
-    this.currentStepIndex.set(0);
+    this.checked = position?.checked ?? [];
+    const stepIndex = lesson.steps.findIndex(step => step.id === position?.stepId);
+    this.currentStepIndex.set(stepIndex >= 0 ? stepIndex : 0);
     this.resetStepState();
+    this.remember();
   }
 
   onWidgetValue(value: unknown): void {
+    if (value !== this.widgetValue()) {
+      this.feedback.set(null);
+      this.showRetryHint.set(false);
+      this.showSummary.set(false);
+    }
     this.widgetValue.set(value);
   }
 
@@ -92,29 +121,42 @@ export class CalculusComponent {
     }
     this.currentStepIndex.update((i) => i - 1);
     this.resetStepState();
+    this.remember();
   }
 
   next(): void {
     const step = this.currentStep();
 
     if (!validateStep(step.validation, this.widgetValue())) {
-      this.feedback.set(validationMessage(step.validation));
+      this.feedback.set(this.choiceFeedback() ? null : validationMessage(step.validation));
       return;
     }
 
     const lesson = this.currentLesson();
+    if (!this.checked.includes(step.id)) this.checked = [...this.checked, step.id];
 
     if (!this.isLastStep()) {
       this.currentStepIndex.update((i) => i + 1);
       this.resetStepState();
+      this.remember();
+      return;
+    }
+
+    const missing = lesson.steps.findIndex(s => !this.checked.includes(s.id));
+    if (missing >= 0) {
+      this.currentStepIndex.set(missing);
+      this.resetStepState();
+      this.feedback.set('Retome as etapas anteriores antes de concluir a lição.');
+      this.remember();
       return;
     }
 
     if (!this.completedIds().includes(lesson.id)) {
       this.completedIds.update((ids) => [...ids, lesson.id]);
-      this.progress.save(this.progressKey, this.completedIds());
+      this.session.saveCompleted(this.moduleId, this.completedIds());
     }
 
+    this.remember();
     this.showSummary.set(true);
     this.scrollToSummary();
   }
@@ -124,7 +166,9 @@ export class CalculusComponent {
       return;
     }
     this.completedIds.set([]);
-    this.progress.save(this.progressKey, []);
+    this.session.saveCompleted(this.moduleId, []);
+    this.session.resetCourse(this.moduleId);
+    this.checked = [];
     this.currentLessonIndex.set(0);
     this.currentStepIndex.set(0);
     this.resetStepState();
@@ -133,6 +177,7 @@ export class CalculusComponent {
   private resetStepState(): void {
     this.widgetValue.set(undefined);
     this.feedback.set(null);
+    this.showRetryHint.set(false);
     this.showSummary.set(false);
   }
 

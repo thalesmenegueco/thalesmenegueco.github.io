@@ -23,6 +23,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'observe-approach',
         title: 'Observe a aproximação',
         instruction:
           'Observe os dois valores da posição do carro na tabela. O controle aproxima os instantes de t = 2 segundos. Nesta etapa, explore livremente: não é necessário preencher a tabela.',
@@ -32,6 +33,7 @@ export const LESSONS: Lesson[] = [
           'O limite descreve o valor do qual uma função se aproxima quando a variável se aproxima de determinado ponto. O foco não é necessariamente o valor da função no ponto, mas o comportamento ao redor dele.',
       },
       {
+        id: 'compare-sides',
         title: 'Compare os dois lados',
         instruction:
           'Reduza a diferença de tempo até 0,20 s ou menos. Quando usamos instantes menores e maiores que 2 s, os dois lados parecem se aproximar do mesmo número?',
@@ -45,6 +47,7 @@ export const LESSONS: Lesson[] = [
           'Quando as aproximações pela esquerda e pela direita chegam ao mesmo valor, temos evidência de que o limite existe. Esse raciocínio será útil mesmo quando a função não estiver definida exatamente no ponto.',
       },
       {
+        id: 'name-pattern',
         title: 'Dê nome ao padrão',
         instruction:
           'Agora conecte o que você observou ao símbolo matemático que representa a aproximação da posição do carro.',
@@ -54,15 +57,16 @@ export const LESSONS: Lesson[] = [
             id: 'a',
             latex: String.raw`\lim_{t \to 2} s(t) = 4`,
             feedback:
-              'Correto. A posição s(t) se aproxima de 4 quando t se aproxima de 2.',
+              'A posição s(t) se aproxima de 4 quando t se aproxima de 2.',
           },
           {
             id: 'b',
             latex: String.raw`s(2) = \lim_{t \to 4} s(t)`,
             feedback:
-              'Observe o ponto do tempo que está se aproximando: estamos indo em direção a t = 2.',
+              'Nesta expressão, o tempo tende a 4. Relembre qual era o instante sem medição.',
           },
         ],
+        retryHint: 'Na tabela, t era a entrada: os instantes se aproximavam de 2 s. O valor de saída era a posição, que se aproximava de 4 m.',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation: String.raw`A notação geral é $$\lim_{x \to a} f(x) = L$$. Ela significa que f(x) se aproxima de L quando x se aproxima de a.`,
       },
@@ -92,6 +96,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'jump',
         title: 'Um salto no sinal',
         instruction:
           'Observe o modo de salto (selecionado inicialmente) quando t se aproxima de 2 pela esquerda e pela direita.',
@@ -101,6 +106,7 @@ export const LESSONS: Lesson[] = [
           'Se o valor aproximado pela esquerda é diferente do valor aproximado pela direita, o limite bilateral não existe.',
       },
       {
+        id: 'divergence',
         title: 'Uma explosão de valores',
         instruction:
           'Mude para o modo de assíntota. Observe como a magnitude dos valores cresce sem se aproximar de um número finito: pela esquerda, tendem a menos infinito; pela direita, a mais infinito.',
@@ -110,6 +116,7 @@ export const LESSONS: Lesson[] = [
           'Em uma assíntota vertical, a função pode crescer indefinidamente quando x se aproxima de um determinado valor. Dizemos que o limite diverge ou que não existe como número finito.',
       },
       {
+        id: 'classify',
         title: 'Classifique o comportamento',
         instruction:
           'Retome o caso do salto: os sinais se aproximavam de 2 pela esquerda e de 5 pela direita. Qual relação entre os limites laterais descreve esse caso?',
@@ -119,15 +126,16 @@ export const LESSONS: Lesson[] = [
             id: 'a',
             latex: String.raw`\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)`,
             feedback:
-              'Se ambos os limites laterais forem finitos e iguais, existe limite bilateral. No salto observado, eles são diferentes.',
+              'A igualdade descreve dois lados que chegam ao mesmo valor. Compare os valores do sinal em cada lado do salto.',
           },
           {
             id: 'b',
             latex: String.raw`\lim_{x \to a^-} f(x) \ne \lim_{x \to a^+} f(x)`,
             feedback:
-              'Correto para o salto: os dois lados se aproximam de valores diferentes.',
+              'No salto, os dois lados se aproximam de valores diferentes.',
           },
         ],
+        retryHint: 'Compare 2 e 5. Para representar um salto, use a relação que mostra que os valores laterais não coincidem.',
         validation: { type: 'formulaMatch', correctAnswer: 'b' },
         explanation:
           'Os limites laterais investigam o que ocorre de cada lado. Um limite bilateral finito existe quando ambos os limites laterais existem como números finitos e são iguais.',
@@ -158,6 +166,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'same-value',
         title: 'A função chega ao mesmo lugar?',
         instruction:
           'Observe o caso contínuo, selecionado inicialmente. Compare o limite e o valor da função em x = 2.',
@@ -167,6 +176,7 @@ export const LESSONS: Lesson[] = [
           'Uma função é contínua em x = a quando está definida em a, o limite existe e o limite é igual ao valor da função.',
       },
       {
+        id: 'create-gap',
         title: 'Crie uma quebra',
         instruction:
           'Alterne para o modo com buraco. O gráfico se aproxima de um valor, mas a função não entrega esse valor no ponto.',
@@ -176,6 +186,7 @@ export const LESSONS: Lesson[] = [
           'Um buraco ocorre quando o limite existe, mas a função não está definida no ponto ou possui outro valor nesse ponto.',
       },
       {
+        id: 'conditions',
         title: 'Nomeie as condições',
         instruction:
           'Selecione a combinação que caracteriza continuidade em x = a.',
@@ -185,15 +196,16 @@ export const LESSONS: Lesson[] = [
             id: 'b',
             latex: String.raw`\lim_{x \to a}f(x)=0\text{ sempre}`,
             feedback:
-              'Continuidade não exige que o limite seja zero; exige que ele coincida com f(a).',
+              'O zero não é uma altura especial para testar continuidade. Pense em como os valores próximos se relacionam com a altura no ponto.',
           },
           {
             id: 'a',
             latex: String.raw`f(a)\text{ existe},\quad \lim_{x \to a}f(x)\text{ existe},\quad \lim_{x \to a}f(x)=f(a)`,
             feedback:
-              'Correto. As três condições precisam ser satisfeitas.',
+              'O valor no ponto e o limite precisam existir e coincidir. Só uma dessas condições não basta.',
           },
         ],
+        retryHint: 'Imagine um buraco: o limite pode existir, mesmo que f(a) não exista. Procure uma alternativa que também verifique o valor no ponto.',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
           'A continuidade exige que os valores próximos convirjam para o valor da função naquele ponto. Uma função contínua não precisa ter uma inclinação definida em todos os pontos.',
@@ -224,6 +236,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'average-velocity',
         title: 'Calcule a velocidade média',
         instruction:
           'Observe a velocidade média entre t = 3 s e t = 4 s. Você também pode ajustar o segundo instante entre 4 e 5 s.',
@@ -232,6 +245,7 @@ export const LESSONS: Lesson[] = [
         explanation: String.raw`A velocidade média é a variação da posição dividida pela variação do tempo: $$\frac{s(b)-s(a)}{b-a}$$.`,
       },
       {
+        id: 'shorten-interval',
         title: 'Diminua o intervalo',
         instruction:
           'Aproxime o segundo instante de t = 3. O que acontece com a estimativa da velocidade?',
@@ -245,6 +259,7 @@ export const LESSONS: Lesson[] = [
           'Ao diminuir o intervalo, a taxa média passa a representar melhor o comportamento do carro perto do instante de interesse.',
       },
       {
+        id: 'instantaneous',
         title: 'A pergunta instantânea',
         instruction:
           'Selecione a fórmula que transforma a velocidade média em uma velocidade no instante exato.',
@@ -254,7 +269,7 @@ export const LESSONS: Lesson[] = [
             id: 'a',
             latex: String.raw`v(3)=\lim_{b\to 3}\frac{s(b)-s(3)}{b-3}`,
             feedback:
-              'Correto. A velocidade instantânea surge como um limite de velocidades médias.',
+              'A velocidade instantânea surge como um limite de velocidades médias.',
           },
           {
             id: 'b',
@@ -263,6 +278,7 @@ export const LESSONS: Lesson[] = [
               'Isso não compara variação de posição com variação de tempo.',
           },
         ],
+        retryHint: 'A unidade da velocidade é metros por segundo. Divida a variação da posição pela do tempo e faça o intervalo tender a zero.',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
           'A derivada nasce de uma pergunta prática: qual é a taxa de mudança agora, e não apenas ao longo de um intervalo?',
@@ -293,6 +309,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'two-points',
         title: 'Dois pontos, uma média',
         instruction:
           'Observe a reta secante entre A e B com h = 1. Explore valores de h entre 0,60 e 1,40 para comparar as inclinações.',
@@ -302,6 +319,7 @@ export const LESSONS: Lesson[] = [
           'A inclinação da secante representa a taxa média de mudança entre dois instantes.',
       },
       {
+        id: 'decrease-h',
         title: 'Faça h diminuir',
         instruction:
           'Aproxime B de A até que h fique entre 0,03 e 0,25. Observe a inclinação da reta.',
@@ -315,6 +333,7 @@ export const LESSONS: Lesson[] = [
           'Neste gráfico, quando h se aproxima de zero pela direita, a secante se aproxima da tangente. A inclinação da tangente é a derivada naquele ponto.',
       },
       {
+        id: 'tangent-definition',
         title: 'Nomeie o que você viu',
         instruction:
           'Escolha a fórmula que descreve exatamente esse processo.',
@@ -330,9 +349,10 @@ export const LESSONS: Lesson[] = [
             id: 'a',
             latex: String.raw`f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}`,
             feedback:
-              'Exatamente. A derivada é a inclinação limite das retas secantes.',
+              'A derivada é a inclinação limite das retas secantes.',
           },
         ],
+        retryHint: 'A secante tem inclinação dada por uma diferença de alturas dividida pela distância horizontal h. O que deve acontecer com h para que ela se aproxime da tangente?',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
           'A fórmula da derivada não é uma regra arbitrária: ela registra simbolicamente a transformação visual da secante em tangente.',
@@ -363,6 +383,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'position-velocity',
         title: 'Observe posição e velocidade',
         instruction:
           'Compare os gráficos da posição s(t) e da velocidade v(t) no instante inicial t = 2 s. Explore instantes entre 1,5 e 2,5 s.',
@@ -372,6 +393,7 @@ export const LESSONS: Lesson[] = [
           'A derivada associa a cada instante uma inclinação. Por isso ela própria forma uma nova função.',
       },
       {
+        id: 'positive-motion',
         title: 'Quando o carro avança no sentido positivo?',
         instruction:
           'Compare t = 0 s (velocidade zero) com um instante positivo. Escolha um instante em que v(t) seja positiva e observe a inclinação da curva de posição.',
@@ -381,6 +403,7 @@ export const LESSONS: Lesson[] = [
           'Uma velocidade positiva indica movimento no sentido positivo do eixo de posição, não necessariamente aumento da velocidade. A aceleração é a derivada da velocidade. Neste modelo, v(t) = 2t e a(t) = 2 m/s².',
       },
       {
+        id: 'generalize',
         title: 'Generalize',
         instruction:
           'Selecione a frase que melhor explica a derivada como função.',
@@ -390,15 +413,16 @@ export const LESSONS: Lesson[] = [
             id: 'a',
             latex: String.raw`f':x\mapsto\text{inclinação de }f\text{ em }x`,
             feedback:
-              'Correto. A derivada transforma cada ponto da função original em uma taxa de mudança.',
+              'A derivada transforma cada ponto da função original em uma taxa de mudança.',
           },
           {
             id: 'b',
             latex: String.raw`f'(x)=f(x)\text{ para toda função}`,
             feedback:
-              'Isso só ocorre em casos específicos, não para toda função.',
+              'A posição e sua taxa de variação medem coisas diferentes. Compare os valores nos dois gráficos em mais de um instante.',
           },
         ],
+        retryHint: 'No exemplo, s(2) = 4 e v(2) = 4, mas s(1) = 1 e v(1) = 2. Compare os dois gráficos, não apenas um ponto.',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
           'A derivada é uma função que responde, ponto a ponto, como a função original está mudando.',
@@ -416,7 +440,7 @@ export const LESSONS: Lesson[] = [
   {
     id: 'derivative-rules',
     unit: 'Unidade 2 — Derivadas',
-    title: 'Power rule, product rule e chain rule',
+    title: 'Regras da potência, do produto e da cadeia',
     description:
       'Descubra por que diferentes situações de mudança exigem diferentes formas de acompanhar as variáveis.',
     estimatedTime: '12 min',
@@ -429,6 +453,7 @@ export const LESSONS: Lesson[] = [
     ],
     steps: [
       {
+        id: 'power',
         title: 'Uma variável elevada a uma potência',
         instruction:
           'Observe a estrutura de potência x³, selecionada inicialmente, e compare-a com a regra geral para x elevado a um expoente inteiro positivo.',
@@ -438,6 +463,7 @@ export const LESSONS: Lesson[] = [
           'Na regra da potência, multiplicamos pelo expoente e reduzimos o expoente em uma unidade. Por exemplo, a derivada de x³ é 3x².',
       },
       {
+        id: 'product',
         title: 'Receita: preço vezes quantidade',
         instruction:
           'Selecione produto. Observe que tanto o preço quanto a quantidade podem contribuir para a mudança total da receita.',
@@ -446,6 +472,7 @@ export const LESSONS: Lesson[] = [
         explanation: String.raw`Se R(t) = p(t)q(t), a taxa de mudança da receita depende da mudança do preço e da mudança da quantidade: $$R'(t)=p'(t)q(t)+p(t)q'(t)$$.`,
       },
       {
+        id: 'chain',
         title: 'Raio, volume e tempo',
         instruction:
           'Selecione cadeia. O raio muda com o tempo, e o volume muda com o raio. A taxa final precisa atravessar essas duas relações.',
@@ -454,6 +481,7 @@ export const LESSONS: Lesson[] = [
         explanation: String.raw`A regra da cadeia acompanha uma mudança que acontece através de outra variável: $$\frac{dV}{dt}=\frac{dV}{dr}\cdot\frac{dr}{dt}$$.`,
       },
       {
+        id: 'rules-summary',
         title: 'As regras são atalhos',
         instruction: 'Escolha a ideia comum às três regras.',
         widget: 'formulaMatch',
@@ -462,18 +490,19 @@ export const LESSONS: Lesson[] = [
             id: 'b',
             latex: String.raw`\text{Cada regra é uma fórmula sem relação com limites}`,
             feedback:
-              'As regras são consequências da definição da derivada e das propriedades dos limites.',
+              'Relembre como a derivada foi construída a partir da secante: as regras calculam uma taxa que já tem uma definição.',
           },
           {
             id: 'a',
             latex: String.raw`\text{Cada regra é uma forma organizada de calcular uma taxa de mudança}`,
             feedback:
-              'Correto. As regras não substituem a ideia de derivada; elas tornam o cálculo mais eficiente.',
+              'As regras não substituem a ideia de derivada; elas tornam o cálculo mais eficiente.',
           },
         ],
+        retryHint: 'Pense na receita: o preço e a quantidade podem variar. A regra do produto calcula a taxa total a partir dessas contribuições, sem abandonar a ideia de taxa de mudança.',
         validation: { type: 'formulaMatch', correctAnswer: 'a' },
         explanation:
-          'A fórmula geral continua sendo a base. Power rule, product rule e chain rule são atalhos derivados dessa mesma ideia.',
+          'A fórmula geral continua sendo a base. As regras da potência, do produto e da cadeia são atalhos derivados dessa mesma ideia.',
       },
     ],
     summary: {

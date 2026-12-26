@@ -5,6 +5,7 @@ import { LAB_TRACKS } from './lab-tracks';
 import { LabStore } from './lab-store';
 import { LabValidationError } from './lab-validator';
 import { LAB_EXPERIMENT_TYPES } from './lab.types';
+import { LearningSession } from '../progress/learning-session';
 
 /**
  * The front door of Experimentos: the bundled and imported modules, with
@@ -23,6 +24,7 @@ import { LAB_EXPERIMENT_TYPES } from './lab.types';
 })
 export class LabHubComponent {
   readonly store = inject(LabStore);
+  readonly session = inject(LearningSession);
   private readonly router = inject(Router);
 
   readonly tracks = LAB_TRACKS;
@@ -40,6 +42,15 @@ export class LabHubComponent {
 
   readonly experimentTypes = LAB_EXPERIMENT_TYPES;
   readonly importError = signal<string | null>(null);
+
+  started(moduleId: string): boolean {
+    return !!this.lastLesson(moduleId);
+  }
+
+  lastLesson(moduleId: string) {
+    const last = this.session.lastLabLesson(moduleId);
+    return last ? this.store.findLesson(moduleId, last) : undefined;
+  }
 
   async onFileChosen(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;

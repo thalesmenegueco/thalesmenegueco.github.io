@@ -22,6 +22,9 @@
       <a routerLink="/" fragment="calculo">← Todos os módulos de Cálculo</a>
     </nav>
   }
+  @if (!location().home && (location().section === 'calculo' || location().section === 'outros-cursos') && session.storageFailed()) {
+    <p class="site-context" role="status">Não foi possível salvar todo o progresso neste navegador. Parte dele pode ser perdida ao recarregar.</p>
+  }
   <router-outlet />
 </main>
 

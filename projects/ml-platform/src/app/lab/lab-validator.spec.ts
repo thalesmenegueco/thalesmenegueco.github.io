@@ -165,6 +165,22 @@ describe('validateLabModule', () => {
     rejects(quiz({ correct: 0.5 }), '"correct"');
     rejects(quiz({ feedback: '' }), 'feedback');
   });
+
+  it('accepts legacy quizzes and validates each optional feedback field', () => {
+    const withFeedback = (fields: Record<string, unknown>) =>
+      module({ lessons: [lesson({ quiz: { ...lesson().quiz, ...fields } })] });
+    expect(() => validateLabModule(module())).not.toThrow();
+    const quiz = { optionFeedback: ['Pista específica.', null], retryHint: 'Outra pista.' };
+    expect(parseLabModule(JSON.stringify(withFeedback(quiz))).lessons[0].quiz.optionFeedback)
+      .toEqual(quiz.optionFeedback);
+    for (const bad of [null, 'texto', [], [null, null], ['Pista.', 'Incorreto'], [' ', null], ['x'.repeat(20000), null], ['Pista.', null, null], [5, null]]) {
+      rejects(withFeedback({ optionFeedback: bad }), 'optionFeedback');
+    }
+    for (const bad of [null, '', ' ', 1, 'x'.repeat(20000)]) {
+      rejects(withFeedback({ retryHint: bad }), 'retryHint');
+    }
+    expect(() => validateLabModule(withFeedback({ retryHint: 'Pode existir sozinha.' }))).not.toThrow();
+  });
 });
 
 describe('parseLabModule', () => {

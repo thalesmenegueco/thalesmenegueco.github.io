@@ -45,8 +45,14 @@ menu oculto, e todos têm foco visível e área de toque mínima de 44 px.
   recolhível, sem CTAs inativos ou datas de entrega prometidas. Cursos que
   tenham tanto módulos disponíveis quanto planejados aparecem nos dois grupos,
   com as respectivas atividades. O agrupamento é derivado de `STUDY_SUBJECTS`.
-- A contagem agregada e as chaves locais de progresso **não** foram modificadas.
-  A retomada, o estado de leitura e a revisão do agregado são VD-04.
+- VD-04 mantém as chaves locais legadas, mas substitui o agregado por medidas
+  específicas: lições de Cálculo/ML, exercícios, etapas de processo, lições de
+  Experimentos únicas e textos marcados como lidos. Não há medida de domínio geral.
+- A última atividade válida aparece após o microexperimento, antes das formas de
+  aprendizagem, com “Retomar atividade” ou “Revisar atividade” conforme o estado.
+  O catálogo mantém seus links e rotas. A retomada de curso é por módulo; o link para
+  Experimentos leva à lição e ao contexto de trilha se válido; o de Línguas leva ao texto.
+  IDs removidos não produzem links mortos. Ver [contrato](../progress/README.md).
 
 Testes: `site-navigation.spec.ts`, `app.spec.ts`, `app.routes.spec.ts`,
 `studies.component.spec.ts`, gates e testes de rotas dos hubs. Resultados e

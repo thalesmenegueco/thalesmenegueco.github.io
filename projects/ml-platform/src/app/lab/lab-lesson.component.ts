@@ -2,14 +2,19 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   linkedSignal,
+  untracked,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { LabExperimentComponent } from './lab-experiment.component';
 import { LabStore } from './lab-store';
+import { LearningSession } from '../progress/learning-session';
+import { LAB_TRACKS } from './lab-tracks';
+import { quizFeedback } from './lab-quiz';
 
 /**
  * One lesson: question → intro → experiment → formula → bridge → quiz →
@@ -28,6 +33,8 @@ export class LabLessonComponent {
   readonly store = inject(LabStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly session = inject(LearningSession);
+  private readonly query = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
 
   private readonly params = toSignal(
     this.route.paramMap.pipe(
@@ -55,9 +62,17 @@ export class LabLessonComponent {
     source: () => this.lesson(),
     computation: () => null,
   });
+  readonly showRetryHint = linkedSignal({
+    source: () => this.lesson(),
+    computation: () => false,
+  });
 
   readonly answered = computed(() => this.chosen() !== null);
   readonly correct = computed(() => this.chosen() === this.lesson()?.quiz.correct);
+  readonly feedback = computed(() => {
+    const quiz = this.lesson()?.quiz;
+    return quiz ? quizFeedback(quiz, this.chosen()) : '';
+  });
   readonly alreadyDone = computed(() => {
     const module = this.module();
     const lesson = this.lesson();
@@ -65,7 +80,22 @@ export class LabLessonComponent {
   });
   readonly canContinue = computed(() => this.correct() || this.alreadyDone());
 
+  constructor() {
+    effect(() => {
+      const module = this.module();
+      const lesson = this.lesson();
+      const trackId = this.query().get('trilha');
+      if (module && lesson) {
+        const track = LAB_TRACKS.find(t => t.id === trackId && t.moduleIds.includes(module.id));
+        untracked(() => this.session.visit({ kind: 'lab', moduleId: module.id, lessonId: lesson.id, trackId: track?.id }));
+      }
+    });
+  }
+
   choose(option: number): void {
+    const quiz = this.lesson()?.quiz;
+    if (!quiz || !Number.isInteger(option) || option < 0 || option >= quiz.options.length) return;
+    if (option !== this.chosen()) this.showRetryHint.set(false);
     this.chosen.set(option);
   }
 

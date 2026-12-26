@@ -32,10 +32,14 @@ export type Validation =
   | { type: 'ruleSelection'; target: string };
 
 export interface LessonStep {
+  /** Stable within the lesson; do not rename when editing titles or ordering. */
+  id: string;
   title: string;
   instruction: string;
   widget: WidgetType;
   options?: FormulaOption[];
+  /** Optional second hint, offered after an incorrect formula choice. */
+  retryHint?: string;
   validation: Validation;
   /** May contain `$$...$$` inline LaTeX segments. */
   explanation: string;

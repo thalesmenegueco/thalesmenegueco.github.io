@@ -2,6 +2,7 @@ import { BUNDLED_LAB_MODULES } from './lab-catalog';
 import { LAB_TRACKS } from './lab-tracks';
 import { validateLabModule } from './lab-validator';
 import funcoesExemplo from './testing/funcoes-exemplo.json';
+import { quizFeedback } from './lab-quiz';
 
 /**
  * The content gate of Experimentos, in the role `mandarin-content.spec.ts` plays
@@ -45,5 +46,32 @@ describe('lab content', () => {
 
   it('does not let the example collide with a bundled id', () => {
     expect(BUNDLED_LAB_MODULES.some((m) => m.id === funcoesExemplo.id)).toBeFalse();
+  });
+
+  it('provides individual distractor feedback and a second hint for every cycle lesson', () => {
+    const pilot = BUNDLED_LAB_MODULES.find(m => m.id === 'matematica-dos-ciclos')!;
+    for (const { quiz } of pilot.lessons) {
+      expect(quiz.retryHint).toBeTruthy();
+      expect(quizFeedback(quiz, null)).toBe('');
+      expect(quizFeedback(quiz, -1)).toBe('');
+      expect(quizFeedback(quiz, quiz.correct)).toBe('Correto! ' + quiz.feedback);
+      const hints = quiz.options.map((_, i) => i === quiz.correct ? null : quiz.optionFeedback?.[i]);
+      expect(hints.every((hint, i) => i === quiz.correct ? hint === null : !!hint)).toBeTrue();
+      for (const [i, hint] of hints.entries()) {
+        if (i !== quiz.correct) {
+          expect(quizFeedback(quiz, i)).toBe('Ainda não. ' + hint);
+          expect(quizFeedback(quiz, i)).not.toContain(quiz.feedback);
+        }
+      }
+    }
+  });
+
+  it('keeps both feedback paths for the original v1 example', () => {
+    const quiz = validateLabModule(funcoesExemplo).lessons[0].quiz;
+    expect(quizFeedback(quiz, null)).toBe('');
+    expect(quizFeedback(quiz, quiz.correct)).toBe('Correto! ' + quiz.feedback);
+    const wrong = quiz.options.findIndex((_, i) => i !== quiz.correct);
+    expect(quizFeedback(quiz, wrong)).toContain('compare os valores no experimento');
+    expect(quizFeedback(quiz, wrong)).not.toContain(quiz.feedback);
   });
 });

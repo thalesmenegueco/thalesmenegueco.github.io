@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PROGRESS_KEYS, ProgressStore } from '@shared/progress';
+import { LearningSession } from '../../progress/learning-session';
+import type { CoursePosition } from '../../progress/learning-state';
 import { FUNDAMENTOS_TEORIA_01 } from './fundamentos-teoria-01';
 import { FUNDAMENTOS_TEORIA_01_RUNTIME } from './fundamentos-teoria-01.runtime';
 import { LessonPlayerComponent } from '../lesson-player/lesson-player.component';
@@ -32,11 +33,13 @@ import { LessonPlayerComponent } from '../lesson-player/lesson-player.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FundamentosTeoriaComponent {
-  private readonly progress = inject(ProgressStore);
+  private readonly session = inject(LearningSession);
+  private readonly moduleId = 'fundamentos-teoria';
 
   protected readonly lesson = FUNDAMENTOS_TEORIA_01;
   protected readonly runtime = FUNDAMENTOS_TEORIA_01_RUNTIME;
   protected readonly plannedLessonCount = 7;
+  protected readonly position = this.session.position(this.moduleId, this.lesson.lessonId);
 
   private readonly completedIds = signal<string[]>([]);
 
@@ -45,7 +48,12 @@ export class FundamentosTeoriaComponent {
   constructor() {
     // Read once on creation, like the hub does: this page is re-created on every visit, so
     // the numbers are fresh without subscribing to anything.
-    this.completedIds.set(this.progress.load(PROGRESS_KEYS.mlFundamentos));
+    this.completedIds.set(this.session.completed(this.moduleId));
+    this.session.visitCourse(this.moduleId, this.lesson.lessonId, this.position);
+  }
+
+  protected onPosition(position: CoursePosition): void {
+    this.session.visitCourse(this.moduleId, this.lesson.lessonId, position);
   }
 
   protected onFinished(lessonId: string): void {
@@ -54,6 +62,6 @@ export class FundamentosTeoriaComponent {
     }
     const next = [...this.completedIds(), lessonId];
     this.completedIds.set(next);
-    this.progress.save(PROGRESS_KEYS.mlFundamentos, next);
+    this.session.saveCompleted(this.moduleId, next);
   }
 }

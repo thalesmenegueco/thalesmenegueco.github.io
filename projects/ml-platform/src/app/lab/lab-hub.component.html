@@ -57,8 +57,14 @@
             [routerLink]="['/experimentos', module.id, store.nextLesson(module).id]"
             [queryParams]="selectedTrack() ? { trilha: selectedTrack()?.id } : {}"
           >
-            {{ completed === total ? 'Revisar →' : completed === 0 ? 'Começar →' : 'Continuar →' }}
+            {{ completed === total ? 'Revisar →' : completed === 0 && !started(module.id) ? 'Começar →' : 'Continuar →' }}
           </a>
+          @if (lastLesson(module.id); as last) {
+            @if (completed < total && last.id !== store.nextLesson(module).id && !store.isDone(module.id, last.id)) {
+              <a class="link" [routerLink]="['/experimentos', module.id, last.id]"
+                [queryParams]="selectedTrack() ? { trilha: selectedTrack()?.id } : {}">Retomar última lição</a>
+            }
+          }
           @if (!store.isBundled(module.id)) {
             <button type="button" class="link" (click)="remove(module.id, module.title)">
               Remover

@@ -31,4 +31,37 @@ a matriz de aceite ainda pendente.
 O menu persistente e o link contextual “Todos os módulos de Cálculo” no shell
 retornam para `/#calculo`, em vez de exigir voltar ao topo da home. As rotas
 canônicas e seus aliases identificam a mesma área por metadados. Os três módulos,
-seus estados internos e seu progresso permanecem inalterados.
+seus estados internos e seu progresso permaneceram inalterados nessa entrega.
+
+## Continuidade (VD-04, 2026-12-21)
+
+A última atividade de cada módulo e as etapas verificadas da lição teórica são
+salvas por ID estável em `LearningSession` (ver [contrato](../progress/README.md)).
+Cada etapa teórica tem um novo ID editorial, independente do título e da ordem.
+Só etapas cuja validação foi satisfeita podem permitir retomar adiante; uma
+posição inconsistente recua para a primeira checagem faltante. O exercício
+aplicado e a etapa do processo retomam pelo ID; respostas, dicas e sliders
+voltam a seus defaults. Sem posição válida, abre o primeiro item pendente ou
+o primeiro para revisão. As listas de conclusão legadas são lidas nas mesmas
+chaves, com deduplicação e filtragem de IDs obsoletos. Reiniciar progresso apaga
+a lista de conclusão e as posições daquele módulo, sem limpar os outros.
+
+
+## Feedback e vocabulário (VD-02, 2026-12-21)
+
+- Os oito modelos de visualização usam títulos de conceitos em português;
+  as regras de derivação e o índice leve de retomada usam o mesmo título da lição.
+  Os nomes técnicos continuam nos contratos e no código.
+- Nas sete questões de escolha, cada seleção mostra imediatamente o texto de
+  `FormulaOption.feedback` com indicação explícita de acerto ou erro. A explicação
+  formal da etapa aparece após acertar, não antes da resposta. `LessonStep.retryHint`
+  é uma segunda pista opcional depois do erro; novas escolhas e etapas limpam seu estado.
+- As alternativas são botões de seleção com `aria-pressed`, sem controles interativos
+  aninhados; o retorno da resposta e da pista usa regiões vivas. O botão Continuar/Concluir
+  ainda efetiva a checagem, e selecionar a resposta não conclui a lição.
+- Nas tarefas de faixa, o retorno indica a variável e o intervalo esperado; no Cálculo
+  aplicado, uma resposta numérica incorreta abre a dica específica do exercício e o
+  acerto mantém a solução comentada. Editar a resposta limpa o feedback anterior.
+- Sem mudança de IDs, critérios de verificação, posição de retomada ou conclusão.
+  O processo guiado continua com seu fluxo próprio; mudanças de critérios pedagógicos
+  e questões de transferência são VD-06.

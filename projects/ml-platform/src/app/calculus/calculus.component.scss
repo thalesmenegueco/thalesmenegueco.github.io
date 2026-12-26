@@ -318,6 +318,10 @@ button {
   display: block;
 }
 
+.extra-hint {
+  margin-top: 10px;
+}
+
 .feedback.success {
   border: 1px solid rgba(143, 174, 155, 0.45);
   color: var(--color-study-sage);

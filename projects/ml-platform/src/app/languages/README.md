@@ -10,7 +10,7 @@ são os specs, não `validate:manifests`.
 O hub (`studies/`) lista `StudySubject`s, e o contrato deles vem de `@shared/learning`: um
 `ModuleKind` que é o vocabulário das exatas (`teoria`, `aplicada`, `processo`) e chaves de progresso
 em `@shared/progress`. Um texto de leitura não é nenhuma dessas coisas — não tem widget, não tem
-critério de conclusão, não tem progresso em `localStorage` hoje.
+critério de conclusão. Em 2026-11-09 não havia progresso em `localStorage`; VD-04 acrescenta uma marcação de leitura própria, sem tratar leitura como conclusão de curso.
 
 Três saídas estavam na mesa:
 
@@ -41,7 +41,7 @@ retorna para `/#linguas`, e o leitor continua retornando para a lista de textos.
 O card da home lê `LanguageTrack.readingCount` no catálogo leve (22 textos).
 Alterações na coleção exigem atualizar esse campo; `mandarin-content.spec.ts`
 verifica a igualdade com `MANDARIN_TEXTS.length`. Nenhum texto ou dicionário entra
-no bundle inicial por causa da contagem. Retomada de filtros e apoios continua VD-04.
+no bundle inicial por causa da contagem. A VD-04 acrescenta a continuidade descrita abaixo.
 
 ## O modelo de conteúdo: dicionário + parágrafos segmentados
 
@@ -113,9 +113,10 @@ dicionário (`id ?? zh`) é única por construção. Quem adicionar um `id` novo
 
 ## A experiência de leitura
 
-Os quatro controles são estado local da página, não da rota — todos descrevem **como** o texto é
-lido, não **qual** texto está aberto. Eles resetam ao trocar de leitura, de propósito: pinyin
-ligado, simplificado e sem espaço é o ponto de partida que um iniciante quer em todo texto novo.
+Os quatro controles são preferências locais, não estado da rota — todos descrevem **como** o texto é
+lido, não **qual** texto está aberto. Desde VD-04 sobrevivem à troca de leitura e à recarga:
+pinyin ligado, simplificado, sem espaço e sem tradução são os defaults, recuperáveis pelo
+botão “Restaurar apoios”. Alterar um controle não altera os outros.
 
 | Controle | O que faz | Onde mora |
 | :--- | :--- | :--- |
@@ -150,8 +151,8 @@ papel quente; ninguém precisa de um tema global para isso.
 | Chrome ao redor | `<html>` recebe `lang-theme-light` enquanto **alguma** página da seção está montada (contador de páginas no serviço), para body, nav, footer e as margens do body acompanharem; a regra mora em `src/styles.scss` |
 
 Os controles de leitura (pinyin, 简/繁, espaço, tradução) e o tema são estados independentes: trocar
-o tema não mexe no texto, e trocar de texto não devolve o tema ao padrão — só os controles de
-leitura resetam, porque o padrão deles é o ponto de partida de aprendizagem.
+o tema não mexe no texto, e trocar de texto não devolve o tema nem os apoios ao padrão.
+Ambos permanecem independentes e podem ser revertidos.
 
 Deep link não pisca: um script inline em `src/index.html` aplica a classe `lang-theme-light`
 **antes** do bootstrap do Angular, lendo a mesma chave e os mesmos defaults do serviço — é uma
@@ -365,11 +366,23 @@ O spec aponta a linha que falhou (chave desconhecida, parágrafo longo, traduç�
 do dicionário sem uso). O leitor e o hub não precisam de código novo: o card e a rota aparecem
 sozinhos porque ambos leem `MANDARIN_TEXTS`.
 
+## Continuidade e leitura (VD-04, 2026-12-21)
+
+`MandarinProgress` usa a chave `visualab-mandarin-progress-v1`, própria da seção:
+filtros HSK/foco, quatro apoios, IDs visitados e IDs marcados como lidos. Os filtros voltam
+ao regressar do leitor, inclusive por histórico, ou recarregar. A última escolha do
+usuário é compartilhada entre as entradas do hub, não um histórico independente por URL.
+O cartão distingue Iniciado de Lido · revisar. Abrir um texto nunca marca como lido;
+“Marcar como lido”/“Desmarcar” é uma ação voluntária e reversível, não uma avaliação
+de compreensão. O retorno volta à lista com seus filtros. A home retoma pelo ID válido
+da leitura; IDs removidos e valores inválidos são ignorados, com defaults para os apoios.
+O dicionário, parágrafos e imagens continuam lazy. Regenerar o índice leve após
+alterar IDs/títulos; ver [contrato](../progress/README.md).
+
 ## O que ainda não existe
 
-- **Progresso por texto.** `@shared/progress` guarda lições concluídas; "li este texto" não é a
-  mesma coisa. Quando existir, é decisão própria (lido? vocabulário revisado?), não uma chave
-  reaproveitada.
+- **Avaliação de compreensão e revisão de vocabulário.** Marcar um texto como lido não
+  demonstra compreensão; não há score nem domínio inferido.
 - **Um segundo idioma.** A rota já é `/linguas/:trackId/:textId` e `LANGUAGE_TRACKS` é a lista —
   adicionar outro idioma é um leitor novo (o de mandarim não é genérico) e mais um card.
 - **Áudio, busca, vocabulário salvo.** Fora do escopo desta primeira entrega.

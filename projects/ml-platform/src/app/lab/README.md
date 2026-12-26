@@ -47,6 +47,20 @@ mesma regra existe em forma de tipos em [`lab.types.ts`](lab.types.ts), e
 [`lab-validator.ts`](lab-validator.ts) é quem a aplica em tempo de execução. Se a spec e o validador
 divergirem, o validador é o que a página aceita, e a spec está velha.
 
+### Feedback e pistas (VD-02)
+
+O quiz informa imediatamente o resultado da alternativa selecionada, com uma região viva
+para anúncio por tecnologias assistivas. O módulo-piloto **A matemática dos ciclos** (seis
+lições) usa a extensão opcional v1 `quiz.optionFeedback` para pistas por distrator e
+`quiz.retryHint` para uma segunda pista voluntária. `quiz.feedback` explica o acerto.
+Sem as extensões, o quiz v1 continua aceito e recebe a orientação geral ao errar.
+`lab-quiz.ts` distingue ausência de resposta, erro e acerto; o validador confere textos
+e alinhamento de índices. Pistas e escolhas são reiniciadas ao trocar de lição.
+Não há penalidade, mudança de gabaritos, alteração das chaves nem conclusão automática
+ao selecionar uma alternativa. O critério anterior, inclusive para revisão, permanece.
+As demais lições não foram reautoradas nesta entrega; o novo formato está disponível
+para adoção após aceite do piloto (ver [especificação](MODULE_SPEC.md)).
+
 ## Como criar um módulo
 
 1. **Gerar.** Abra um chat novo, anexe `MODULE_SPEC.md` e use o texto de [`PROMPT.md`](PROMPT.md),
@@ -110,7 +124,7 @@ Trilhas iniciais:
   erro permanecem no painel. O contrato e a validação não mudaram (VD-03).
 - O card mostra “Começar” quando não há lição concluída, “Continuar” quando há
   pendências e “Revisar” quando todas estão concluídas; o último abre a primeira
-  lição como antes. Não houve mudança de progresso ou retomada (VD-04).
+  lição como antes. A VD-03 não mudou o progresso; a continuidade foi acrescentada na VD-04.
 - `/experimentos?trilha=<id>` filtra os módulos pelo ID da trilha. O hub oferece links para
   alternar entre as trilhas e para **Todos os módulos**.
 - `/experimentos` sem filtro (ou com um ID de trilha desconhecido) mostra todos os módulos uma
@@ -137,6 +151,7 @@ trilha, e cobertura de todos os módulos incluídos. A associação entre trilha
 | `lab-validator.ts` | `validateLabModule` e `parseLabModule`: o único lugar que decide se um módulo entra. Usado na importação, no carregamento do store e no gate |
 | `lab-math.ts` | a aritmética dos experimentos, pura e sem DOM: H(p), autoinformação, polinômio, RLE, intervalo da busca binária, círculo, ondas e mapa logístico |
 | `lab-store.ts` | `LabStore`: módulos importados e progresso, persistidos em `visualab-lab-v1`; `LAB_STORAGE_KEY` |
+| `lab-storage.ts`, `lab-summary.ts` | leitura e validação v1 compartilhadas, resumo leve sem os JSON incluídos |
 | `lab-tracks.ts` | metadados das trilhas para a home e os filtros do hub; sem carregar JSON |
 | `lab-catalog.ts` | `BUNDLED_LAB_MODULES`, a lista dos módulos que vêm com o site |
 | `modules/natureza.json` | o módulo inicial: 6 lições sobre informação, bit, surpresa, entropia, redundância e log |
@@ -169,16 +184,24 @@ trilha, e cobertura de todos os módulos incluídos. A associação entre trilha
 - A chave é **`visualab-lab-v1`** em `localStorage`. Ela não reutiliza a do protótipo avulso
   (`information-lab-v1`), para que os dois nunca se sobrescrevam.
 - O que é salvo: **só os módulos importados** e o **mapa de lições concluídas** (chave
-  `módulo/lição`). Não há mais nada.
+  `módulo/lição`). O formato desta chave não mudou. Posições de retomada são gravadas separadamente.
 - **Módulos incluídos nunca persistem.** Eles vêm de `BUNDLED_LAB_MODULES` a cada carregamento, então
   uma correção no JSON do repositório chega sem migração.
 - Ao carregar, **cada módulo armazenado é validado de novo** com `validateLabModule`. Um módulo
   corrompido ou editado à mão é descartado em silêncio, sem derrubar a página. Um módulo importado
   com o ID de um incluído também é descartado.
 - Progresso que não seja `true` é ignorado no carregamento.
-- Remover um módulo importado apaga o módulo **e** o progresso dele. Remover um incluído não faz nada.
+- Remover um módulo importado apaga o módulo, o progresso dele e sua referência de retomada.
+  Remover um incluído não faz nada.
+- VD-04: a visita à lição registra o módulo, a lição e a trilha válida em `LearningSession`
+  (ver [contrato](../progress/README.md)); o hub mantém a primeira pendente como ação principal
+  e oferece a última lição não concluída quando diferente. Módulos concluídos oferecem revisão.
+  `lab-storage.ts` valida o formato legado também para o resumo leve; `LabSummary` conta
+  somente IDs de lições válidas, incluindo módulos importados, uma vez por módulo/lição, nunca
+  por trilha. Não importa os JSON de módulos incluídos para a home.
 - Se a escrita falhar (armazenamento cheio ou bloqueado), a página `/experimentos` mostra um aviso de
-  que o progresso não está sendo salvo neste navegador.
+  que o progresso não está sendo salvo neste navegador. O resumo em memória ainda é utilizável
+  durante a sessão; ao recarregar o que não foi escrito pode ser perdido.
 
 ## Segurança
 

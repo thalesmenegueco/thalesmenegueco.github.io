@@ -57,15 +57,21 @@
             {{ option }}
           </button>
         }
-        <p class="feedback" aria-live="polite">
-          @if (answered()) {
-            {{
-              correct()
-                ? 'Correto! ' + les.quiz.feedback
-                : 'Ainda não. Volte ao experimento e tente novamente.'
-            }}
-          }
+        <p class="feedback" role="status" aria-live="polite" aria-atomic="true"
+          [class.feedback--retry]="answered() && !correct()">
+          {{ feedback() }}
         </p>
+        @if (answered() && !correct() && les.quiz.retryHint) {
+          <button type="button" class="btn extra-hint" [attr.aria-expanded]="showRetryHint()"
+            (click)="showRetryHint.set(!showRetryHint())">
+            {{ showRetryHint() ? 'Ocultar outra pista' : 'Ver outra pista' }}
+          </button>
+        }
+        <div role="status" aria-live="polite">
+          @if (answered() && !correct() && showRetryHint() && les.quiz.retryHint) {
+            <p class="extra-hint-text">{{ les.quiz.retryHint }}</p>
+          }
+        </div>
       </section>
 
       <h2>04 / Próxima conexão</h2>

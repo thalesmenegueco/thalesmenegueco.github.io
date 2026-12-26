@@ -166,8 +166,17 @@ select {
   background: rgba(255, 163, 0, 0.08);
 }
 
-.formula-option input {
-  accent-color: var(--color-accent-warm);
+.choice-indicator {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.formula-option.selected .choice-indicator {
+  border: 5px solid var(--color-accent-warm);
 }
 
 .explanation {

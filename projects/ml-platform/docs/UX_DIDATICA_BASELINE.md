@@ -2,6 +2,10 @@
 
 **Data:** 2026-12-20 · **Itens:** VD-00 e VD-01 do [plano](UX_DIDATICA_ROADMAP.md).
 
+A [execução da VD-00 em 2026-12-26](#execução-da-vd-00-em-2026-12-26) registra o
+comportamento observado em navegador na árvore de trabalho atual. As matrizes anteriores
+preservam o estado de verificação de cada entrega.
+
 A referência anterior às correções é a árvore de trabalho recebida, incluindo a animação da
 home e seus specs, já modificados antes desta entrega. O código da animação não foi
 alterado aqui. A inspeção foi estática, complementada por testes puros e builds executados
@@ -103,10 +107,10 @@ O progresso antigo foi preservado, incluindo o ID de quem já concluiu o exercí
 Corrigir gabaritos não invalida conquistas retroativamente. Observação, seleção correta
 e conclusão continuam a ser evidências distintas, não provas de domínio.
 
-**Pendência de aceite:** executar B01–B12 em navegador, registrar capturas/defeitos reais
-e executar Karma/build normal em ambiente com recursos necessários. VD-00 e VD-01
-permanecem abertos até conferência dos critérios; as restrições do ambiente não são
-defeitos do aplicativo.
+**Pendência registrada em 2026-12-20:** executar B01–B12 em navegador, registrar capturas/defeitos reais
+e executar Karma/build normal em ambiente com recursos necessários. Os dois itens
+ficaram abertos naquela data. Ver a [execução da VD-00 em 2026-12-26](#execução-da-vd-00-em-2026-12-26)
+para o resultado posterior.
 
 ## Entrega VD-03 — navegação e hierarquia
 
@@ -136,3 +140,211 @@ menu e catálogo está documentado em [studies/README.md](../src/app/studies/REA
 Não foram criadas novas rotas de curso, chaves de armazenamento ou mudanças no
 microexperimento. VD-03 está implementado, mas o aceite visual/interativo permanece
 aberto. A etapa VD-04 permanece pendente.
+
+## Entrega VD-04 — continuidade local
+
+**Data:** 2026-12-21. O commit anterior `292382a` já contém VD0–VD3; árvore
+inicial limpa. O contrato de armazenamento está em
+[progress/README.md](../src/app/progress/README.md). Não há alteração das chaves
+existentes nem migração destrutiva. O índice leve contém somente IDs/títulos e
+tem script de regeneração e teste de paridade. Os tipos de conclusão permanecem
+distintos; leitura marcada voluntariamente não equivale a uma prova de compreensão.
+
+| Verificação | Após VD-03 | Após VD-04 |
+| --- | --- | --- |
+| Specs puros | 93 aprovados | 101 aprovados (+8 de índice, estado e storage), 0 falhas |
+| Smoke isolado dos serviços Angular via DI e armazenamento simulado (Node) | — | Legado, recarga, marcação de leitura, importação, deduplicação, remoção e falha de escrita aprovados |
+| Gate de manifests | 12, 0 erros, 2 avisos, 1 nota | Mesmo resultado |
+| TypeScript specs | Compilação OK | `tsc --noEmit -p projects/ml-platform/tsconfig.spec.json` OK |
+| Build de produção | Offline: 339,17 kB iniciais | Normal: 369,97 kB iniciais (102,33 kB transferência estimada), abaixo de 500 kB; mesmos três avisos de estilos de Cálculo |
+| Lazy-loading | IDs de leitura/experimento ausentes dos chunks iniciais | IDs e títulos agora são metadados iniciais por design; amostras de cenário de Cálculo, narrativa de ML, introdução do lab e parágrafo de mandarim apareceram somente em chunks lazy |
+| Karma/Chrome | Bundle compilado, porta bloqueada | Bundle compilado, servidor iniciou em localhost:9876. Chrome não abriu por `socket() failed: Operation not permitted` e configuração somente leitura. Specs DOM não executados |
+| Navegador real | Pendente | Pendente |
+
+**Casos adicionais para o aceite manual** (usar navegador com armazenamento
+limpo, legado e dados inválidos; repetir B06, B09–B10 e B13–B17):
+
+| ID | Ação | Resultado esperado | Desktop | Celular |
+| --- | --- | --- | --- | --- |
+| B18 | Estudar Cálculo I até etapa 2, fechar/voltar/recarregar; trocar lição e voltar | ID da etapa anterior restaurado, sem marcar visita como conclusão; as checagens anteriores persistem e a etapa atual requer ação | Não verificado | Não verificado |
+| B19 | Abrir exercícios e processo em itens diferentes; redefinir um módulo | Posições independentes, contagem válida, reset local ao módulo; primeira pendente quando não há posição | Não verificado | Não verificado |
+| B20 | ML: satisfazer passo 1, abrir passo 2 e recarregar; saltar até último sem satisfazer todos | Posição e checagens verificadas restauradas; saltar não permite conclusão; lição pode ser revisada | Não verificado | Não verificado |
+| B21 | Visitar uma lição de trilha sobreposta; voltar à home; concluir/importar/remover módulo v1 | Retorno preserva trilha válida e lição; primeira pendente continua acessível; contagem por ID único (inclusive importados); remoção elimina bookmark e progresso | Não verificado | Não verificado |
+| B22 | Selecionar nível/foco, abrir texto, alternar quatro apoios, voltar pelo link e histórico; recarregar | Filtros e apoios preservados; restaurar apoios devolve defaults; visita não marca lido; marcar/desmarcar atualiza o hub e a home | Não verificado | Não verificado |
+| B23 | Inserir chaves legadas, duplicatas, IDs removidos, JSON inválido; bloquear escrita | Legado válido continua; contagem sem duplicatas; referência removida não rende link; app funciona com aviso e estado em memória | Não verificado | Não verificado |
+| B24 | Visitar/concluir atividades de tipos distintos e retornar à home em viewport estreito | CTA contextual sem sobrepor microexperimento; medidas por tipo, sem agregado enganoso; foco e navegação funcionam | Não verificado | Não verificado |
+
+O smoke isolado executou serviços reais com um mapa em memória em vez do DOM,
+com reinicialização do injetor. Não substitui interação/recarga em Chrome.
+Sem commit da VD-04 nesta entrega. O próximo item funcional é VD-02.
+
+## Entrega VD-02 — feedback e vocabulário
+
+**Data:** 2026-12-21. O usuário confirmou ter validado as últimas mudanças e autorizou
+VD-02; essa confirmação não especificou todos os casos da matriz, portanto os resultados
+não executados anteriormente continuam marcados como tais. As alterações da VD-04 ainda
+estavam na árvore de trabalho, sem commit, e foram preservadas.
+
+**Decisões:** usar as explicações por alternativa já previstas no contrato interno de
+Cálculo, com retorno imediato, segunda pista voluntária e revelação da formalização
+após o acerto. Os oito tipos de visualização receberam títulos em português; as regras
+de derivação foram traduzidas e o índice de retomada foi regenerado. Nos exercícios
+numéricos, o erro abre a dica existente. O piloto de feedback dos Experimentos é
+*A matemática dos ciclos* (seis lições), também previsto para VD-05. A extensão opcional
+v1 `optionFeedback` + `retryHint` não altera gabaritos, IDs, rotas, chaves ou critérios de
+conclusão. Nenhuma previsão, métrica de domínio ou pontuação foi adicionada nesta etapa.
+Os outros módulos v1 mantêm o fallback de feedback, sem reautoria em massa.
+Ver [Cálculo](../src/app/calculus/README.md) e [contrato do lab](../src/app/lab/MODULE_SPEC.md).
+
+| Verificação | Após VD-04 | Após VD-02 |
+| --- | --- | --- |
+| Specs puros | 101 aprovados | 105 aprovados, 0 falhas (+4: feedback de Cálculo, contrato opcional, conteúdo do piloto e fallback v1) |
+| Smoke isolado de serviços via DI | Legado, importação e recarga aprovados | Repetido; importação de v1 legado e estendido, persistência de pistas, rejeição de pistas inválidas sem importar e progresso preservado |
+| Gate de manifests | 12, 0 erros, 2 avisos, 1 nota | Mesmo resultado |
+| TypeScript specs | OK | OK |
+| Build normal | 369,97 kB iniciais | Bloqueado por DNS de fonts.googleapis.com |
+| Build otimizado offline | — | Aprovado: 360,22 kB iniciais (101,28 kB transferência estimada), abaixo de 500 kB. Mesmos três avisos de orçamento de estilos: teoria 8,96 kB, aplicada 7,75 kB, processo 8,44 kB |
+| Karma/Chrome | Compilado; Chrome bloqueado | Bundle compilado; servidor não iniciou por `listen EPERM` na porta 9876. Specs DOM não executados |
+| Leitor de tela, desktop/celular | Pendente | Regiões vivas e estado de seleção implementados; anúncio real e inspeção visual pendentes |
+
+O build offline alterou apenas `optimization.fonts: false` numa cópia temporária.
+A configuração do repositório ficou intacta. Os resultados automatizados não são uma
+avaliação de eficácia didática nem teste de leitura assistiva. Sem commit nesta entrega.
+
+**Casos de aceite específicos VD-02** (repetir também B02, B04, B08, B16, B18 e B21):
+
+| ID | Ação | Resultado esperado | Desktop | Celular |
+| --- | --- | --- | --- | --- |
+| B25 | Cálculo I, O que é um limite?: avançar até a escolha, continuar sem resposta, errar, abrir outra pista, acertar | Mensagem de escolha ausente; pista sobre tempo e posição; pista adicional voluntária; explicação formal só após acerto; conclusão só ao clicar em Concluir | Não verificado | Não verificado |
+| B26 | Cálculo I: revisar os títulos das sete lições, alterar faixas e trocar de etapa/retomar | Títulos em português, intervalo e variável no erro; sem feedback ou pista vazados de uma etapa a outra; IDs/progresso preservados | Não verificado | Não verificado |
+| B27 | Cálculo aplicado, capacitor: errar número, editar e acertar | Dica específica aparece ao errar, feedback anterior some ao editar; acerto mostra solução; não apaga conclusão prévia | Não verificado | Não verificado |
+| B28 | `/experimentos/matematica-dos-ciclos/frequencia-e-periodo`: selecionar 2 s, ver outra pista, selecionar 4 s e depois 0,5 s | Pistas distintas sobre unidades e janela do gráfico; pista adicional recolhida ao trocar; acerto explicado; conclusão só ao continuar | Não verificado | Não verificado |
+| B29 | Importar módulo v1 original e outro com pistas opcionais; recarregar; testar campo inválido; revisar lição concluída | Ambos válidos e persistidos; campo inválido rejeitado; fallback no legado; revisão continua livre, mesmo após erro | Não verificado | Não verificado |
+| B30 | Usar Tab/Enter/espaço e leitor de tela nas alternativas e no botão de pista; testar largura de 320/390 px | Estado de escolha anunciado sem controles aninhados; feedback e pista anunciados sem mover foco; texto legível sem corte; possibilidade de novas tentativas | Não verificado | Não verificado |
+
+O próximo item funcional, depois do aceite do piloto de feedback, é VD-05.
+
+## Execução da VD-00 em 2026-12-26
+
+A referência atual é a árvore de trabalho sobre `292382a`, com VD-04 e VD-02
+já presentes. A auditoria abriu o build de produção em um servidor local com fallback
+para as rotas do Angular e usou um perfil temporário do Chrome Headless 159 no Linux.
+Foram usadas as dimensões do roteiro: desktop 1440 × 900, celular emulado 390 × 844
+e checagens de largura nas dez telas capturadas também em 320 × 568 e 834 × 1112.
+As ações usaram mouse, teclado e toques emulados. O roteiro automatizado aplicou
+valores exatos aos campos e sliders por eventos de entrada. A análise visual
+usou as capturas abaixo. Dispositivos físicos, leitores de tela, zoom de navegador
+no desktop e testes com alunos ficam sem verificação nesta execução.
+
+### Inventário da versão auditada
+
+As rotas e os totais do inventário inicial seguem como referência. Na interface,
+o Chrome exibiu 7 lições de Cálculo, 6 exercícios, 8 etapas de processo, 7 módulos
+experimentais em 4 trilhas, 22 textos e 1 de 7 lições disponíveis no módulo teórico
+de Fundamentos. O catálogo e o gate continuam registrando 40 lições experimentais,
+26 tipos de experimento e 12 contratos de ML. Os quatro aliases dos cursos disponíveis
+foram exercitados em B11.
+
+Além das chaves do inventário histórico, a versão auditada usa
+`visualab-learning-position-v1` para a última atividade e posições de retomada e
+`visualab-mandarin-progress-v1` para filtros, apoios e progresso de leitura.
+O [contrato de progresso](../src/app/progress/README.md) lista as oito chaves e
+seus formatos. Foram observadas gravações e recargas reais nos fluxos abaixo.
+
+### Verificações automatizadas da versão auditada
+
+| Verificação | Resultado |
+| --- | --- |
+| Gate de manifests | 12 manifests, 0 erros, 2 avisos e 1 nota |
+| TypeScript dos specs | `tsc --noEmit -p projects/ml-platform/tsconfig.spec.json` aprovado |
+| Karma + Chrome Headless 159 | 303 executados, 0 falhas, 1 ignorado via `xit` (exemplo qualitativo sem `expectedValues`). O runner emitiu avisos `NG0956` e 404 de fontes KaTeX sob `/base/media/`. |
+| Build de produção normal | Bloqueado pelo DNS de `fonts.googleapis.com` |
+| Build de produção usado na auditoria | 360,22 kB iniciais, 101,28 kB de transferência estimada e os mesmos três avisos de estilos de Cálculo. A cópia temporária usou `optimization.fonts: false`. |
+
+Para verificar o CSS completo sem rede externa, o Chrome recebeu uma resposta CSS
+vazia interceptada para `fonts.googleapis.com` e usou os fallbacks tipográficos.
+A primeira execução, com falha de resolução do host, revelou o achado VD-00.3.
+
+Karma rodou com uma configuração temporária restrita a `127.0.0.1`, com os
+plugins Jasmine e Chrome e o reporter `dots`. O cenário de navegação também foi
+servido por loopback. Para repetir manualmente, iniciar `npx ng serve ml-platform`
+na raiz do monorepo, abrir um perfil novo e seguir as ações de B01–B12 na
+[matriz original](#matriz-de-verificação-manual-vd-00). Fazer o cenário de
+armazenamento em um perfil descartável. As operações de QA usam IDs de conteúdo
+do repositório e um módulo de exemplo sem dados pessoais.
+
+### Capturas
+
+| Tela | Desktop 1440 × 900 | Celular emulado 390 × 844 |
+| --- | --- | --- |
+| Home e onda | [Desktop](vd-00/01-home-desktop.webp) | [Celular](vd-00/01-home-celular.webp) |
+| Cálculo · teoria | [Desktop](vd-00/02-teoria-desktop.webp) | [Celular](vd-00/02-teoria-celular.webp) |
+| Cálculo · aplicada | [Desktop](vd-00/03-aplicada-desktop.webp) | [Celular](vd-00/03-aplicada-celular.webp) |
+| Cálculo · processo | [Desktop](vd-00/04-processo-desktop.webp) | [Celular](vd-00/04-processo-celular.webp) |
+| Experimentos · catálogo | [Desktop](vd-00/05-experimentos-desktop.webp) | [Celular](vd-00/05-experimentos-celular.webp) |
+| Experimentos · autoinformação | [Desktop](vd-00/06-informacao-desktop.webp) | [Celular](vd-00/06-informacao-celular.webp) |
+| Experimentos · frequência e período | [Desktop](vd-00/07-ciclos-desktop.webp) | [Celular](vd-00/07-ciclos-celular.webp) |
+| Línguas · catálogo | [Desktop](vd-00/08-linguas-desktop.webp) | [Celular](vd-00/08-linguas-celular.webp) |
+| Línguas · leitor com os apoios alternados | [Desktop](vd-00/09-leitor-desktop.webp) | [Celular](vd-00/09-leitor-celular.webp) |
+| Fundamentos · vetores | [Desktop](vd-00/10-ml-desktop.webp) | [Celular](vd-00/10-ml-celular.webp) |
+
+A home também foi capturada em [320 × 568](vd-00/01-home-estreito.webp) e
+[834 × 1112](vd-00/01-home-tablet.webp). As dez telas não apresentaram rolagem
+horizontal global em 1440, 834 ou 390 px. Em 320 px, **Cálculo aplicado** mediu
+`scrollWidth = 333` px (VD-00.4). O [catálogo de Línguas](vd-00/layout-linguas-estreito.webp)
+mediu 321 px, com 1 px de desvio no documento. As outras oito telas ficaram
+dentro da largura disponível.
+
+### Matriz observada
+
+| ID | Desktop | Celular emulado | Resultado e limites |
+| --- | --- | --- | --- |
+| B01 · Home | Executado | Executado | Quatro seções na ordem do plano, com 3 cartões de Cálculo, 4 trilhas, entrada de Mandarim e 1 módulo de ML disponível. Pausar e retomar funcionaram. O ponto da onda respondeu a Home/seta no desktop e a arrasto por toque no celular. |
+| B02 · Limite | Executado | Executado | Etapa de observação avançou livremente. A etapa seguinte recusou 0,80 s e aceitou 0,20 s. A fórmula errada exibiu pista, a correta permitiu concluir e o progresso sobreviveu à recarga. |
+| B03 · Derivada | Executado | Executado | A interface mostrou 4 m/s em 2 s. Na etapa de movimento positivo, 0 s ficou bloqueado e 1 s avançou. |
+| B04 · Capacitor | Executado | Executado | 1,8394 exibiu erro e dica. Campo vazio exibiu erro sem interromper o fluxo. 0,9197 mostrou a solução e o progresso permaneceu em 1/6 após recarga. A checagem adicional a 320 px concluiu o exercício apesar do corte lateral dos cartões (VD-00.4). |
+| B05 · Processo | Executado | Executado | Limite, tangente e resultado exibiram 7,585 V e 1,4715 V/s nos pontos conferidos. A marcação voluntária permaneceu em 1/8 e a etapa final foi restaurada. |
+| B06 · Trilhas e importação | Executado | Executado | A arquitetura da linguagem manteve a trilha no retorno e mostrou 1 lição concluída na trilha sobreposta. Um JSON v1 válido, criado a partir da primeira lição do módulo `natureza` com ID novo, abriu a lição e permaneceu no catálogo após recarga. O seletor nativo de arquivos foi preenchido pela automação. |
+| B07 · Autoinformação | Com ressalva | Com ressalva | Exibiu 6,644 bits a 1%; a curva iniciou depois de p = 0. Quiz bloqueou a conclusão após erro e guardou o acerto. Em 100%, exibiu `-0,000 bits` (ver achados). |
+| B08 · Frequência | Executado | Executado | O gráfico mudou. Em 1 Hz o período foi 1 s e em 2 Hz foi 0,5 s. O erro exibiu a pista sobre unidades e o acerto permitiu concluir. |
+| B09 · Mandarim | Com ressalva | Com ressalva | HSK 1 e foco Histórias filtraram o catálogo; a glosa abriu por clique/toque. Os quatro apoios alternaram e os filtros persistiram no retorno. A escolha de tema persistiu e a paleta clareou com a folha principal ativa. Com falha do host de fontes, a preferência foi salva e a paleta permaneceu escura (ver VD-00.3). O contraste não foi medido. |
+| B10 · Vetores | Executado | Executado | O player exigiu o alvo (2, 3) e λ negativo. Bloqueou a fórmula errada e concluiu com a correta. O selo sobreviveu à recarga. A oferta de 1/7 estava visível. |
+| B11 · Rotas | Executado | Executado | Quatro aliases válidos, estados de ausência no lab/leitor, rota genérica desconhecida voltou à home e o histórico voltou do leitor ao hub. |
+| B12 · Armazenamento e acesso | Com bloqueio de acessibilidade | Com bloqueio de acessibilidade | Progresso legado deduplicado, JSON inválido tratado, navegação e preferências operaram em memória com armazenamento bloqueado e houve aviso de falha no salvamento. Tab/Enter acionaram Cálculo no desktop. Testado aumento do viewport visual móvel para 2×. Sliders essenciais sem nome acessível em Cálculo e ML (ver achados). |
+
+### Achados reproduzíveis
+
+- **VD-00.1 · P0 · Controles essenciais sem nome acessível.** Abrir
+  `/calculo/teoria` na primeira lição, `/calculo/processo` na etapa **Encontre o
+  limite** e `/fundamentos/teoria` na lição de vetores. No painel *Acessibilidade*
+  do Chrome, inspecionar os `input[type=range]` das simulações. O Chrome mostrou
+  papel `slider` e nome vazio para a diferença de tempo, para a distância até o
+  alvo no processo e para todos os cinco controles de vetores. Em ML, por exemplo,
+  c₁ e c₂ começam em 0 e têm papel, nome e valor iguais na árvore, o que impede
+  distinguir os controles necessários para atingir o alvo pelo nome anunciado.
+  A captura mostra os rótulos visuais de c₁ e c₂.
+  [Desktop](vd-00/vd00-achado-ml-desktop.webp) · [Celular](vd-00/vd00-achado-ml-celular.webp)
+- **VD-00.2 · P2 · Zero exibido com sinal negativo.** Abrir
+  `/experimentos/natureza/informacao`, focar o controle de probabilidade e
+  levá-lo a 100% com End. O indicador mostra `-0,000 bits`; o valor a exibir é
+  zero. A escala e o quiz continuaram disponíveis.
+  [Captura](vd-00/vd00-achado-zero-celular.webp)
+- **VD-00.3 · P1 · Falha na fonte remota mantém a folha principal fora do modo
+  de tela.** Servir o build que usa `optimization.fonts: false`, com o host
+  `fonts.googleapis.com` indisponível por DNS. Em `/linguas/mandarim/hsk1-meu-domingo`,
+  acionar **Tema claro**. A preferência passa a `light` e o documento ganha
+  `lang-theme-light`, mas a folha de estilos principal permanece em `media="print"`.
+  No modo claro e no escuro, o fundo computado foi `rgb(10, 15, 16)`. Com uma
+  resposta CSS vazia ao pedido de fontes, a folha principal passou a `media="all"`
+  e o fundo claro foi `rgb(246, 242, 233)`. Esse cenário foi reproduzido no build
+  usado na auditoria.
+- **VD-00.4 · P2 · Cartões de Cálculo aplicado ultrapassam a largura a 320 px.**
+  Abrir `/calculo/aplicada` em 320 × 568 com a folha principal aplicada e
+  rolar até a resposta do capacitor. A borda direita dos dois cartões chega
+  a 333 px e fica parcialmente cortada. O campo e o botão **Verificar** ficam
+  até x = 294 px. A resposta 0,9197 foi aceita nesse tamanho.
+  [Captura](vd-00/layout-aplicada-estreito.webp)
+
+As tarefas foram registradas no [roadmap](UX_DIDATICA_ROADMAP.md#etapa-0--confiabilidade-e-linha-de-base).
+O aceite da VD-00 cobre a existência da referência reproduzível. B13–B30 continuam
+com os estados de verificação das respectivas entregas.

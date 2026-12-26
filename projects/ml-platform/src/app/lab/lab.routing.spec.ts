@@ -140,6 +140,48 @@ describe('lab routing and lesson flow', () => {
     expect(el.querySelector('.feedback')?.textContent).toContain('Correto');
   });
 
+  it('offers distinct hints, a voluntary second hint and a reason for a correct answer in the pilot', async () => {
+    const url = '/experimentos/matematica-dos-ciclos/frequencia-e-periodo';
+    const harness = await RouterTestingHarness.create(url);
+    const el = harness.routeNativeElement!;
+    const options = el.querySelectorAll<HTMLButtonElement>('.option');
+    const next = el.querySelector<HTMLButtonElement>('.btn--primary')!;
+    options[0].click();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback[role="status"]')?.textContent).toContain('segundos por ciclo');
+    expect(next.disabled).toBeTrue();
+    el.querySelector<HTMLButtonElement>('.extra-hint')!.click();
+    harness.detectChanges();
+    expect(el.querySelector('.extra-hint-text')?.textContent).toContain('duas partes iguais');
+    options[1].click();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback')?.textContent).toContain('janela do gráfico');
+    expect(el.querySelector('.extra-hint-text')).toBeNull();
+    options[2].click();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback')?.textContent).toContain('cada ciclo dura 1/2 segundo');
+    expect(next.disabled).toBeFalse();
+    expect(TestBed.inject(LabStore).isDone('matematica-dos-ciclos', 'frequencia-e-periodo')).toBeFalse();
+    await harness.navigateByUrl('/experimentos/matematica-dos-ciclos/fase', LabLessonComponent);
+    expect(harness.routeNativeElement?.querySelector('.feedback')?.textContent?.trim()).toBe('');
+    expect(harness.routeNativeElement?.querySelector('.extra-hint')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector<HTMLButtonElement>('.btn--primary')?.disabled).toBeTrue();
+  });
+
+  it('allows review of a completed pilot lesson even after an incorrect choice', async () => {
+    const store = TestBed.inject(LabStore);
+    store.markDone('matematica-dos-ciclos', 'frequencia-e-periodo');
+    const harness = await RouterTestingHarness.create('/experimentos/matematica-dos-ciclos/frequencia-e-periodo');
+    const el = harness.routeNativeElement!;
+    const next = el.querySelector<HTMLButtonElement>('.btn--primary')!;
+    expect(next.disabled).toBeFalse();
+    el.querySelector<HTMLButtonElement>('.option')!.click();
+    harness.detectChanges();
+    expect(el.querySelector('.feedback')?.textContent).toContain('Ainda não');
+    expect(next.disabled).toBeFalse();
+    expect(store.isDone('matematica-dos-ciclos', 'frequencia-e-periodo')).toBeTrue();
+  });
+
   it('completing a lesson records progress and moves to the next one', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(lessonUrl(0), LabLessonComponent);
