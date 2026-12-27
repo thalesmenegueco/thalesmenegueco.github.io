@@ -1,7 +1,6 @@
 <div class="widget">
   <div class="widget-header">
-    <div class="widget-title">Escolha a representação matemática</div>
-    <div class="widget-note">Escolha a interpretação que corresponde ao que você observou</div>
+    <div class="widget-title">Alternativas</div>
   </div>
 
   <div class="formula-options" role="group" aria-label="Alternativas">
@@ -14,7 +13,7 @@
         (click)="select(option.id)"
       >
         <span class="choice-indicator" aria-hidden="true"></span>
-        <app-katex [latex]="option.latex" />
+        <app-rich-math-text [text]="option.text" />
       </button>
     }
   </div>

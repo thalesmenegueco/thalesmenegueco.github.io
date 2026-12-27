@@ -1,1 +1,16 @@
 @use '../../shared' as *;
+
+.curve-key {
+  display: inline-block;
+  width: 1.3em;
+  margin-inline-end: 0.5em;
+  vertical-align: middle;
+}
+
+.position-key {
+  border-top: 2px solid var(--color-study-sky);
+}
+
+.velocity-key {
+  border-top: 2px dashed var(--color-study-teal);
+}

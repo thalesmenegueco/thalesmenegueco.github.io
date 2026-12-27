@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { FormulaOption } from '../../calculus.types';
-import { KatexComponent } from '@shared/katex';
+import { RichMathTextComponent } from '@shared/katex';
 
 @Component({
   selector: 'app-formula-match',
   standalone: true,
-  imports: [KatexComponent],
+  imports: [RichMathTextComponent],
   templateUrl: './formula-match.component.html',
   styleUrl: './formula-match.component.scss',
 })

@@ -320,5 +320,6 @@ existe para 1 < r ≤ 4 e a convergência não é necessariamente monotônica; d
 cada dimensão de uma imagem quadrada quadruplica o número de pixels. A curva de
 autoinformação começa em p=0,01 (menor valor do controle), sem desenhar um valor finito
 em p=0. A curva de entropia mantém os extremos. Schema v1, IDs, trilhas e conclusões
-armazenadas não mudaram. Gate de conteúdo/matemática e matriz de verificação registrados
-na [linha de base](../../../docs/UX_DIDATICA_BASELINE.md).
+armazenadas não mudaram. A lição de resolução explicita que largura e altura dobram
+e pede o fator que multiplica a contagem de pixels. Os resultados do gate e dos
+cenários em navegador estão na [linha de base](../../../docs/UX_DIDATICA_BASELINE.md#aceite-da-vd-01-em-2026-12-26).

@@ -55,13 +55,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'a',
-            latex: String.raw`\lim_{t \to 2} s(t) = 4`,
+            text: String.raw`$$\lim_{t \to 2} s(t) = 4$$`,
             feedback:
               'A posição s(t) se aproxima de 4 quando t se aproxima de 2.',
           },
           {
             id: 'b',
-            latex: String.raw`s(2) = \lim_{t \to 4} s(t)`,
+            text: String.raw`$$s(2) = \lim_{t \to 4} s(t)$$`,
             feedback:
               'Nesta expressão, o tempo tende a 4. Relembre qual era o instante sem medição.',
           },
@@ -124,13 +124,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'a',
-            latex: String.raw`\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)`,
+            text: String.raw`$$\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)$$`,
             feedback:
               'A igualdade descreve dois lados que chegam ao mesmo valor. Compare os valores do sinal em cada lado do salto.',
           },
           {
             id: 'b',
-            latex: String.raw`\lim_{x \to a^-} f(x) \ne \lim_{x \to a^+} f(x)`,
+            text: String.raw`$$\lim_{x \to a^-} f(x) \ne \lim_{x \to a^+} f(x)$$`,
             feedback:
               'No salto, os dois lados se aproximam de valores diferentes.',
           },
@@ -194,13 +194,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'b',
-            latex: String.raw`\lim_{x \to a}f(x)=0\text{ sempre}`,
+            text: String.raw`O limite $$\lim_{x \to a} f(x)$$ é sempre zero.`,
             feedback:
               'O zero não é uma altura especial para testar continuidade. Pense em como os valores próximos se relacionam com a altura no ponto.',
           },
           {
             id: 'a',
-            latex: String.raw`f(a)\text{ existe},\quad \lim_{x \to a}f(x)\text{ existe},\quad \lim_{x \to a}f(x)=f(a)`,
+            text: String.raw`O limite $$\lim_{x \to a} f(x)$$ existe, $$f(a)$$ está definido e os dois valores coincidem.`,
             feedback:
               'O valor no ponto e o limite precisam existir e coincidir. Só uma dessas condições não basta.',
           },
@@ -216,7 +216,7 @@ export const LESSONS: Lesson[] = [
       content:
         'Continuidade significa que o valor da função, o limite e o ponto observado estão alinhados.',
       keyTakeaway:
-        'Para testar continuidade, verifique: a função existe? o limite existe? os dois valores são iguais?',
+        'Para testar a continuidade em a, verifique se f(a) está definido, se o limite existe e se os dois valores são iguais.',
     },
   },
 
@@ -267,13 +267,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'a',
-            latex: String.raw`v(3)=\lim_{b\to 3}\frac{s(b)-s(3)}{b-3}`,
+            text: String.raw`$$v(3)=\lim_{b\to 3}\frac{s(b)-s(3)}{b-3}$$`,
             feedback:
               'A velocidade instantânea surge como um limite de velocidades médias.',
           },
           {
             id: 'b',
-            latex: String.raw`v(3)=s(3)\cdot 3`,
+            text: String.raw`$$v(3)=s(3)\cdot 3$$`,
             feedback:
               'Isso não compara variação de posição com variação de tempo.',
           },
@@ -341,13 +341,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'b',
-            latex: String.raw`f'(a)=f(a)\cdot h`,
+            text: String.raw`$$f'(a)=f(a)\cdot h$$`,
             feedback:
               'O processo observado usa uma razão entre variações, não uma multiplicação.',
           },
           {
             id: 'a',
-            latex: String.raw`f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}`,
+            text: String.raw`$$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$$`,
             feedback:
               'A derivada é a inclinação limite das retas secantes.',
           },
@@ -411,13 +411,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'a',
-            latex: String.raw`f':x\mapsto\text{inclinação de }f\text{ em }x`,
+            text: String.raw`Em cada ponto onde $$f$$ é derivável, $$f'(x)$$ dá a inclinação da tangente ao gráfico de $$f$$.`,
             feedback:
-              'A derivada transforma cada ponto da função original em uma taxa de mudança.',
+              'Quando a derivada existe em um ponto, seu valor é a taxa de mudança local da função.',
           },
           {
             id: 'b',
-            latex: String.raw`f'(x)=f(x)\text{ para toda função}`,
+            text: String.raw`A derivada sempre tem o mesmo valor que a função original: $$f'(x) = f(x)$$.`,
             feedback:
               'A posição e sua taxa de variação medem coisas diferentes. Compare os valores nos dois gráficos em mais de um instante.',
           },
@@ -488,13 +488,13 @@ export const LESSONS: Lesson[] = [
         options: [
           {
             id: 'b',
-            latex: String.raw`\text{Cada regra é uma fórmula sem relação com limites}`,
+            text: 'Em qualquer expressão, basta derivar cada parte separadamente e manter as operações originais.',
             feedback:
-              'Relembre como a derivada foi construída a partir da secante: as regras calculam uma taxa que já tem uma definição.',
+              'Na regra do produto, cada parcela mantém um fator sem derivar. Derivar os dois fatores e multiplicá-los dá outra expressão.',
           },
           {
             id: 'a',
-            latex: String.raw`\text{Cada regra é uma forma organizada de calcular uma taxa de mudança}`,
+            text: 'Cada regra calcula a taxa de mudança de acordo com a estrutura da expressão.',
             feedback:
               'As regras não substituem a ideia de derivada; elas tornam o cálculo mais eficiente.',
           },

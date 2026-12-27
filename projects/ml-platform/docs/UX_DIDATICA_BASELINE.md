@@ -111,6 +111,8 @@ e conclusão continuam a ser evidências distintas, não provas de domínio.
 e executar Karma/build normal em ambiente com recursos necessários. Os dois itens
 ficaram abertos naquela data. Ver a [execução da VD-00 em 2026-12-26](#execução-da-vd-00-em-2026-12-26)
 para o resultado posterior.
+O [aceite da VD-01](#aceite-da-vd-01-em-2026-12-26) registra a revisão focada e
+os ajustes feitos durante a conferência.
 
 ## Entrega VD-03 — navegação e hierarquia
 
@@ -348,3 +350,45 @@ dentro da largura disponível.
 As tarefas foram registradas no [roadmap](UX_DIDATICA_ROADMAP.md#etapa-0--confiabilidade-e-linha-de-base).
 O aceite da VD-00 cobre a existência da referência reproduzível. B13–B30 continuam
 com os estados de verificação das respectivas entregas.
+
+## Aceite da VD-01 em 2026-12-26
+
+A rodada dirigida partiu das correções registradas na [revisão conceitual](#revisão-conceitual-vd-01)
+e dos resultados B02–B05 e B07–B09. Na inspeção de Cálculo, as alternativas de
+Continuidade e Regras ultrapassavam o cartão a 390 px. As alternativas agora
+combinam texto com trechos matemáticos em KaTeX. As questões de Continuidade e
+Regras ficaram mais diretas e o gráfico da derivada identifica as duas curvas
+por traço e unidade. Em Experimentos, a pergunta de resolução pede o fator de
+multiplicação ao dobrar largura e altura. O hub de Línguas descreve a consulta ao
+significado pela seleção da palavra.
+
+| Verificação | Resultado observado |
+| --- | --- |
+| Cálculo I · sete lições | Em cada lição, a alternativa incorreta exibiu feedback e bloqueou a conclusão. A correta permitiu concluir. A conclusão das sete lições persistiu após recarga. O gabarito ficou na primeira posição em três lições e na segunda em quatro. |
+| Cálculo I · exploração e grandezas | O limite começou com observação livre e a checagem seguinte exigiu aproximação a 0,20 s. No salto, os limites laterais foram 2 e 5. Na derivada, t = 2 s mostrou 4 m/s, t = 0 s bloqueou a etapa de movimento positivo e t = 1 s permitiu avançar. |
+| Cálculo aplicado e processo · B04/B05 | No capacitor de 5 V, 1,8394 e o campo vazio foram recusados e 0,9197 foi aceito. No processo de 12 V, o resultado em t = 3 s mostrou 7,585 V e 1,4715 V/s. Os dois formatos preservaram o progresso ao recarregar. |
+| Experimentos · autoinformação e ciclos | A curva começou em p = 1%, com 6,644 bits. A grafia do zero a 100% segue registrada em VD-00.2. O período passou de 1 s para 0,5 s entre 1 Hz e 2 Hz. O erro bloqueou a conclusão e o acerto permitiu avançar. |
+| Experimentos · códigos, mapa logístico e resolução | Quatro bits produziram 16 possibilidades. O mapa convergiu para 0,5 com r = 2 e alternou entre dois valores com r = 3,2. O ensaio de sensibilidade indicou separação no passo 15 em r = 3,9 e permaneceu abaixo do limiar em r = 2,8. A imagem passou de 256 para 1.024 pixels e o quiz aceitou o fator 4. |
+| Línguas · home e hub | As duas introduções foram conferidas no navegador. A home situa a leitura no contexto de histórias e o hub distingue origem pictográfica, pistas de sentido e pronúncia. A entrada da home abriu o catálogo com os 22 textos. |
+
+O Chrome Headless 159 executou os fluxos em desktop (1440 × 900) e celular
+emulado (390 × 844), com mouse, toque e eventos de entrada para valores exatos.
+As alternativas das sete lições foram medidas também a 320 × 568, sem corte
+horizontal. Na questão do limite, Tab percorreu as alternativas e Enter e Espaço
+acionaram as escolhas com o feedback esperado. Dispositivos físicos, leitores de tela e avaliação com alunos ficam
+fora desta rodada. Para repetir, abrir as rotas de B02–B05, B07–B09 e, em
+`/experimentos`, as lições `natureza/bit`, `da-ordem-ao-caos/pontos-fixos`,
+`da-ordem-ao-caos/sensibilidade` e `realidade-em-bits/mundo-em-pixels`.
+
+| Captura | Antes | Depois |
+| --- | --- | --- |
+| Continuidade, 390 px | [Corte](vd-01/continuidade-antes-celular.webp) | [Alternativas](vd-01/continuidade-celular.webp) |
+| Regras da derivação, 390 px | [Corte](vd-01/regras-antes-celular.webp) | [Alternativas](vd-01/regras-celular.webp) |
+| Limites laterais e tangente, 320 px | — | [Limites laterais](vd-01/limites-laterais-estreito.webp) · [Tangente](vd-01/tangente-estreito.webp) |
+| Posição e velocidade, 390 px | — | [Curvas e unidades](vd-01/posicao-velocidade-celular.webp) |
+
+TypeScript, gate de manifests (12, 0 erros, 2 avisos e 1 nota) e Karma no Chrome
+(303 aprovados, 1 ignorado, 0 falhas) passaram. O build otimizado offline passou
+com 360,22 kB iniciais e os três avisos conhecidos de orçamento de estilos. O
+build normal permaneceu bloqueado pelo DNS de `fonts.googleapis.com`. A configuração
+offline foi aplicada na cópia de teste.

@@ -23,8 +23,14 @@ de progresso de `@shared/progress` são persistidos e não devem ser renomeados.
 
 `calculus-content.spec.ts` verifica exemplos numéricos, critérios e alternativas;
 `calculus.routing.spec.ts` verifica controles e resposta do capacitor em navegador.
-A [linha de base](../../../docs/UX_DIDATICA_BASELINE.md) registra o que foi executado e
-a matriz de aceite ainda pendente.
+A [linha de base](../../../docs/UX_DIDATICA_BASELINE.md#aceite-da-vd-01-em-2026-12-26)
+registra a execução dos fluxos de aceite.
+
+As alternativas usam texto com trechos matemáticos entre `$$...$$`. Assim, as
+frases podem quebrar linha sem perder a notação das fórmulas. O gráfico de
+posição e velocidade distingue a curva contínua de s(t), em metros, da curva
+tracejada de v(t), em metros por segundo. Os indicadores abaixo do gráfico
+repetem os traços junto às unidades.
 
 ## Navegação (VD-03, 2026-12-20)
 

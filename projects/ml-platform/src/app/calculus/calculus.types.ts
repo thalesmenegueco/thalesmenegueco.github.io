@@ -18,7 +18,8 @@ export type WidgetType =
 
 export interface FormulaOption {
   id: string;
-  latex: string;
+  /** May contain `$$...$$` inline LaTeX segments. */
+  text: string;
   feedback: string;
 }
 

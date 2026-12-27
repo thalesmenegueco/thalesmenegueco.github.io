@@ -63,7 +63,9 @@ export class DerivativeFunctionExplorerComponent implements OnInit {
     const axis = drawGrid(ctx, size, bounds);
 
     drawCurve(ctx, size, axis, bounds, (v) => v * v, PALETTE.studySky, 3);
+    ctx.setLineDash([7, 4]);
     drawCurve(ctx, size, axis, bounds, (v) => 2 * v, PALETTE.studyTeal, 3);
+    ctx.setLineDash([]);
 
     drawPoint(ctx, axis.xToPixel(x), axis.yToPixel(x * x), PALETTE.accentWarm);
     drawPoint(ctx, axis.xToPixel(x), axis.yToPixel(2 * x), PALETTE.accentSecondary);

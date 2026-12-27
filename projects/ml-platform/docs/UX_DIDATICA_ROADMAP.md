@@ -1,7 +1,7 @@
 # VisuaLab — plano de evolução de UX e didática
 
 **Origem:** análise holística do projeto em 2026-12-19.  
-**Estado:** VD-00 concluído em 2026-12-26. As demais entregas implementadas das etapas 0 a 2 mantêm seus critérios de aceite. Evidências e limitações no controle de execução e na [linha de base](UX_DIDATICA_BASELINE.md).
+**Estado:** VD-00 e VD-01 concluídos em 2026-12-26. As demais entregas implementadas mantêm seus critérios de aceite. Evidências e limitações no controle de execução e na [linha de base](UX_DIDATICA_BASELINE.md).
 **Objetivo:** consolidar a experiência existente antes de ampliar significativamente o catálogo.
 
 Este documento é a referência para a priorização das melhorias transversais do VisuaLab. Os
@@ -146,7 +146,7 @@ permitir referências em issues, commits e revisões.
   formulário nesse tamanho. Integra a VD-07.
   [Reprodução](UX_DIDATICA_BASELINE.md#achados-reproduzíveis)
 
-- [ ] **VD-01 · P0/P1 — Revisar precisão conceitual e qualidade das questões.** Em andamento: correções implementadas; aceite visual/interativo pendente.
+- [x] **VD-01 · P0/P1 — Revisar precisão conceitual e qualidade das questões.** Concluído em 2026-12-26. [Aceite em navegador e capturas](UX_DIDATICA_BASELINE.md#aceite-da-vd-01-em-2026-12-26).
   - **Justificativa:** uma explicação incorreta compromete a confiança; padrões previsíveis
     nas alternativas enfraquecem a verificação.
   - **Implementação:** corrigir "Onde o carro acelera?" para uma pergunta coerente com o
@@ -387,6 +387,7 @@ ajuste. Atualizar os documentos locais apenas quando o comportamento/contrato re
 | 2026-12-21 | VD-02 implementado em Cálculo e no piloto A matemática dos ciclos | Usuário validou as últimas mudanças e autorizou avançar. Sete questões teóricas, oito títulos de visualização, dicas dos exercícios aplicados e seis quizzes do piloto; extensão opcional v1 documentada. 105 specs puros, smoke de importação/persistência e gate de manifests aprovados; build otimizado offline 360,22 kB iniciais. Karma compilou mas porta 9876 bloqueada. [Matriz VD-02](UX_DIDATICA_BASELINE.md#entrega-vd-02--feedback-e-vocabulário). VD-04 e VD-02 permanecem sem novo commit. |
 | 2026-12-25 | Roadmap de SEO validado | Prioridade temporária para SEO-01–04 após o aceite da VD-02 e o commit pendente. Integração com VD-07/09/10 registrada no [plano de SEO](SEO_ROADMAP.md). Nenhuma mudança de implementação nesta entrega. |
 | 2026-12-26 | VD-00 concluído | [B01–B12 executados](UX_DIDATICA_BASELINE.md#execução-da-vd-00-em-2026-12-26) no Chrome 159 em desktop e celular emulado; 27 capturas, 303 specs Karma aprovados, 1 ignorado e 0 falhas. Build otimizado com fallback de fontes. Quatro achados com reprodução, incluindo o bloqueio P0 de nomes acessíveis. |
+| 2026-12-26 | VD-01 concluído | [Aceite dirigido](UX_DIDATICA_BASELINE.md#aceite-da-vd-01-em-2026-12-26) em Cálculo, Experimentos e Línguas. Conferidas as sete questões e corrigido o corte de alternativas em telas estreitas. Curvas de posição e velocidade identificadas por traço e unidade. Progresso e gabaritos mantiveram seus IDs. |
 
 **Próximos passos de aceite:** corrigir o bloqueio VD-00.1 e verificar a VD-02 em navegador
 pelos fluxos B25–B30, incluindo a checagem com leitor de tela. A matriz histórica registra

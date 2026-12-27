@@ -1,1 +1,26 @@
 @use '../../shared' as *;
+
+.widget {
+  min-height: 0;
+}
+
+.formula-options {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.formula-option app-rich-math-text {
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  .widget {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .formula-option {
+    gap: 8px;
+    padding: 12px;
+  }
+}

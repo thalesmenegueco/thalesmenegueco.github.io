@@ -31,10 +31,10 @@ visualmente" para dizer "aprender visualmente".
 
 **Atualização (2026-12-19):** a home passou a ordenar as seções como Cálculo → Experimentos → Línguas → Outros Cursos. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
 
-**Atualização (2026-12-20, VD-01):** a introdução da home e do hub distingue
-caracteres de origem pictográfica daqueles que combinam pistas de significado e
-pronúncia. A leitura não pressupõe que todo caractere seja um desenho. Nenhum texto,
-apoio, filtro ou estado persistido mudou.
+**Atualização (VD-01):** a home situa o aprendizado de palavras e caracteres no
+contexto de histórias. O hub explica que alguns caracteres têm origem pictográfica
+e que muitos combinam pistas de sentido e pronúncia. Também descreve como consultar
+o significado ao selecionar uma palavra.
 
 **Atualização (2026-12-20, VD-03):** o menu Línguas abre `/linguas`; o hub
 retorna para `/#linguas`, e o leitor continua retornando para a lista de textos.
