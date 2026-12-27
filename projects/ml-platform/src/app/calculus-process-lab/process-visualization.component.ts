@@ -35,6 +35,8 @@ export class ProcessVisualizationComponent
   private resizeObserver?: ResizeObserver;
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+
     this.redraw();
     this.resizeObserver = new ResizeObserver(() => this.redraw());
     const parent = this.canvas.nativeElement.parentElement;
@@ -52,6 +54,8 @@ export class ProcessVisualizationComponent
   }
 
   redraw(): void {
+    if (typeof window === 'undefined') return;
+
     const canvas = this.canvas?.nativeElement;
     if (!canvas) {
       return;

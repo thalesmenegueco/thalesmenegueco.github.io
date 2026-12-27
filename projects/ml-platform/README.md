@@ -23,6 +23,11 @@ lá — se este arquivo divergir de um deles, o outro está certo.
   geração → auditoria. Três camadas, descritas abaixo em cinco linhas.
 - **Nenhum comando roda desta pasta.** `package.json` e `angular.json` estão na **raiz do
   monorepo**, dois níveis acima. Use `npx ng serve ml-platform`, nunca `ng serve`.
+- **Build público:** `npx ng build ml-platform --configuration production` gera o HTML das
+  páginas públicas em `dist/ml-platform/browser`. O fallback `index.csr.html` inicia o Angular
+  em rotas resolvidas no navegador, como as lições de módulos importados. Ao mudar os catálogos,
+  regenere o [índice leve de aprendizagem](src/app/progress/README.md), usado para reconhecer as
+  URLs públicas na navegação.
 - Estado hoje: **12 manifestos contratados, 1 lição com conteúdo gerado e auditado**. O módulo
   diz "1 de 7" na tela de propósito — a plataforma não finge que terminou o que não terminou.
 
@@ -223,7 +228,7 @@ projects/ml-platform/
 ├── syllabus-content/       ← o dump bruto do NotebookLM, origem da Camada 1
 ├── public/                 ← favicon.ico e os ícones das matérias
 └── src/
-    ├── index.html          ← <title>, canonical e og:* — o nome VisuaLab vive aqui também
+    ├── index.html          ← <title> e og:* da marca; canonical definida pelo roteador
     ├── styles.scss
     └── app/
         ├── app.routes.ts   ← liga módulo do catálogo → componente; gera as rotas
@@ -321,8 +326,8 @@ de alguém lembrar de rodar o gate.
 
 ## Próximos passos
 
-**Ciclo prioritário validado em 2026-12-25:** concluir o aceite da VD-02 e commitar as
-alterações pendentes; implementar SEO-01–04; retomar a VD-05; integrar SEO-05–08 às
+**Ciclo prioritário:** a implementação da SEO-01 foi antecipada a pedido do usuário em
+2026-12-26. Concluir o aceite da VD-02, seguir com SEO-02–04, retomar a VD-05 e integrar SEO-05–08 às
 melhorias transversais de UX e conteúdo. Acompanhar os dois planos em
 [`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) e [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md).
 

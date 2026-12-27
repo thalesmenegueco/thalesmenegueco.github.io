@@ -10,7 +10,9 @@ comportamento efetivamente implementado. Ao entregar uma etapa, atualizar ambos:
 (com estado e evidências) e os documentos locais afetados (com o comportamento real).
 
 O [roadmap de SEO](SEO_ROADMAP.md), validado em 2026-12-25, complementa este plano.
-Após o aceite da VD-02 e o commit das alterações pendentes, SEO-01–04 têm prioridade
+A implementação da SEO-01 foi antecipada a pedido do usuário em 2026-12-26. O aceite
+visual/interativo da VD-02 continua pendente.
+Após o aceite da VD-02 e a consolidação das alterações pendentes, SEO-02–04 têm prioridade
 temporária para tornar o catálogo descobrível. Em seguida, retomar a VD-05; integrar
 SEO-05–08 às entregas de acessibilidade (VD-07), metadados (VD-09) e conexões (VD-10),
 sem duplicar implementações nem mudar a ordem didática interna.
@@ -392,6 +394,6 @@ ajuste. Atualizar os documentos locais apenas quando o comportamento/contrato re
 **Próximos passos de aceite:** corrigir o bloqueio VD-00.1 e verificar a VD-02 em navegador
 pelos fluxos B25–B30, incluindo a checagem com leitor de tela. A matriz histórica registra
 quais casos ainda precisam de verificação. Após aceite do feedback e consolidação das
-alterações pendentes, priorizar SEO-01–04 conforme o [plano validado de SEO](SEO_ROADMAP.md).
+alterações pendentes, priorizar SEO-02–04 conforme o [plano validado de SEO](SEO_ROADMAP.md).
 Retomar a próxima implementação didática pela VD-05 (prever → experimentar → comparar
 → explicar), sem antecipar VD-06 ou a expansão para os demais módulos.

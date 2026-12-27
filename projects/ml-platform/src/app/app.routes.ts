@@ -65,13 +65,13 @@ const moduleRoutes: Routes = STUDY_SUBJECTS.flatMap((subject) =>
         path: module.route.replace(/^\//, ''),
         loadComponent,
         title: module.title,
-        data: { section: sectionForSubject(subject.id) },
+        data: { section: sectionForSubject(subject.id), canonicalPath: module.route },
       },
       {
         path: `curso/${subject.id}/${module.kind}/${module.id}`,
         loadComponent,
         title: module.title,
-        data: { section: sectionForSubject(subject.id) },
+        data: { section: sectionForSubject(subject.id), canonicalPath: module.route },
       },
     ];
   }),
@@ -91,7 +91,7 @@ const languageRoutes: Routes = [
         (m) => m.LanguageHubComponent,
       ),
     title: 'VisuaLab — Línguas',
-    data: { section: 'linguas' },
+    data: { section: 'linguas', canonicalPath: '/linguas' },
   },
   {
     path: 'linguas/mandarim/:textId',
@@ -115,7 +115,7 @@ const labRoutes: Routes = [
     path: 'experimentos',
     loadComponent: () => import('./lab/lab-hub.component').then((m) => m.LabHubComponent),
     title: 'VisuaLab — Experimentos',
-    data: { section: 'experimentos' },
+    data: { section: 'experimentos', canonicalPath: '/experimentos' },
   },
   {
     path: 'experimentos/:moduleId/:lessonId',
@@ -134,6 +134,7 @@ export const routes: Routes = [
     path: '',
     component: StudiesComponent,
     title: 'VisuaLab — Aprender explorando',
+    data: { canonicalPath: '/' },
   },
   ...moduleRoutes,
   ...languageRoutes,

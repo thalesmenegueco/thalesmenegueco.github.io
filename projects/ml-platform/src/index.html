@@ -48,21 +48,7 @@
     property="og:description"
     content="Laboratório para aprender explorando: mexa, observe e só depois dê nome ao que viu. Matemática, mandarim e outros temas, todos pelo mesmo método."
   >
-  <!--
-    `og:url` and `canonical` were deliberately absent while the domain was
-    undecided: pointing search engines at a provisional `*.vercel.app` address is
-    worse than pointing at nothing. The domain is now settled — `visualab.dev`,
-    with `www` as the canonical host, since the apex 308-redirects here — so both
-    are declared below.
-
-    The hostname is written literally rather than shared from a constant: this is
-    a static HTML file and nothing injects values into it at build time.
-    `PLATFORM_BASE_URL` in `projects/portfolio/src/app/platform-links.ts` is the
-    copy the portfolio's redirect stubs use. If the domain ever moves, that is
-    two edits, not one — grep for `visualab.dev`.
-  -->
   <meta property="og:url" content="https://www.visualab.dev/">
-  <link rel="canonical" href="https://www.visualab.dev/">
 </head>
 <body>
   <app-root></app-root>

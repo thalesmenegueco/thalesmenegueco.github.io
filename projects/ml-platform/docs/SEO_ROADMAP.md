@@ -1,7 +1,8 @@
 # VisuaLab — plano de evolução de SEO
 
 **Origem:** análise técnica e editorial de 2026-12-25.  
-**Estado:** plano validado pelo usuário em 2026-12-25; implementação pendente.  
+**Estado:** plano validado pelo usuário em 2026-12-25, SEO-01 implementada com publicação pendente.
+
 **Objetivo:** facilitar a descoberta orgânica dos conteúdos educacionais do VisuaLab, preservando a experiência interativa, a autonomia e a privacidade do aluno.
 
 Este documento complementa o [roadmap de UX e didática](UX_DIDATICA_ROADMAP.md).
@@ -69,7 +70,7 @@ dos módulos; URLs individuais são uma possibilidade futura, não requisito ime
 
 | ID | Tarefa | Prioridade | Depende de |
 | --- | --- | --- | --- |
-| SEO-01 | Pré-renderização das páginas e correção canônica | Crítica | Aceite e commit das alterações VD pendentes |
+| SEO-01 | Pré-renderização das páginas e correção canônica | Crítica | Implementação antecipada a pedido do usuário em 2026-12-26 |
 | SEO-02 | Metadados individuais e Open Graph | Alta | SEO-01 |
 | SEO-03 | Sitemap, robots.txt e tratamento de URLs inválidas | Alta | SEO-01, SEO-02 |
 | SEO-04 | Google Search Console e acompanhamento da indexação | Alta | Publicação de SEO-01–03 |
@@ -86,8 +87,8 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
 
 ### SEO-01 — Pré-renderização das páginas e correção canônica
 
-- [ ] **Pendente.**
-- **Justificativa:** o HTML inicial não apresenta conteúdo educacional e declara a home como canonical global.
+- [ ] **Implementada em 2026-12-26.** Aceite em produção pendente.
+- **Justificativa:** o HTML inicial anterior à entrega chegava vazio de conteúdo educacional e declarava a home como canonical global.
 - **Implementação:** adotar SSG compatível com a versão Angular, enumerando as rotas públicas
   válidas, inclusive parametrizadas. Entregar conteúdo educacional inicial no HTML e ativar
   os widgets no navegador. Proteger APIs de navegador e armazenamentos pessoais; excluir
@@ -100,6 +101,12 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
   ativação de widgets, tema, progresso, retomada, importação v1, aliases e lazy loading.
   Testar em navegador e, após deploy, conferir respostas reais. Registrar eventuais
   limitações de ambiente ou hidratação/ativação.
+- **Funcionamento:** o Angular gera os HTMLs com `outputMode: static`, a partir das rotas de
+  cursos e dos catálogos de Experimentos e mandarim. Os aliases servem o mesmo conteúdo com
+  canonical da rota representativa. A Vercel usa `index.csr.html` como fallback para rotas sem
+  HTML próprio, incluindo experimentos importados. No navegador, o Angular inicializa a página
+  e lê as preferências e o progresso locais. A hidratação do DOM estático está desativada para
+  permitir que esse estado pessoal escolha a vista inicial.
 
 ### SEO-02 — Metadados individuais e Open Graph
 
@@ -198,7 +205,7 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
 | VD-09 — Metadados editoriais | Fonte única dos metadados de conteúdo (SEO-02/05) |
 | VD-10 — Conexões entre investigações | Links internos e descoberta temática (SEO-07) |
 
-**Ordem de execução validada:**
+**Ordem de execução validada em 2026-12-25:**
 
 1. Validar a VD-02 e commitar as alterações pendentes de VD-04/VD-02,
    registrando eventuais pendências formais.
@@ -208,6 +215,9 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
 4. Retomar o plano didático pela VD-05, antes de VD-06.
 5. Integrar SEO-05–08 às entregas correspondentes de UX e à evolução editorial,
    sem duplicar implementações.
+
+A pedido do usuário em 2026-12-26, a implementação da SEO-01 foi antecipada. O aceite
+visual/interativo da VD-02 continua pendente.
 
 Não alterar escopo didático ou identidade visual apenas para SEO. Mudanças de
 sequência devem ser justificadas e registradas nos dois roadmaps.
@@ -224,9 +234,9 @@ pendentes de commit.
 | Data | Marco | Evidência / decisão |
 | --- | --- | --- |
 | 2026-12-25 | Diagnóstico e roadmap SEO-01–08 aprovados | 69 URLs candidatas no catálogo observado. Identificadas renderização cliente, canonical global e ausência de sitemap/robots no projeto. Usuário validou o plano. Domínio publicado inacessível no ambiente da análise; nenhuma implementação nem commit de SEO nesta entrega. |
+| 2026-12-26 | SEO-01 implementada e verificada localmente | Build padrão de produção gerou 69 URLs públicas e quatro aliases, com conteúdo, `h1`, links internos e canonicals conferidos nos 73 HTMLs. Preview HTTP local confirmou o fallback CSR. Chrome 159 confirmou navegação, alias, widgets, persistência do tema, do progresso e da retomada, importação v1 e acesso direto à lição importada sem canonical. Karma executou 304 specs com sucesso e ignorou um. Gate de manifestos sem erros e build do portfolio aprovado. O build do VisuaLab manteve três avisos de orçamento de CSS existentes. Aceite em produção após publicação. |
 
-**Próximo passo:** confirmar aceite da VD-02 e consolidar as alterações pendentes;
-começar SEO-01 em entrega separada.
+**Próximos passos:** confirmar o aceite da VD-02 e conferir as respostas HTTP da SEO-01 após a publicação.
 
 ## 7. Referências técnicas da análise
 

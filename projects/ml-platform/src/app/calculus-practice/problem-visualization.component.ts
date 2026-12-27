@@ -45,6 +45,8 @@ export class ProblemVisualizationComponent
   }
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+
     this.redraw();
     this.resizeObserver = new ResizeObserver(() => this.redraw());
     this.resizeObserver.observe(this.wrap.nativeElement);
@@ -59,6 +61,8 @@ export class ProblemVisualizationComponent
   }
 
   redraw(): void {
+    if (typeof window === 'undefined') return;
+
     const canvas = this.canvas?.nativeElement;
     const wrap = this.wrap?.nativeElement;
     if (!canvas || !wrap) {

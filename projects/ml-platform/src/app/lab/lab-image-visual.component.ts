@@ -11,6 +11,8 @@ export class LabRasterDirective {
   private readonly canvas = inject(ElementRef<HTMLCanvasElement>).nativeElement;
 
   constructor() {
+    if (typeof window === 'undefined') return;
+
     effect(() => {
       const raster = this.labRaster();
       this.canvas.width = raster.size;

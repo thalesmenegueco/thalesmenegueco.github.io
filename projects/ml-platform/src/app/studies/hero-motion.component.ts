@@ -114,6 +114,8 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (typeof window === 'undefined') return;
+
     if (typeof window.matchMedia === 'function') {
       this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.motionPreference.addEventListener('change', this.onMotionPreferenceChange);
@@ -126,6 +128,8 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+
     this.ctx = this.canvas.nativeElement.getContext('2d');
 
     this.resizeObserver = new ResizeObserver(() => this.redraw());

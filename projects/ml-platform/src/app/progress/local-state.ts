@@ -6,8 +6,9 @@ export function record(value: unknown): Record<string, unknown> {
 
 export function readLocal(key: string, storage?: Pick<Storage, 'getItem'>): unknown {
   try {
-    const raw = (storage ?? localStorage).getItem(key);
-    return raw === null ? undefined : JSON.parse(raw);
+    const source = storage ?? (typeof window === 'undefined' ? undefined : window.localStorage);
+    const raw = source?.getItem(key);
+    return raw == null ? undefined : JSON.parse(raw);
   } catch {
     return undefined;
   }
@@ -15,7 +16,9 @@ export function readLocal(key: string, storage?: Pick<Storage, 'getItem'>): unkn
 
 export function writeLocal(key: string, value: unknown, storage?: Pick<Storage, 'setItem'>): boolean {
   try {
-    (storage ?? localStorage).setItem(key, JSON.stringify(value));
+    const destination = storage ?? (typeof window === 'undefined' ? undefined : window.localStorage);
+    if (!destination) return false;
+    destination.setItem(key, JSON.stringify(value));
     return true;
   } catch {
     return false;
