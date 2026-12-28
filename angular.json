@@ -139,6 +139,8 @@
           },
           "configurations": {
             "production": {
+              "server": "projects/ml-platform/src/main.server.ts",
+              "outputMode": "static",
               "budgets": [
                 {
                   "type": "initial",

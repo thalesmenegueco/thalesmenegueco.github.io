@@ -5,7 +5,7 @@ import {
   Input,
   OnChanges,
 } from '@angular/core';
-import { render } from 'katex';
+import { render, renderToString } from 'katex';
 
 /**
  * Renders a single LaTeX expression into its host element using KaTeX.
@@ -44,13 +44,15 @@ export class KatexComponent implements AfterViewInit, OnChanges {
 
   private renderMath(): void {
     const host = this.el.nativeElement;
-    host.replaceChildren();
+    const options = { throwOnError: false, displayMode: this.displayMode };
 
     try {
-      render(this.latex, host, {
-        throwOnError: false,
-        displayMode: this.displayMode,
-      });
+      if (typeof window === 'undefined') {
+        host.innerHTML = renderToString(this.latex, options);
+        return;
+      }
+      host.replaceChildren();
+      render(this.latex, host, options);
     } catch (err) {
       console.error('KaTeX render failed:', err);
       host.textContent = this.latex;

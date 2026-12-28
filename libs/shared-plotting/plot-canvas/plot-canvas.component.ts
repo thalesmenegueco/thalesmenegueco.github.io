@@ -64,6 +64,8 @@ export class PlotCanvasComponent implements AfterViewInit, OnDestroy {
   private viewReady = false;
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+
     this.viewReady = true;
     this.redraw();
     this.resizeObserver = new ResizeObserver(() => this.redraw());
