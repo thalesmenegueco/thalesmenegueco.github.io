@@ -142,6 +142,15 @@ adicione seu ID a pelo menos uma trilha. Para criar uma trilha, adicione uma ent
 `LAB_TRACKS` e o respectivo ícone em `public/icons/`. O teste de conteúdo exige IDs de trilha
 únicos, ao menos um módulo por trilha, IDs de módulos válidos e sem repetição dentro da mesma
 trilha, e cobertura de todos os módulos incluídos. A associação entre trilhas admite sobreposição.
+Desde SEO-02, regenere o [índice leve](../progress/README.md) ao alterar os IDs, títulos
+ou perguntas de abertura das lições públicas: esses campos geram os metadados sem expor
+respostas antecipadas. Módulos importados no navegador permanecem fora do SEO público.
+
+Ao adicionar ou renomear um módulo empacotado, atualize também a lista de IDs reservados
+no rewrite de Experimentos em `../../../../../vercel.json`, na raiz do monorepo.
+Endereços inválidos para esses módulos retornam 404. Endereços com dois IDs v1 de
+módulos não empacotados abrem o Angular com `noindex`, pois só o navegador pode consultar
+os módulos importados pelo aluno.
 
 ## Mapa dos arquivos
 

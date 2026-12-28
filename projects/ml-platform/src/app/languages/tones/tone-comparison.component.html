@@ -1,0 +1,145 @@
+<section class="panel" aria-labelledby="comparison-heading">
+  <h2 id="comparison-heading">Comparar uma sílaba</h2>
+  <p class="development"><strong>Em desenvolvimento (beta).</strong> A detecção e a comparação das curvas ainda podem apresentar imprecisões.</p>
+  <p>Ouça o exemplo e pronuncie a sílaba no seu ritmo natural, mesmo que dure menos de um segundo. Veja os dois movimentos juntos.</p>
+  @if (example(); as item) {
+    @if (item.reference.review !== 'approved') {
+      <p class="preview">Áudio sintético de teste, ainda sem revisão linguística. Use a comparação para explorar o movimento, não como avaliação de pronúncia.</p>
+    }
+    <label class="select-label" for="comparison-example">Escolha uma sílaba</label>
+    <select id="comparison-example" [value]="exampleId()" [disabled]="voice.state() !== 'idle'"
+      (change)="selectExample($any($event.target).value)">
+      @for (option of examples; track option.id) {
+        <option [value]="option.id">{{ option.text }} · {{ option.pinyin }} — {{ descriptions[answerFor(option)].name }}</option>
+      }
+    </select>
+    <div class="example">
+      <div class="word"><span lang="zh-Hans">{{ item.text }}</span> <strong lang="zh-Latn">{{ item.pinyin }}</strong></div>
+      <div>
+        <strong>{{ descriptions[answerFor(item)].movement }}</strong>
+        <p>{{ item.meaning }} · {{ descriptions[answerFor(item)].hint }}</p>
+      </div>
+    </div>
+    <div class="record">
+      <div>
+        <strong>Referência</strong>
+        <audio controls preload="none" [src]="item.reference.file" aria-label="Ouvir referência" (play)="pausePlayback($event)" (error)="playbackError.set(true)"></audio>
+      </div>
+      @if (attempts().length) {
+        <div class="attempts" role="group" aria-label="Escolha a tentativa para comparar">
+          @for (attempt of attempts(); track attempt.id) {
+            <button type="button" [class.active]="selected()?.id === attempt.id"
+              [attr.aria-pressed]="selected()?.id === attempt.id" [disabled]="voice.state() !== 'idle'"
+              (click)="selectAttempt(attempt.id)">Tentativa {{ attempt.id }}</button>
+          }
+        </div>
+        @if (selected(); as attempt) {
+          <div class="attempt-player">
+            <strong>Sua voz · tentativa {{ attempt.id }} · {{ attempt.duration.toFixed(1).replace('.', ',') }} s</strong>
+            <button type="button" [attr.aria-label]="'Apagar tentativa ' + attempt.id" (click)="discard(attempt.id)">Apagar</button>
+          </div>
+          @for (playingAttempt of [attempt]; track playingAttempt.id) {
+            <audio controls preload="metadata" [src]="playingAttempt.url" [attr.aria-label]="'Ouvir tentativa ' + playingAttempt.id" (play)="pausePlayback($event)" (error)="playbackError.set(true)"></audio>
+          }
+        }
+      }
+      @if (playbackError()) { <p class="error" role="alert">Não foi possível reproduzir o áudio. Você pode escolher outro exemplo ou gravar novamente.</p> }
+      <div class="capture">
+        <button type="button" class="primary" [class.stop]="voice.state() === 'recording'"
+          [disabled]="voice.state() === 'finishing'" (click)="captureAction()">
+          @switch (voice.state()) {
+            @case ('idle') { {{ attempts().length ? 'Gravar novamente' : 'Gravar minha voz' }} }
+            @case ('requesting') { Cancelar }
+            @case ('preparing') { Cancelar }
+            @case ('recording') { Parar gravação }
+            @case ('finishing') { Finalizando… }
+          }
+        </button>
+        <span class="muted">{{ voice.seconds().toFixed(1).replace('.', ',') }} / {{ maxSeconds }} s</span>
+      </div>
+      <p class="status" role="status">
+        @switch (voice.state()) {
+          @case ('requesting') { Aguardando permissão do microfone… }
+          @case ('preparing') { Preparando microfone… }
+          @case ('recording') { Microfone ativo · pode falar }
+          @case ('finishing') { Preparando áudio… }
+          @default { Microfone desligado. }
+        }
+      </p>
+      @if (voice.error()) { <p class="error" role="alert">{{ voice.error() }}</p> }
+    </div>
+  } @else {
+    <p role="status">A comparação será disponibilizada quando houver áudios de sílabas isoladas revisados. Você pode continuar usando Explorar minha voz e a revisão visual dos tons.</p>
+  }
+</section>
+@if (example()) {
+  <section class="panel" aria-labelledby="comparison-curve-heading">
+    <h2 id="comparison-curve-heading">Movimento da voz</h2>
+    <div class="chart" aria-live="polite">
+      @let view = chart();
+      @if (reference().kind === 'loading' || attemptAnalysis().kind === 'loading') {
+        <p>Identificando o movimento da voz…</p>
+      } @else if (reference().kind === 'error' || !view) {
+        <p>Não conseguimos obter uma curva clara da referência. A escuta continua disponível.</p>
+      } @else if (view) {
+        <figure>
+          <figcaption>Variação da altura em relação ao início (semitons)</figcaption>
+          <svg viewBox="0 0 480 212" role="img"
+            [attr.aria-label]="'Movimento ao longo do trecho detectado. Referência tracejada. ' + (view.attemptPaths.length ? 'Sua voz em linha contínua. ' : '') + (view.observation ?? '')">
+            @for (tick of view.yTicks; track tick.y) {
+              <line class="gridline" [class.zero]="tick.height === 0" [attr.x1]="plot.left" [attr.y1]="tick.y" [attr.x2]="plot.right" [attr.y2]="tick.y"/>
+              <text class="tick" [attr.x]="plot.left - 8" [attr.y]="tick.y + 4" text-anchor="end">{{ tick.height > 0 ? '+' : '' }}{{ tick.height }}</text>
+            }
+            @for (tick of view.xTicks; track tick.x) {
+              <line class="gridline" [attr.x1]="tick.x" [attr.y1]="plot.top" [attr.x2]="tick.x" [attr.y2]="plot.bottom"/>
+              <text class="tick" [attr.x]="tick.x" [attr.y]="plot.bottom + 21" [attr.text-anchor]="tick.x === plot.left ? 'start' : tick.x === plot.right ? 'end' : 'middle'">{{ tick.label }}</text>
+            }
+            @for (path of view.attemptPaths; track $index) { <path class="attempt-line" [attr.d]="path"/> }
+            @for (path of view.referencePaths; track $index) { <path class="reference-line" [attr.d]="path"/> }
+          </svg>
+          <div class="legend"><span class="reference-key">Referência</span>@if (view.attemptPaths.length) { <span class="attempt-key">Sua voz</span> }</div>
+        </figure>
+        @if (view.attemptSpan; as span) {
+          <div class="focus-window">
+            <p class="muted">Trecho comparado da sua gravação: <strong>{{ span.start.toFixed(2).replace('.', ',') }}–{{ span.end.toFixed(2).replace('.', ',') }} s</strong> (de {{ span.duration.toFixed(2).replace('.', ',') }} s).</p>
+            <div class="focus-timeline" aria-hidden="true">
+              <div class="focus-range" [style.left.%]="100 * span.start / span.duration"
+                [style.width.%]="100 * (span.end - span.start) / span.duration"></div>
+            </div>
+          </div>
+        }
+        @if (view.attemptAmbiguous) {
+          <p>Há mais de um trecho com detecção parecida. O gráfico mostra o mais consistente; se não for a sílaba que você pronunciou, grave novamente.</p>
+        } @else if (view.attemptFocused) {
+          <p class="muted">Detecções afastadas ou incertas foram excluídas da comparação.</p>
+        }
+        <p class="muted">O gráfico alinha o trecho principal com voz, sem o silêncio anterior ou posterior. Os áudios permanecem completos. O zero é a altura inicial estimada de cada trecho: compare apenas o movimento. O tracejado identifica a referência e as lacunas ficam em branco.</p>
+        @if (example()!.syllables[0].realized === 3) {
+          <p class="muted">No 3º tom, compare o percurso pela escuta e pela curva, sem reduzir o movimento a uma subida ou descida única.</p>
+        } @else if (!view.referenceClear) {
+          <p class="muted">O movimento medido da referência não ficou suficientemente definido para uma observação automática.</p>
+        }
+        @if (!selected()) {
+          <p>Grave uma sílaba para adicionar sua curva ao gráfico.</p>
+        } @else if (attemptAnalysis().kind === 'error') {
+          <p>Não foi possível analisar o áudio gravado. Confira se ele pode ser ouvido e tente gravar novamente.</p>
+        } @else if (!view.attemptPaths.length) {
+          <p>Não encontramos altura suficiente para desenhar sua tentativa. Se o áudio estiver incompleto, aguarde “pode falar” na próxima gravação. Não precisa alongar a sílaba.</p>
+        } @else if (view.observation) {
+          <p class="observation"><strong>Observe:</strong> {{ view.observation }}</p>
+        } @else if (view.referenceClear && !view.attemptAmbiguous) {
+          <p>Compare pela escuta e pelo gráfico. Os dados da tentativa não permitem uma observação automática simples e confiável.</p>
+        }
+      }
+    </div>
+    @if (selected()) {
+      <label class="select-label" for="comparison-adjustment">O que você quer experimentar na próxima tentativa?</label>
+      <select id="comparison-adjustment" [value]="adjustment()" (change)="adjustment.set($any($event.target).value)">
+        <option value="">Escolher um ajuste (opcional)</option>
+        @for (option of adjustments; track option) { <option [value]="option">{{ option }}</option> }
+      </select>
+      <p class="muted">Uma curva parecida não garante que a palavra ou os sons estejam corretos.</p>
+    }
+    <p class="muted">O áudio e a análise ficam apenas nesta página. As duas últimas gravações do laboratório são mantidas e descartadas ao sair.</p>
+  </section>
+}

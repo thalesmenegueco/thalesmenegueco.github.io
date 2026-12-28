@@ -23,6 +23,10 @@ describe('Mandarin reading content', () => {
     return tokens.flat().filter((token) => token.word !== null);
   }
 
+  it('reserves tons for the tone laboratory route', () => {
+    expect(MANDARIN_TEXT_SOURCES.some(text => text.id === 'tons')).toBeFalse();
+  });
+
   it('keeps the lightweight home reading count in sync with the collection', () => {
     expect(LANGUAGE_TRACKS.find(track => track.id === 'mandarim')?.readingCount).toBe(MANDARIN_TEXTS.length);
   });

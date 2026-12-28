@@ -10,10 +10,10 @@ comportamento efetivamente implementado. Ao entregar uma etapa, atualizar ambos:
 (com estado e evidências) e os documentos locais afetados (com o comportamento real).
 
 O [roadmap de SEO](SEO_ROADMAP.md), validado em 2026-12-25, complementa este plano.
-A implementação da SEO-01 foi antecipada a pedido do usuário em 2026-12-26. O aceite
-visual/interativo da VD-02 continua pendente.
-Após o aceite da VD-02 e a consolidação das alterações pendentes, SEO-02–04 têm prioridade
-temporária para tornar o catálogo descobrível. Em seguida, retomar a VD-05; integrar
+A implementação da SEO-01 e da SEO-02 foi antecipada a pedido do usuário em 2026-12-26
+e 2026-12-27, respectivamente. O aceite visual/interativo da VD-02 continua pendente.
+A SEO-03 já foi validada localmente. A publicação e a SEO-04 têm prioridade temporária
+para tornar o catálogo descobrível. Em seguida, retomar a VD-05 e integrar
 SEO-05–08 às entregas de acessibilidade (VD-07), metadados (VD-09) e conexões (VD-10),
 sem duplicar implementações nem mudar a ordem didática interna.
 
@@ -390,10 +390,12 @@ ajuste. Atualizar os documentos locais apenas quando o comportamento/contrato re
 | 2026-12-25 | Roadmap de SEO validado | Prioridade temporária para SEO-01–04 após o aceite da VD-02 e o commit pendente. Integração com VD-07/09/10 registrada no [plano de SEO](SEO_ROADMAP.md). Nenhuma mudança de implementação nesta entrega. |
 | 2026-12-26 | VD-00 concluído | [B01–B12 executados](UX_DIDATICA_BASELINE.md#execução-da-vd-00-em-2026-12-26) no Chrome 159 em desktop e celular emulado; 27 capturas, 303 specs Karma aprovados, 1 ignorado e 0 falhas. Build otimizado com fallback de fontes. Quatro achados com reprodução, incluindo o bloqueio P0 de nomes acessíveis. |
 | 2026-12-26 | VD-01 concluído | [Aceite dirigido](UX_DIDATICA_BASELINE.md#aceite-da-vd-01-em-2026-12-26) em Cálculo, Experimentos e Línguas. Conferidas as sete questões e corrigido o corte de alternativas em telas estreitas. Curvas de posição e velocidade identificadas por traço e unidade. Progresso e gabaritos mantiveram seus IDs. |
+| 2026-12-27 | SEO-02 implementada conforme autorização | Metadados públicos derivados de catálogos, sem alterar conteúdo, fluxo didático, IDs ou progresso; os resumos leves podem ser reaproveitados pela VD-09. Revisão dos seis arquivos pendentes da SEO-01 e gate de 73 HTMLs aprovados. Aceites de navegação e publicação pendentes, sem commit nesta sessão. Ver [roadmap SEO](SEO_ROADMAP.md). |
+| 2026-12-27 | SEO-02 revisada e SEO-03 implementada | Navegação verificada no Chrome. Sitemap, robots.txt, página 404 e acesso direto aos experimentos importados verificados em preview HTTP local. Aceite após publicação pendente. Ver [roadmap SEO](SEO_ROADMAP.md). |
 
 **Próximos passos de aceite:** corrigir o bloqueio VD-00.1 e verificar a VD-02 em navegador
 pelos fluxos B25–B30, incluindo a checagem com leitor de tela. A matriz histórica registra
 quais casos ainda precisam de verificação. Após aceite do feedback e consolidação das
-alterações pendentes, priorizar SEO-02–04 conforme o [plano validado de SEO](SEO_ROADMAP.md).
+alterações pendentes, seguir com a SEO-04 conforme o [plano validado de SEO](SEO_ROADMAP.md).
 Retomar a próxima implementação didática pela VD-05 (prever → experimentar → comparar
 → explicar), sem antecipar VD-06 ou a expansão para os demais módulos.

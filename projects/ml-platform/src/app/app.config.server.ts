@@ -17,10 +17,11 @@ export const serverConfig = mergeApplicationConfig(appConfig, {
           );
         },
       },
+      { path: 'linguas/mandarim/tons', renderMode: RenderMode.Prerender },
       {
         path: 'linguas/mandarim/:textId',
         renderMode: RenderMode.Prerender,
-        fallback: PrerenderFallback.Client,
+        fallback: PrerenderFallback.None,
         async getPrerenderParams() {
           return MANDARIN_TEXT_SOURCES.map(text => ({ textId: text.id }));
         },

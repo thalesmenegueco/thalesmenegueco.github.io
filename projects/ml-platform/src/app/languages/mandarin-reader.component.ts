@@ -8,7 +8,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -46,7 +45,6 @@ export class MandarinReaderComponent {
   readonly session = inject(LearningSession);
 
   private readonly route = inject(ActivatedRoute);
-  private readonly pageTitle = inject(Title);
 
   /** Route parameter, kept live so a param change on the same route re-renders. */
   private readonly textId = toSignal(
@@ -79,9 +77,6 @@ export class MandarinReaderComponent {
         this.progress.visit(text.id);
         this.session.visit({ kind: 'reading', textId: text.id });
       });
-      this.pageTitle.setTitle(
-        text ? `${text.title} — Mandarim · VisuaLab` : 'Texto não encontrado — VisuaLab',
-      );
     });
   }
 

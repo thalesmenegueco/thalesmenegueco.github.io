@@ -44,8 +44,10 @@ proteção criptográfica contra alterações manuais do localStorage.
 
 ## Índice leve: não importar conteúdo na home
 
-`learning-index.json` contém apenas IDs e títulos de itens, passos e módulos,
-gerados do conteúdo real. Após adicionar, remover ou editar IDs/títulos:
+`learning-index.json` contém IDs e títulos de itens, passos e módulos, gerados do
+conteúdo real. Desde SEO-02, inclui também as perguntas iniciais dos experimentos e
+o nível HSK/teaser das leituras públicas para os metadados sem carregar conteúdo completo.
+Após adicionar, remover ou editar esses campos:
 
 ```sh
 # a partir de projects/ml-platform, com dependências do monorepo instaladas

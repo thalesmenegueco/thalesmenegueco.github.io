@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npx ng build ml-platform --configuration production",
+  "buildCommand": "npx ng build ml-platform --configuration production && node projects/ml-platform/scripts/verify-seo-build.cjs --write-discovery",
   "outputDirectory": "dist/ml-platform/browser",
   "installCommand": "npm ci",
   "git": {
@@ -9,9 +9,10 @@
     }
   },
   "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/experimentos/((?!(?:natureza|natureza-das-funcoes|matematica-dos-ciclos|da-ordem-ao-caos|realidade-em-bits|arquitetura-da-linguagem|quando-o-simples-se-torna-complexo)/)[a-z0-9-]{1,60})/([a-z0-9-]{1,60})",
       "destination": "/index.csr"
     }
   ]

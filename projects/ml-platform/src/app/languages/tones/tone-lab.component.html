@@ -1,0 +1,88 @@
+<div class="tone-lab" #lab>
+  <header>
+    <a routerLink="/linguas">← Línguas</a>
+    <button type="button" class="secondary" (click)="theme.toggle()">Tema {{ theme.light() ? 'escuro' : 'claro' }}</button>
+  </header>
+  <p class="eyebrow">Mandarim</p>
+  <h1>Laboratório de tons</h1>
+  <p class="intro">Como a altura da voz muda o significado? Explore sua voz, pratique reconhecer os tons e compare o movimento da sua voz com um exemplo.</p>
+  <nav class="modes" aria-label="Modalidades do laboratório">
+    <button type="button" class="secondary" [class.active]="mode() === 'explore'" [attr.aria-pressed]="mode() === 'explore'" (click)="setMode('explore')">Explorar minha voz</button>
+    <button type="button" class="secondary" [class.active]="mode() === 'listen'" [attr.aria-pressed]="mode() === 'listen'" (click)="setMode('listen')">Ouvir contrastes</button>
+    <button type="button" class="secondary" [class.active]="mode() === 'compare'" [attr.aria-pressed]="mode() === 'compare'" (click)="setMode('compare')">Comparar uma sílaba <span class="beta-badge">Beta</span></button>
+  </nav>
+  @if (mode() === 'listen') {
+    <app-tone-listening />
+  } @else if (mode() === 'compare') {
+    <app-tone-comparison />
+  } @else {
+  <section class="panel" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">Experimente com sua voz</h2>
+    <fieldset [disabled]="voice.state() !== 'idle'">
+      <legend>Qual movimento você pretende fazer?</legend>
+      <div class="choices">
+        @for (option of options; track option.id) {
+          <label [class.selected]="movement() === option.id">
+            <input type="radio" name="movement" [checked]="movement() === option.id" (change)="movement.set(option.id)">
+            {{ option.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+    @for (option of options; track option.id) {
+      @if (movement() === option.id) {
+        <p>{{ option.instruction }}</p>
+      }
+    }
+    <div class="capture">
+      <button type="button" class="primary" [class.stop]="voice.state() === 'recording'"
+        [disabled]="voice.state() === 'finishing'" (click)="captureAction()">
+        @switch (voice.state()) {
+          @case ('idle') { Gravar }
+          @case ('requesting') { Cancelar }
+          @case ('preparing') { Cancelar }
+          @case ('recording') { Parar gravação }
+          @case ('finishing') { Finalizando… }
+        }
+      </button>
+      <span class="duration">{{ voice.seconds().toFixed(1).replace('.', ',') }} / {{ maxSeconds }} s</span>
+    </div>
+    <p class="status" role="status">
+      @switch (voice.state()) {
+        @case ('requesting') { Aguardando permissão do microfone… }
+        @case ('preparing') { Preparando microfone… }
+        @case ('recording') { Microfone ativo · pode falar }
+        @case ('finishing') { Preparando áudio… }
+        @default { {{ exploreAttempts().length ? 'Pronto para ouvir ou gravar novamente.' : 'Microfone desligado.' }} }
+      }
+    </p>
+    @if (voice.error()) {
+      <p class="error" role="alert">{{ voice.error() }}</p>
+    }
+    <p class="muted">Até {{ maxSeconds }} segundos por tentativa. O áudio fica apenas nesta página e é apagado ao sair.</p>
+  </section>
+  <section class="panel" aria-labelledby="attempts-heading">
+    <h2 id="attempts-heading">Suas tentativas</h2>
+    @if (exploreAttempts().length === 0) {
+      <p class="muted">Sua gravação e a curva da voz aparecerão aqui.</p>
+    }
+    @for (attempt of exploreAttempts(); track attempt.id) {
+      <div class="attempt">
+        <div class="attempt-heading">
+          <strong>Tentativa {{ attempt.id }} · {{ attempt.duration | number:'1.0-1' }} s</strong>
+          <button class="secondary" type="button" (click)="discard(attempt.id)" [attr.aria-label]="'Apagar tentativa ' + attempt.id">Apagar</button>
+        </div>
+        <audio controls [attr.data-attempt]="attempt.id" [src]="attempt.url" [attr.aria-label]="'Ouvir tentativa ' + attempt.id" (play)="pauseOthers($event, lab)" (error)="playbackError.set(true)"></audio>
+        <app-pitch-contour [blob]="attempt.blob" />
+      </div>
+    }
+    @if (playbackError() && exploreAttempts().length) {
+      <p role="alert" class="error">Não foi possível reproduzir o áudio. Tente gravar novamente.</p>
+    }
+    @if (exploreAttempts().length) {
+      <p>Ao ouvir e observar a curva, o movimento correspondeu ao que você imaginou? Experimente outra vez.</p>
+      <p class="muted">Apenas as duas últimas gravações do laboratório são mantidas.</p>
+    }
+  </section>
+  }
+</div>

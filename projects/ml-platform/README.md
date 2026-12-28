@@ -21,13 +21,17 @@ lá — se este arquivo divergir de um deles, o outro está certo.
   simplificado/tradicional e glosas por palavra.
 - A parte difícil não é a UI: é o **pipeline de conteúdo gerado** — fonte imutável → contrato →
   geração → auditoria. Três camadas, descritas abaixo em cinco linhas.
-- **Nenhum comando roda desta pasta.** `package.json` e `angular.json` estão na **raiz do
-  monorepo**, dois níveis acima. Use `npx ng serve ml-platform`, nunca `ng serve`.
+- **Comandos do Angular rodam na raiz do monorepo**, dois níveis acima, onde ficam
+  `package.json` e `angular.json`. Use `npx ng serve ml-platform`.
 - **Build público:** `npx ng build ml-platform --configuration production` gera o HTML das
   páginas públicas em `dist/ml-platform/browser`. O fallback `index.csr.html` inicia o Angular
   em rotas resolvidas no navegador, como as lições de módulos importados. Ao mudar os catálogos,
   regenere o [índice leve de aprendizagem](src/app/progress/README.md), usado para reconhecer as
-  URLs públicas na navegação.
+  URLs públicas na navegação e gerar os metadados de cada atividade. A SEO-02 centraliza
+  título, descrição, canonical e Open Graph em `src/app/page-title-strategy.ts` e
+  `src/app/page-metadata.ts`, sem carregar o conteúdo integral na home. Após o build,
+  execute `node scripts/verify-seo-build.cjs --write-discovery` nesta pasta para conferir os
+  HTMLs e imagens públicas e gerar `sitemap.xml` e `robots.txt` no diretório de saída.
 - Estado hoje: **12 manifestos contratados, 1 lição com conteúdo gerado e auditado**. O módulo
   diz "1 de 7" na tela de propósito — a plataforma não finge que terminou o que não terminou.
 
@@ -206,6 +210,7 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 | [`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) | "o que melhorar na experiência e na didática, e em que ordem?" — diagnóstico holístico, backlog priorizado, dependências, critérios de aceite e registro de execução |
 | [`docs/UX_DIDATICA_BASELINE.md`](docs/UX_DIDATICA_BASELINE.md) | "o que foi verificado antes/depois da primeira entrega?" — matriz de fluxos, resultados automatizados e limitações |
 | [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md) | "como tornar os conteúdos públicos descobríveis na busca?" — diagnóstico, oito tarefas de SEO aprovadas, critérios de aceite e integração com UX/didática |
+| [`docs/TON_ROADMAP.md`](docs/TON_ROADMAP.md) | Laboratório de tons do mandarim — roadmap validado de TON-01 a TON-06, critérios de aceite e registro de execução |
 | [`src/app/studies/README.md`](src/app/studies/README.md) | "como a home e o menu orientam a jornada?" — âncoras, destaques, disponibilidade e metadados leves |
 | [`src/app/calculus/README.md`](src/app/calculus/README.md) | "como Cálculo distingue observação e checagem?" — formatos, correções conceituais e critérios locais |
 | [`src/app/lab/README.md`](src/app/lab/README.md) | "como funciona a seção de Experimentos?" — o que é um módulo, trilhas e filtros, o contrato JSON v1, como criar um e o registro de decisões |
@@ -304,15 +309,22 @@ Cada número abaixo traz a data em que foi medido; o gate é a fonte:
 
 ## Deploy
 
-Build e hospedagem são definidos na raiz do monorepo, não aqui: `../../vercel.json` roda
-`npx ng build ml-platform --configuration production` e publica `dist/ml-platform/browser`, com
-rewrite de tudo para `index.html` (é um SPA). O host canônico é `https://www.visualab.dev/`,
-declarado em [`src/index.html`](src/index.html) — o apex redireciona para o `www`.
+Na raiz do monorepo, `vercel.json` executa o build de produção e o gate que gera os arquivos
+de descoberta antes de publicar `dist/ml-platform/browser`. O host canônico usado nos metadados
+e no sitemap é `https://www.visualab.dev`, definido em
+[`src/app/page-metadata.ts`](src/app/page-metadata.ts).
 
-O CI (`../../.github/workflows/ci.yml`) roda em todo PR para `main`: o gate
-`validate:manifests` e `ng test` para os dois apps, mais um build de produção de cada um. Ou seja,
-um manifesto que cite seção inexistente ou uma fixture defasada **não passa no PR** — não depende
-de alguém lembrar de rodar o gate.
+As páginas públicas e os aliases são servidos pelos HTMLs pré-renderizados. A Vercel serve
+`404.html` para endereços inválidos. A exceção são URLs de Experimentos compatíveis com
+o contrato v1 cujo ID de módulo não está no catálogo empacotado. Elas recebem
+`index.csr.html` com `noindex` e o navegador decide se o módulo está salvo localmente.
+Para verificar respostas de um preview ou domínio após o deploy, rode
+`node scripts/verify-seo-build.cjs --origin https://www.visualab.dev` nesta pasta
+com o build local do mesmo código.
+
+O CI (`../../.github/workflows/ci.yml`) roda em todo PR para `main` com
+`validate:manifests`, `ng test` e builds de produção dos dois apps. O build do VisuaLab roda
+também o gate de SEO e gera o sitemap e o robots.txt.
 
 ## Convenções
 
@@ -326,8 +338,8 @@ de alguém lembrar de rodar o gate.
 
 ## Próximos passos
 
-**Ciclo prioritário:** a implementação da SEO-01 foi antecipada a pedido do usuário em
-2026-12-26. Concluir o aceite da VD-02, seguir com SEO-02–04, retomar a VD-05 e integrar SEO-05–08 às
+**Ciclo prioritário:** consolidar SEO-01–03, conferir o aceite dessas entregas após
+publicação, concluir o aceite da VD-02, seguir com SEO-04, retomar a VD-05 e integrar SEO-05–08 às
 melhorias transversais de UX e conteúdo. Acompanhar os dois planos em
 [`docs/UX_DIDATICA_ROADMAP.md`](docs/UX_DIDATICA_ROADMAP.md) e [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md).
 

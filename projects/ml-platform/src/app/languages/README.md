@@ -1,5 +1,37 @@
 # languages — a seção de Línguas (mandarim)
 
+[Laboratório de tons](../../../docs/TON_ROADMAP.md) — TON-01 e TON-02 aprovadas pelo usuário; TON-03 aceita como protótipo. Acesso pela rota direta `/linguas/mandarim/tons`. O protótipo em `tones/` fica fora do hub e dos índices públicos até o aceite do piloto TON-04. Captura local de até 10 segundos, duas tentativas em memória, sem vínculo com o progresso de leitura. Cada tentativa exibe a curva estimada de F0 após decodificação local; a opção “Mostrar trajeto estimado” exibe ligações tracejadas entre trechos separados por até 600 ms, com limites de salto e de perda de sinal. Apenas a linha contínua entra na contagem das medições. O plano é independente do piloto de áudio das histórias.
+
+A TON-03 acrescenta **Ouvir contrastes**: dez rodadas de escuta com duas
+alternativas, resposta revelada só após escutar e escolher, repetição sem
+avanço, revisão livre com curvas idealizadas e tom neutro contextual. A
+modalidade de escuta não usa o microfone nem o progresso de leitura. O
+catálogo `tones/tone-listening.ts` guarda referências e estado de revisão;
+os áudios sintéticos provisórios podem ser reproduzidos apenas no
+servidor de desenvolvimento. O build de produção oferece revisão visual
+enquanto não houver referências auditivas aprovadas. O fluxo foi
+implementado e aceito para a primeira versão; a revisão linguística
+continua pendente. Ver [roadmap](../../../docs/TON_ROADMAP.md) para proveniência,
+limitações e validação.
+
+A TON-04 acrescenta **Comparar uma sílaba** (beta, revisão adiada a pedido do usuário): oito exemplos isolados,
+reprodução original da referência e da tentativa, curvas medidas sobrepostas
+em tempo relativo e semitons a partir da altura inicial de cada voz.
+Sem calibração, a comparação é apenas de movimento, não de altura
+absoluta; não há pontuação. O aluno escolhe seu próximo ajuste, podendo
+alternar ou apagar tentativas. O gravador mantém duas gravações no total,
+vinculadas à exploração ou ao ID/versão do exemplo. Em produção,
+a comparação exige referências aprovadas e metadados de análise.
+A gravação confirma a prontidão do microfone antes de orientar a fala,
+e a comparação usa janelas de 40 ms com passo de 10 ms para sílabas
+breves; a exploração preserva 50/20 ms. Nenhum áudio gravado é transmitido.
+Antes de normalizar, a comparação seleciona o trecho principal pela
+continuidade, periodicidade e energia local; mostra sua posição no áudio
+original, sem recortar a gravação. As lacunas internas permanecem.
+Os critérios de observação,
+limitações do corpus sintético e pendências de aceite constam em
+[TON_ROADMAP.md](../../../docs/TON_ROADMAP.md).
+
 Um dos temas do laboratório VisuaLab: leitura guiada em chinês mandarim, com pinyin ligável,
 caracteres simplificados ou tradicionais, espaço entre palavras e o significado de cada palavra ao
 passar o mouse. Nada aqui passa pelo pipeline de lições de ML — o conteúdo é autorado, e o gate dele
@@ -377,7 +409,9 @@ O cartão distingue Iniciado de Lido · revisar. Abrir um texto nunca marca como
 de compreensão. O retorno volta à lista com seus filtros. A home retoma pelo ID válido
 da leitura; IDs removidos e valores inválidos são ignorados, com defaults para os apoios.
 O dicionário, parágrafos e imagens continuam lazy. Regenerar o índice leve após
-alterar IDs/títulos; ver [contrato](../progress/README.md).
+alterar IDs, títulos, nível HSK ou teaser; ver [contrato](../progress/README.md).
+A SEO-02 usa esses campos e a capa original da leitura para título, descrição e Open Graph,
+centralizados no roteamento. A troca de apoios ou tema não muda os metadados públicos.
 
 ## O que ainda não existe
 

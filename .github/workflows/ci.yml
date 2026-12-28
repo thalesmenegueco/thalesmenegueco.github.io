@@ -99,4 +99,5 @@ jobs:
             npx ng build portfolio --configuration production --base-href /
           else
             npx ng build ml-platform --configuration production
+            node projects/ml-platform/scripts/verify-seo-build.cjs --write-discovery
           fi

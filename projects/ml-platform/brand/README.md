@@ -4,12 +4,14 @@ A arte de origem do ícone do VisuaLab.
 
 Fica fora de [`../public/`](../public/) de propósito: o builder copia `public/`
 inteiro para o bundle que vai ao ar, e um PNG de 891 KB não tem o que fazer lá.
-Só o `.ico` derivado dele é publicado.
+São publicados o `.ico` e, desde SEO-02, uma versão JPEG de 640 × 640 para compartilhamento
+Open Graph nas páginas sem capa temática própria.
 
 | Arquivo | Papel |
 | :--- | :--- |
 | `visualab-icon.png` | Arte de origem — 1024×1024, RGB: um quadrado de cantos arredondados que sangra até as quatro bordas do canvas |
 | [`../public/favicon.ico`](../public/favicon.ico) | O que o navegador carrega: 16, 32 e 48 px em BMP, 64 e 128 px em PNG |
+| [`../public/img/seo/visualab.jpg`](../public/img/seo/visualab.jpg) | Imagem Open Graph de marca: 640×640, JPEG derivado da arte de origem, sem alteração visual do ícone |
 
 O `index.html` do app já declara `<link rel="icon" type="image/x-icon" href="favicon.ico">`,
 então trocar o `.ico` basta para trocar o ícone da aba — nada de HTML muda junto.

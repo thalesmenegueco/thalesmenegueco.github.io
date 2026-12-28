@@ -1,4 +1,4 @@
-// Build only lightweight IDs and labels for resume/progress. Run from any directory.
+// Build lightweight IDs, labels and public SEO summaries. Run from any directory.
 const { buildSync } = require('esbuild');
 const { writeFileSync } = require('node:fs');
 const path = require('node:path');
@@ -19,8 +19,8 @@ module.exports = {
     'calculo-processo': RC_CHARGING_PROCESS.stages.map(label),
     'fundamentos-teoria': [lesson({ ...FUNDAMENTOS_TEORIA_01, id: FUNDAMENTOS_TEORIA_01.lessonId })]
   },
-  lab: BUNDLED_LAB_MODULES.map(m => ({ id: m.id, title: m.title, lessons: m.lessons.map(label) })),
-  mandarin: MANDARIN_TEXT_SOURCES.map(label)
+  lab: BUNDLED_LAB_MODULES.map(m => ({ id: m.id, title: m.title, lessons: m.lessons.map(l => ({ ...label(l), question: l.question })) })),
+  mandarin: MANDARIN_TEXT_SOURCES.map(t => ({ ...label(t), level: t.level, teaser: t.teaser }))
 };
 `;
 const result = buildSync({ stdin: { contents: entry, resolveDir: root }, bundle: true,

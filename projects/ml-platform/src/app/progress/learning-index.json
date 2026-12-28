@@ -220,27 +220,33 @@
       "lessons": [
         {
           "id": "informacao",
-          "title": "O que é informação?"
+          "title": "O que é informação?",
+          "question": "Uma mensagem previsível pode trazer novidade?"
         },
         {
           "id": "bit",
-          "title": "O bit como unidade"
+          "title": "O bit como unidade",
+          "question": "Quantas perguntas de sim ou não são necessárias para localizar um objeto?"
         },
         {
           "id": "surpresa",
-          "title": "Probabilidade e surpresa"
+          "title": "Probabilidade e surpresa",
+          "question": "Por que um acontecimento raro carrega mais informação?"
         },
         {
           "id": "entropia",
-          "title": "Entropia de Shannon"
+          "title": "Entropia de Shannon",
+          "question": "Quando uma moeda produz a maior incerteza?"
         },
         {
           "id": "redundancia",
-          "title": "Entropia e redundância"
+          "title": "Entropia e redundância",
+          "question": "É possível representar uma mensagem usando menos símbolos?"
         },
         {
           "id": "log",
-          "title": "Logaritmos: a matemática da informação"
+          "title": "Logaritmos: a matemática da informação",
+          "question": "Como transformar crescimento exponencial em uma medida linear?"
         }
       ]
     },
@@ -250,27 +256,33 @@
       "lessons": [
         {
           "id": "entrada-e-saida",
-          "title": "Uma entrada, uma saída"
+          "title": "Uma entrada, uma saída",
+          "question": "Se você conhece a entrada de uma máquina, consegue prever a sua saída?"
         },
         {
           "id": "dominio-e-imagem",
-          "title": "O que pode entrar e sair?"
+          "title": "O que pode entrar e sair?",
+          "question": "Se a máquina aceita números negativos, ela também precisa produzir números negativos?"
         },
         {
           "id": "crescimento-linear",
-          "title": "Quando o crescimento é constante"
+          "title": "Quando o crescimento é constante",
+          "question": "Uma mesma mudança na entrada sempre produz a mesma mudança na saída?"
         },
         {
           "id": "raizes",
-          "title": "Onde a curva cruza o zero?"
+          "title": "Onde a curva cruza o zero?",
+          "question": "Qual entrada faz uma função devolver exatamente zero?"
         },
         {
           "id": "simetria-e-extremos",
-          "title": "A curva tem um espelho?"
+          "title": "A curva tem um espelho?",
+          "question": "É possível prever metade de uma curva conhecendo apenas a outra metade?"
         },
         {
           "id": "crescimento-nao-linear",
-          "title": "Crescer não significa crescer sempre do mesmo jeito"
+          "title": "Crescer não significa crescer sempre do mesmo jeito",
+          "question": "Uma função pode continuar crescendo e, ainda assim, mudar seu ritmo de crescimento?"
         }
       ]
     },
@@ -280,27 +292,33 @@
       "lessons": [
         {
           "id": "medindo-rotacoes",
-          "title": "Como medir uma volta?"
+          "title": "Como medir uma volta?",
+          "question": "O que a distância percorrida por um ponto em um círculo tem a ver com o ângulo de rotação?"
         },
         {
           "id": "projecoes",
-          "title": "Duas ondas nascem de um círculo"
+          "title": "Duas ondas nascem de um círculo",
+          "question": "Como uma rotação pode produzir dois movimentos de ida e volta?"
         },
         {
           "id": "periodicidade",
-          "title": "Quando uma curva volta a se repetir"
+          "title": "Quando uma curva volta a se repetir",
+          "question": "É possível prever toda uma onda observando apenas um ciclo?"
         },
         {
           "id": "amplitude",
-          "title": "A altura de uma onda"
+          "title": "A altura de uma onda",
+          "question": "Uma onda pode ficar mais alta sem completar seus ciclos mais rapidamente?"
         },
         {
           "id": "frequencia-e-periodo",
-          "title": "Quantos ciclos cabem em um segundo?"
+          "title": "Quantos ciclos cabem em um segundo?",
+          "question": "O que acontece com a duração de cada ciclo quando aumentamos a frequência?"
         },
         {
           "id": "fase",
-          "title": "O mesmo ciclo, em outro instante"
+          "title": "O mesmo ciclo, em outro instante",
+          "question": "Como duas ondas iguais podem atingir seus picos em momentos diferentes?"
         }
       ]
     },
@@ -310,27 +328,33 @@
       "lessons": [
         {
           "id": "iteracao",
-          "title": "Quando a saída se torna a entrada"
+          "title": "Quando a saída se torna a entrada",
+          "question": "O que acontece quando usamos repetidamente o resultado de uma função como sua próxima entrada?"
         },
         {
           "id": "pontos-fixos",
-          "title": "Quando a mudança desaparece"
+          "title": "Quando a mudança desaparece",
+          "question": "Uma sequência de transformações pode terminar sempre perto do mesmo número?"
         },
         {
           "id": "ciclos",
-          "title": "De um estado a vários estados"
+          "title": "De um estado a vários estados",
+          "question": "E se a trajetória não se fixar em um número, mas repetir uma sequência?"
         },
         {
           "id": "bifurcacoes",
-          "title": "Um mapa de muitos futuros"
+          "title": "Um mapa de muitos futuros",
+          "question": "Como uma pequena alteração na regra pode mudar a estrutura de uma trajetória?"
         },
         {
           "id": "comportamento-caotico",
-          "title": "A ordem escondida no caos"
+          "title": "A ordem escondida no caos",
+          "question": "Uma regra determinística pode gerar uma sequência que parece irregular?"
         },
         {
           "id": "sensibilidade",
-          "title": "O efeito de uma diferença quase invisível"
+          "title": "O efeito de uma diferença quase invisível",
+          "question": "Quanto tempo duas trajetórias quase idênticas conseguem permanecer próximas?"
         }
       ]
     },
@@ -340,27 +364,33 @@
       "lessons": [
         {
           "id": "mundo-em-pixels",
-          "title": "O mundo em pixels"
+          "title": "O mundo em pixels",
+          "question": "Quanto da paisagem desaparece quando diminuímos o número de pixels?"
         },
         {
           "id": "tons-de-cinza",
-          "title": "Quantos tons existem?"
+          "title": "Quantos tons existem?",
+          "question": "Com apenas um bit por pixel, como uma paisagem pode ser representada?"
         },
         {
           "id": "matematica-das-cores",
-          "title": "A matemática das cores"
+          "title": "A matemática das cores",
+          "question": "Como três números conseguem representar milhões de cores?"
         },
         {
           "id": "menos-dados-mesma-imagem",
-          "title": "Menos dados, mesma imagem"
+          "title": "Menos dados, mesma imagem",
+          "question": "É possível diminuir o tamanho de uma imagem sem perder um único pixel?"
         },
         {
           "id": "preco-da-simplificacao",
-          "title": "O preço da simplificação"
+          "title": "O preço da simplificação",
+          "question": "Quanto de precisão podemos descartar antes de perceber a diferença?"
         },
         {
           "id": "reconstruindo-a-realidade",
-          "title": "Reconstruindo a realidade"
+          "title": "Reconstruindo a realidade",
+          "question": "Uma imagem ampliada contém novamente os detalhes que foram descartados?"
         }
       ]
     },
@@ -370,27 +400,33 @@
       "lessons": [
         {
           "id": "impressao-digital",
-          "title": "A impressão digital de uma língua"
+          "title": "A impressão digital de uma língua",
+          "question": "Se você recebesse um texto em uma escrita desconhecida, o que conseguiria descobrir antes de saber o que ele significa?"
         },
         {
           "id": "lei-de-zipf",
-          "title": "Palavras não são igualmente prováveis"
+          "title": "Palavras não são igualmente prováveis",
+          "question": "Por que algumas palavras reaparecem tantas vezes e outras aparecem apenas uma vez?"
         },
         {
           "id": "surpresa-da-proxima-palavra",
-          "title": "A surpresa da próxima palavra"
+          "title": "A surpresa da próxima palavra",
+          "question": "Saber a palavra anterior pode mudar a probabilidade da próxima?"
         },
         {
           "id": "redundancia",
-          "title": "A linguagem é redundante?"
+          "title": "A linguagem é redundante?",
+          "question": "Quanto de um texto você consegue compreender quando algumas palavras desaparecem?"
         },
         {
           "id": "cadeias-de-markov",
-          "title": "É possível gerar uma língua?"
+          "title": "É possível gerar uma língua?",
+          "question": "Uma máquina que só aprendeu frequências de palavras pode produzir algo parecido com um texto?"
         },
         {
           "id": "informacao-sem-significado",
-          "title": "A informação sem o significado"
+          "title": "A informação sem o significado",
+          "question": "É possível medir a incerteza de um texto sem compreender o que ele diz?"
         }
       ]
     },
@@ -400,19 +436,23 @@
       "lessons": [
         {
           "id": "uma-celula-um-universo",
-          "title": "Uma célula, um universo"
+          "title": "Uma célula, um universo",
+          "question": "Como um triângulo cheio de outros triângulos pode surgir de uma única célula?"
         },
         {
           "id": "um-mundo-de-regras",
-          "title": "Um mundo de 256 regras"
+          "title": "Um mundo de 256 regras",
+          "question": "O que acontece quando trocamos apenas a regra que governa o universo das células?"
         },
         {
           "id": "uma-pequena-diferenca",
-          "title": "Uma pequena diferença inicial"
+          "title": "Uma pequena diferença inicial",
+          "question": "Uma única célula adicional consegue mudar o futuro de uma região inteira?"
         },
         {
           "id": "ordem-sem-organizador",
-          "title": "Ordem sem um organizador"
+          "title": "Ordem sem um organizador",
+          "question": "Como um padrão pode se deslocar sem que nenhuma célula se mova de lugar?"
         }
       ]
     }
@@ -420,91 +460,135 @@
   "mandarin": [
     {
       "id": "hsk1-meu-domingo",
-      "title": "Meu domingo"
+      "title": "Meu domingo",
+      "level": 1,
+      "teaser": "Frutas compradas, um livro lido, e a família em casa."
     },
     {
       "id": "hsk1-quem-e-wang-ming",
-      "title": "Quem é Wang Ming?"
+      "title": "Quem é Wang Ming?",
+      "level": 1,
+      "teaser": "Um nome, uma pergunta e uma resposta inesperada."
     },
     {
       "id": "hsk2-mudanca",
-      "title": "Mudança"
+      "title": "Mudança",
+      "level": 2,
+      "teaser": "Uma cidade nova, nenhum amigo — e depois."
     },
     {
       "id": "hsk2-cha",
-      "title": "O chá"
+      "title": "O chá",
+      "level": 2,
+      "teaser": "Uma bebida, um costume e um gesto de recepção."
     },
     {
       "id": "hsk3-chaves",
-      "title": "As chaves"
+      "title": "As chaves",
+      "level": 3,
+      "teaser": "A pressa de sair de casa e um bolso que ninguém olhou."
     },
     {
       "id": "hsk3-primeiro-jiaozi",
-      "title": "Primeira vez fazendo jiaozi"
+      "title": "Primeira vez fazendo jiaozi",
+      "level": 3,
+      "teaser": "Pastéis tortos, uma lição de humildade e um cheiro bom."
     },
     {
       "id": "hsk4-trem-perdido",
-      "title": "O trem que perdi"
+      "title": "O trem que perdi",
+      "level": 4,
+      "teaser": "Meia hora de atraso e um reencontro de dez anos."
     },
     {
       "id": "hsk4-agua-quente",
-      "title": "Por que água quente?"
+      "title": "Por que água quente?",
+      "level": 4,
+      "teaser": "O copo de água quente no restaurante tem uma história."
     },
     {
       "id": "hsk5-duas-noticias",
-      "title": "Uma boa e uma má notícia"
+      "title": "Uma boa e uma má notícia",
+      "level": 5,
+      "teaser": "Sexta-feira, fim de expediente, e um plano que ainda não começou."
     },
     {
       "id": "hsk5-vermelho-do-ano-novo",
-      "title": "O vermelho do Ano Novo"
+      "title": "O vermelho do Ano Novo",
+      "level": 5,
+      "teaser": "Por que tudo fica vermelho quando o ano vira."
     },
     {
       "id": "hsk1-gato-no-computador",
-      "title": "O gato no computador"
+      "title": "O gato no computador",
+      "level": 1,
+      "teaser": "Muito trabalho para fazer e um amigo que quer atenção."
     },
     {
       "id": "hsk1-xicara-de-cafe",
-      "title": "Uma xícara de café"
+      "title": "Uma xícara de café",
+      "level": 1,
+      "teaser": "Uma cafeteria nova perto da escola e uma palavra aprendida."
     },
     {
       "id": "hsk2-numeros-e-sorte",
-      "title": "Números e sorte"
+      "title": "Números e sorte",
+      "level": 2,
+      "teaser": "Por que o oito é tão desejado e o quatro é evitado."
     },
     {
       "id": "hsk2-guarda-chuva",
-      "title": "O guarda-chuva"
+      "title": "O guarda-chuva",
+      "level": 2,
+      "teaser": "Chuva lá fora, nenhum guarda-chuva e um colega que aparece."
     },
     {
       "id": "hsk3-cardapio-dificil",
-      "title": "O prato recomendado"
+      "title": "O prato recomendado",
+      "level": 3,
+      "teaser": "Um menu longo demais e a confiança cega no garçom."
     },
     {
       "id": "hsk3-danca-da-praca",
-      "title": "A dança da praça"
+      "title": "A dança da praça",
+      "level": 3,
+      "teaser": "Música alta ao cair da tarde e senhoras cheias de energia."
     },
     {
       "id": "hsk4-livro-antigo",
-      "title": "O cartão-postal no livro usado"
+      "title": "O cartão-postal no livro usado",
+      "level": 4,
+      "teaser": "Um sebo de esquina e uma mensagem esquecida há vinte anos."
     },
     {
       "id": "hsk3-toco-e-o-coelho",
-      "title": "O toco e o coelho"
+      "title": "O toco e o coelho",
+      "level": 3,
+      "teaser": "Um coelho bateu no toco por acaso — e o agricultor largou o trabalho."
     },
     {
       "id": "hsk3-cobra-e-os-pes",
-      "title": "Os pés da cobra"
+      "title": "Os pés da cobra",
+      "level": 3,
+      "teaser": "Uma jarra de vinho, um desenho de cobra e dois pés a mais."
     },
     {
       "id": "hsk4-sapo-no-poco",
-      "title": "O sapo do poço"
+      "title": "O sapo do poço",
+      "level": 4,
+      "teaser": "Um sapo feliz no fundo do poço descobre que existe mar."
     },
     {
       "id": "hsk2-huo-dao-lao",
-      "title": "Mais uma vez"
+      "title": "Mais uma vez",
+      "level": 2,
+      "teaser": "Um aprendiz desanimado, uma senhora no parque e uma frase que ela diz uma vez só."
     },
     {
       "id": "hsk2-ultimo-bolo",
-      "title": "O último pedaço de bolo"
+      "title": "O último pedaço de bolo",
+      "level": 2,
+      "teaser": "Amanhã eu começo a dieta. Sempre amanhã."
     }
   ]
 }

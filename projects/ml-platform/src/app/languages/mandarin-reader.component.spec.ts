@@ -210,13 +210,6 @@ describe('MandarinReaderComponent', () => {
     expect(element.querySelector('.glossary-zh')?.textContent).toContain('今天');
   });
 
-  it('sets the page title from the reading', () => {
-    create(sample.id);
-
-    expect(document.title).toContain('Meu domingo');
-    expect(document.title).toContain('VisuaLab');
-  });
-
   it('puts the same light/dark toggle on top of the reading', () => {
     const { fixture, element } = create(sample.id, 'dark');
     const host = fixture.nativeElement as HTMLElement;

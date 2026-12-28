@@ -1,0 +1,144 @@
+<section class="panel" aria-labelledby="listening-heading">
+  <h2 id="listening-heading">Ouvir contrastes</h2>
+  @if (preview) {
+    <p class="notice">Áudio sintético de teste, ainda sem revisão de pronúncia por um falante de mandarim. Use esta atividade para experimentar a dinâmica, não como referência definitiva.</p>
+  } @else if (!canListen()) {
+    <p class="notice">Os áudios de referência ainda aguardam revisão. A exploração visual está disponível.</p>
+  }
+  <!-- No loaded source, controls or answer label until an explicit play action. -->
+  <audio #player preload="none" hidden aria-label="Áudio da atividade" (ended)="ended()" (error)="failed()"></audio>
+
+  @switch (view()) {
+    @case ('start') {
+      <p #stepHeading tabindex="-1">Ouça uma sílaba, escolha entre dois movimentos e confira o pinyin e o significado. Comece com <span lang="zh-Latn">ma</span>, passe para <span lang="zh-Latn">yi</span> e experimente palavras.</p>
+      <div class="actions">
+        @if (canListen()) {
+          <button class="primary" type="button" (click)="start()">Começar escuta</button>
+        }
+        <button class="secondary" type="button" (click)="showReview()">Explorar os tons</button>
+      </div>
+      <p class="muted">Não precisa de microfone. Você pode repetir o áudio quantas vezes quiser.</p>
+    }
+    @case ('quiz') {
+      @if (round(); as item) {
+        <div class="round-progress" role="status">
+          <span>Rodada {{ position() + 1 }} de {{ rounds().length }}</span>
+          <span>{{ item.syllables.length > 1 ? 'Em contexto' : item.syllables[0].base === 'ma' ? 'Primeira base' : 'Nova base' }}</span>
+        </div>
+        @if (state().answer === null) {
+          <h3 #stepHeading class="question" tabindex="-1">@if (item.syllables.length === 1) {
+            Qual movimento você ouve?
+          } @else {
+            Qual é o tom da <em class="target-syllable">segunda</em> sílaba?
+          }</h3>
+        } @else {
+          <h3 class="question">@if (item.syllables.length === 1) {
+            Qual movimento você ouve?
+          } @else {
+            Qual é o tom da <em class="target-syllable">segunda</em> sílaba?
+          }</h3>
+        }
+        <div class="actions">
+          <button type="button" class="primary" (click)="play(item)">
+            {{ playingId() === item.id ? 'Parar áudio' : state().heard ? 'Ouvir novamente' : 'Ouvir áudio' }}
+          </button>
+        </div>
+        @if (!state().heard && state().answer === null) {
+          <p class="muted">Escute o áudio inteiro antes de escolher.</p>
+        }
+        <fieldset [disabled]="!state().heard || state().answer !== null">
+          <legend>Escolha uma das alternativas</legend>
+          <div class="answers">
+            @for (tone of choices(); track tone) {
+              <button type="button" class="answer" [attr.aria-pressed]="state().answer === tone" [class.selected]="state().answer === tone" (click)="choose(tone)">
+                <span class="answer-name">{{ descriptions[tone].name }}</span>
+                <span>{{ descriptions[tone].movement }}</span>
+              </button>
+            }
+          </div>
+        </fieldset>
+        @if (state().answer !== null) {
+          <div class="feedback" aria-live="polite">
+            <h3 #stepHeading tabindex="-1">{{ state().answer === answerFor(item) ? 'Você reconheceu o tom!' : 'Vamos conferir o movimento.' }}</h3>
+            @if (state().answer !== answerFor(item)) {
+              <p>Sua escolha: {{ descriptions[state().answer!].name }}.</p>
+            }
+            <p><span class="hanzi" lang="zh-Hans">{{ item.text }}</span> <span class="pinyin" lang="zh-Latn">{{ item.pinyin }}</span> · {{ item.meaning }}</p>
+            @if (item.syllables.length > 1) {
+              <div class="syllables">
+                @for (syllable of item.syllables; track $index) {
+                  <span [class.target]="$index === item.targetIndex">
+                    <strong lang="zh-Latn">{{ syllable.pinyin }}</strong>
+                    {{ descriptions[syllable.realized].name }}
+                  </span>
+                }
+              </div>
+            }
+            <p><strong>{{ descriptions[answerFor(item)].name }} — {{ descriptions[answerFor(item)].movement }}.</strong> {{ descriptions[answerFor(item)].hint }}</p>
+            @if (descriptions[answerFor(item)].contour; as path) {
+              <svg viewBox="0 0 100 55" class="feedback-contour" role="img" [attr.aria-label]="'Contorno didático: ' + descriptions[answerFor(item)].movement">
+                <path class="guide" d="M 5 10 H 95 M 5 30 H 95 M 5 50 H 95"/>
+                <path class="contour" [attr.d]="path"/>
+              </svg>
+              <p class="muted">Desenho idealizado, não é uma medição do áudio.</p>
+            }
+            <button type="button" class="primary" (click)="next()">{{ position() + 1 === rounds().length ? 'Ver resultado' : 'Próxima rodada' }}</button>
+          </div>
+        }
+        <div class="actions footer-actions">
+          <button type="button" class="secondary" (click)="back()">Sair da rodada</button>
+        </div>
+      }
+    }
+    @case ('complete') {
+      <div role="status">
+        <h3 #stepHeading tabindex="-1">Rodada concluída</h3>
+        <p>Você reconheceu {{ correct() }} de {{ rounds().length }} exemplos na primeira escolha. Vale repetir os contrastes que ainda confundem você.</p>
+        <p class="muted">O resultado é apenas desta sessão com áudio de teste; não avalia sua pronúncia.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" (click)="start()">Nova rodada</button>
+        <button type="button" class="secondary" (click)="showReview()">Revisar os tons</button>
+      </div>
+    }
+    @case ('review') {
+      <p #stepHeading tabindex="-1">Compare os movimentos. Os desenhos são idealizados; na fala real, a altura e a duração podem variar.</p>
+      <div class="tone-grid">
+        @for (tone of tones; track tone) {
+          <article class="tone-card">
+            <h3>{{ descriptions[tone].name }} <span>{{ descriptions[tone].movement }}</span></h3>
+            @if (descriptions[tone].contour; as path) {
+              <svg viewBox="0 0 100 55" role="img" [attr.aria-label]="'Contorno didático: ' + descriptions[tone].movement">
+                <path class="guide" d="M 5 10 H 95 M 5 30 H 95 M 5 50 H 95"/>
+                <path class="contour" [attr.d]="path"/>
+              </svg>
+            }
+            <p>{{ descriptions[tone].hint }}</p>
+            @for (item of examplesFor(tone); track item.id) {
+              <div class="example">
+                <div><span class="hanzi" lang="zh-Hans">{{ item.text }}</span> <strong lang="zh-Latn">{{ item.pinyin }}</strong><small>{{ item.meaning }}</small></div>
+                @if (available(item)) {
+                  <button type="button" class="secondary" [attr.aria-label]="(playingId() === item.id ? 'Parar ' : 'Ouvir ') + item.pinyin" (click)="play(item)">
+                    {{ playingId() === item.id ? 'Parar' : 'Ouvir' }}
+                  </button>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+      <div class="actions footer-actions">
+        @if (canListen()) {
+          <button type="button" class="primary" (click)="start()">Praticar escuta</button>
+        }
+        <button type="button" class="secondary" (click)="back()">Voltar</button>
+      </div>
+    }
+  }
+  @if (audioError()) {
+    <p class="error" role="alert">Não foi possível reproduzir este áudio. Tente novamente ou explore os tons visualmente.</p>
+    @if (view() === 'quiz') {
+      <button type="button" class="secondary" (click)="showReview()">Explorar os tons</button>
+    }
+  }
+</section>

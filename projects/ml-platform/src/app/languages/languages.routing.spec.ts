@@ -3,6 +3,8 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { LanguageHubComponent } from './language-hub.component';
+import { COMPARISON_ANALYZER } from './tones/tone-comparison.component';
+import { ToneLabComponent } from './tones/tone-lab.component';
 import { MandarinReaderComponent } from './mandarin-reader.component';
 
 /**
@@ -23,7 +25,7 @@ describe('languages routing', () => {
   afterEach(() => localStorage.clear());
 
   it('declares the hub and the reader as lazy routes', () => {
-    for (const path of ['linguas', 'linguas/mandarim/:textId']) {
+    for (const path of ['linguas', 'linguas/mandarim/tons', 'linguas/mandarim/:textId']) {
       const route = languageRoute(path);
 
       expect(route).withContext(path).toBeTruthy();
@@ -39,6 +41,50 @@ describe('languages routing', () => {
     expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(
       LanguageHubComponent,
     );
+  });
+
+  it('renders the tone prototype without treating tons as a story', async () => {
+    const harness = await RouterTestingHarness.create();
+    const lab = await harness.navigateByUrl('/linguas/mandarim/tons', ToneLabComponent);
+    expect(lab.voice.state()).toBe('idle');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Laboratório de tons');
+    expect(harness.routeNativeElement?.querySelector('audio')).toBeNull();
+    await harness.navigateByUrl('/linguas/mandarim/hsk1-meu-domingo', MandarinReaderComponent);
+    expect(lab.voice.attempts()).toEqual([]);
+  });
+
+  it('switches to listening and visual review without accessing the microphone', async () => {
+    const harness = await RouterTestingHarness.create();
+    const lab = await harness.navigateByUrl('/linguas/mandarim/tons', ToneLabComponent);
+    const start = spyOn(lab.voice, 'start');
+    lab.setMode('listen');
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('app-tone-listening')).toBeTruthy();
+    expect(harness.routeNativeElement?.querySelector('#practice-heading')).toBeNull();
+    expect(lab.voice.state()).toBe('idle');
+    expect(start).not.toHaveBeenCalled();
+    lab.setMode('explore');
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('#practice-heading')).toBeTruthy();
+    expect(lab.voice.state()).toBe('idle');
+  });
+
+  it('opens isolated comparison without requesting microphone access', async () => {
+    TestBed.overrideProvider(COMPARISON_ANALYZER, { useValue: {
+      reference: async () => ({ duration: .5, frames: [] }),
+      attempt: async () => ({ duration: .5, frames: [] }),
+    } });
+    const harness = await RouterTestingHarness.create();
+    const lab = await harness.navigateByUrl('/linguas/mandarim/tons', ToneLabComponent);
+    const start = spyOn(lab.voice, 'start');
+    lab.setMode('compare');
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('app-tone-comparison')).toBeTruthy();
+    expect(start).not.toHaveBeenCalled();
+    lab.setMode('listen');
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('app-tone-comparison')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-tone-listening')).toBeTruthy();
   });
 
   it('opens a reading at /linguas/mandarim/:textId', async () => {

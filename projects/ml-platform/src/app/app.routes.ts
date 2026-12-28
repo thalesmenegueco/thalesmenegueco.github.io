@@ -64,13 +64,11 @@ const moduleRoutes: Routes = STUDY_SUBJECTS.flatMap((subject) =>
       {
         path: module.route.replace(/^\//, ''),
         loadComponent,
-        title: module.title,
         data: { section: sectionForSubject(subject.id), canonicalPath: module.route },
       },
       {
         path: `curso/${subject.id}/${module.kind}/${module.id}`,
         loadComponent,
-        title: module.title,
         data: { section: sectionForSubject(subject.id), canonicalPath: module.route },
       },
     ];
@@ -90,8 +88,12 @@ const languageRoutes: Routes = [
       import('./languages/language-hub.component').then(
         (m) => m.LanguageHubComponent,
       ),
-    title: 'VisuaLab — Línguas',
     data: { section: 'linguas', canonicalPath: '/linguas' },
+  },
+  {
+    path: 'linguas/mandarim/tons',
+    loadComponent: () => import('./languages/tones/tone-lab.component').then(m => m.ToneLabComponent),
+    data: { section: 'linguas' },
   },
   {
     path: 'linguas/mandarim/:textId',
@@ -99,7 +101,6 @@ const languageRoutes: Routes = [
       import('./languages/mandarin-reader.component').then(
         (m) => m.MandarinReaderComponent,
       ),
-    title: 'Leitura · Mandarim',
     data: { section: 'linguas' },
   },
 ];
@@ -114,14 +115,12 @@ const labRoutes: Routes = [
   {
     path: 'experimentos',
     loadComponent: () => import('./lab/lab-hub.component').then((m) => m.LabHubComponent),
-    title: 'VisuaLab — Experimentos',
     data: { section: 'experimentos', canonicalPath: '/experimentos' },
   },
   {
     path: 'experimentos/:moduleId/:lessonId',
     loadComponent: () =>
       import('./lab/lab-lesson.component').then((m) => m.LabLessonComponent),
-    title: 'Experimento · VisuaLab',
     data: { section: 'experimentos' },
   },
 ];
@@ -133,11 +132,13 @@ export const routes: Routes = [
   {
     path: '',
     component: StudiesComponent,
-    title: 'VisuaLab — Aprender explorando',
     data: { canonicalPath: '/' },
   },
   ...moduleRoutes,
   ...languageRoutes,
   ...labRoutes,
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    loadComponent: () => import('./not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

@@ -11,8 +11,9 @@ import naturezaDasFuncoes from './modules/natureza-das-funcoes.json';
  * The modules that ship with the site, one JSON file each in `./modules/`.
  *
  * Adding a module is dropping its JSON next to the others and importing it
- * here, then assigning its id to one or more entries in lab-tracks.ts. There is no routing work. The imports are
- * cast rather than typed because TypeScript widens JSON literals; the shape is
+ * here, then assigning its id to one or more entries in lab-tracks.ts. See the
+ * README for the learning index and the static host's reserved module IDs.
+ * The imports are cast rather than typed because TypeScript widens JSON literals; the shape is
  * enforced by `lab-content.spec.ts`, which runs every module through
  * `validateLabModule`.
  */

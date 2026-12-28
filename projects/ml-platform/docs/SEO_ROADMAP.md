@@ -1,7 +1,8 @@
 # VisuaLab — plano de evolução de SEO
 
 **Origem:** análise técnica e editorial de 2026-12-25.  
-**Estado:** plano validado pelo usuário em 2026-12-25, SEO-01 implementada com publicação pendente.
+**Estado:** plano validado pelo usuário em 2026-12-25. SEO-01–03 implementadas e
+verificadas localmente. Publicação e aceite em produção pendentes.
 
 **Objetivo:** facilitar a descoberta orgânica dos conteúdos educacionais do VisuaLab, preservando a experiência interativa, a autonomia e a privacidade do aluno.
 
@@ -71,7 +72,7 @@ dos módulos; URLs individuais são uma possibilidade futura, não requisito ime
 | ID | Tarefa | Prioridade | Depende de |
 | --- | --- | --- | --- |
 | SEO-01 | Pré-renderização das páginas e correção canônica | Crítica | Implementação antecipada a pedido do usuário em 2026-12-26 |
-| SEO-02 | Metadados individuais e Open Graph | Alta | SEO-01 |
+| SEO-02 | Metadados individuais e Open Graph | Alta | SEO-01; implementação autorizada em 2026-12-27 |
 | SEO-03 | Sitemap, robots.txt e tratamento de URLs inválidas | Alta | SEO-01, SEO-02 |
 | SEO-04 | Google Search Console e acompanhamento da indexação | Alta | Publicação de SEO-01–03 |
 | SEO-05 | Dados estruturados e hierarquia de conteúdo | Média | SEO-01–03; VD-09 quando pertinente |
@@ -103,14 +104,15 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
   limitações de ambiente ou hidratação/ativação.
 - **Funcionamento:** o Angular gera os HTMLs com `outputMode: static`, a partir das rotas de
   cursos e dos catálogos de Experimentos e mandarim. Os aliases servem o mesmo conteúdo com
-  canonical da rota representativa. A Vercel usa `index.csr.html` como fallback para rotas sem
-  HTML próprio, incluindo experimentos importados. No navegador, o Angular inicializa a página
+  canonical da rota representativa. Desde SEO-03, a Vercel usa `index.csr.html` como fallback
+  para URLs que podem apontar a experimentos importados. No navegador, o Angular inicializa a página
   e lê as preferências e o progresso locais. A hidratação do DOM estático está desativada para
   permitir que esse estado pessoal escolha a vista inicial.
 
 ### SEO-02 — Metadados individuais e Open Graph
 
-- [ ] **Pendente.**
+- [ ] **Implementada em 2026-12-27.** HTML estático e navegação verificados localmente.
+  Aceite em produção pendente.
 - **Implementação:** gerar títulos, metadescrições, metadados Open Graph (incluindo URL e imagem
   apropriada) por página pública, derivados de sua fonte de conteúdo; fallback de marca.
   Manter pt-BR como idioma geral, identificar trechos em chinês quando pertinente e atualizar
@@ -122,10 +124,23 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
   acidental nem resíduos de navegação anterior. HTML e DOM concordam sobre a URL e
   metadados; imagens de compartilhamento existentes, com URLs absolutas. O Google pode
   gerar seus próprios snippets e títulos; as propostas não garantem aparência na busca.
+- **Funcionamento:** `page-metadata.ts` resolve dados públicos; `PageTitleStrategy` é a
+  autoridade única para o `<title>`, description, canonical e Open Graph, tanto no SSG
+  quanto na navegação. Cursos derivam título/descrição de `STUDY_SUBJECTS`; experimentos
+  usam título e pergunta de abertura, sem antecipar respostas; o mandarim usa título, HSK,
+  teaser e capa original. O índice leve gerado inclui somente esses campos adicionais,
+  sem importar widgets, narrativas completas ou dicionário no bundle inicial. Hubs e home
+  têm metadados próprios; páginas sem capa usam `img/seo/visualab.jpg` (marca, 640×640).
+  Aliases e filtros mantêm os dados da URL canônica. Leituras inválidas e experimentos
+  não públicos não recebem canonical/og:url e recebem `noindex` após navegação; nenhum
+  conteúdo importado é usado para gerar metadados. O tratamento HTTP de 404 está na SEO-03.
+- **Gate:** após build, executar `node scripts/verify-seo-build.cjs` nesta pasta
+  (ou fornecer o diretório `browser` como argumento). Verifica inventário, unicidade de
+  títulos/descrições, tags, coerência canônica, locale e existência das imagens.
 
 ### SEO-03 — Sitemap, robots.txt e tratamento de URLs inválidas
 
-- [ ] **Pendente.**
+- [ ] **Implementada e verificada localmente em 2026-12-27.** Aceite em produção pendente.
 - **Implementação:** gerar `sitemap.xml` automaticamente a partir das URLs públicas canônicas;
   criar `robots.txt` com referência ao sitemap e permitir rastreamento dos recursos necessários.
   Excluir aliases, filtros, fragmentos, importados locais, erros e conteúdo indisponível.
@@ -136,6 +151,21 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
   que retorna 200. Arquivos acessíveis em produção; testes de paridade do inventário e de
   respostas HTTP (páginas válidas, aliases e inválidas). Registrar impedimentos de hospedagem
   ou compatibilidade com módulos locais, sem declarar aceite completo se persistirem.
+- **Funcionamento:** o build da Vercel e o CI executam o gate com `--write-discovery`.
+  Após conferir os HTMLs, o script gera `sitemap.xml` a partir dos catálogos e
+  `robots.txt` libera o rastreamento e informa a URL do sitemap. Os aliases de cursos
+  continuam servindo o HTML com canonical da rota representativa. A Vercel usa
+  `404.html` para os demais endereços inválidos, incluindo leituras inexistentes e
+  lições ausentes de módulos empacotados. Na navegação interna, o Angular oferece
+  links de recuperação em vez de redirecionar a home.
+- **Limite do fallback:** URLs de lição com IDs v1 e módulo fora do catálogo empacotado
+  recebem HTTP 200 com `index.csr.html` e `noindex` no HTML inicial. O navegador verifica
+  se o módulo foi importado e, se necessário, mostra a mensagem de módulo ou lição
+  ausente. Esses URLs ficam fora do sitemap. O rewrite preserva os links de módulos
+  locais e a lista de IDs reservados em `vercel.json` deve acompanhar o catálogo empacotado.
+- **Gate HTTP:** com um build local do mesmo código, executar
+  `node scripts/verify-seo-build.cjs --origin https://www.visualab.dev` nesta pasta
+  após o deploy. A verificação também aceita um preview da Vercel.
 
 ### SEO-04 — Google Search Console e acompanhamento da indexação
 
@@ -216,8 +246,10 @@ acessibilidade e desempenho) devem ser tratados imediatamente.
 5. Integrar SEO-05–08 às entregas correspondentes de UX e à evolução editorial,
    sem duplicar implementações.
 
-A pedido do usuário em 2026-12-26, a implementação da SEO-01 foi antecipada. O aceite
-visual/interativo da VD-02 continua pendente.
+A pedido do usuário, a implementação da SEO-01 foi antecipada em 2026-12-26 e a
+SEO-02 em 2026-12-27, após revisão dos seis arquivos pendentes do monorepo. O aceite
+visual/interativo da VD-02 continua pendente; a consolidação Git ainda depende de acesso
+de escrita à raiz do repositório.
 
 Não alterar escopo didático ou identidade visual apenas para SEO. Mudanças de
 sequência devem ser justificadas e registradas nos dois roadmaps.
@@ -235,8 +267,11 @@ pendentes de commit.
 | --- | --- | --- |
 | 2026-12-25 | Diagnóstico e roadmap SEO-01–08 aprovados | 69 URLs candidatas no catálogo observado. Identificadas renderização cliente, canonical global e ausência de sitemap/robots no projeto. Usuário validou o plano. Domínio publicado inacessível no ambiente da análise; nenhuma implementação nem commit de SEO nesta entrega. |
 | 2026-12-26 | SEO-01 implementada e verificada localmente | Build padrão de produção gerou 69 URLs públicas e quatro aliases, com conteúdo, `h1`, links internos e canonicals conferidos nos 73 HTMLs. Preview HTTP local confirmou o fallback CSR. Chrome 159 confirmou navegação, alias, widgets, persistência do tema, do progresso e da retomada, importação v1 e acesso direto à lição importada sem canonical. Karma executou 304 specs com sucesso e ignorou um. Gate de manifestos sem erros e build do portfolio aprovado. O build do VisuaLab manteve três avisos de orçamento de CSS existentes. Aceite em produção após publicação. |
+| 2026-12-27 | Revisão da SEO-01 e implementação da SEO-02 | Os seis arquivos pendentes na raiz (`angular.json`, `package.json`, `package-lock.json`, `vercel.json`, libs KaTeX e PlotCanvas) são complementos necessários da SEO-01. Dependências SSR, SSG e fallback, geração de fórmulas no servidor e proteção de Canvas/ResizeObserver. Sem alteração nesses arquivos ou commit: `.git` fora do escopo gravável. Recomendado commit separado. Build otimizado em cópia temporária com `optimization.fonts: false` (DNS de Google Fonts bloqueado no build padrão): 73 HTMLs, 369,46 kB iniciais, três avisos de CSS. Gate SEO aprovado: 69 títulos e descrições distintos, quatro aliases, 23 imagens existentes; dimensões das 22 capas verificadas (1280×720). CSR sem canonical/og:url. Specs da navegação e catálogo compilados, Karma não executou por EPERM na porta 9876. Manifestos: 12, 0 erros, 2 avisos, 1 nota. Build offline do portfolio aprovado; avisos de CSS e CommonJS. Não houve teste HTTP/navegador nem publicação nesta sessão. |
+| 2026-12-27 | Revisão da SEO-02 e implementação da SEO-03 | SEO-02 aprovada em 73 HTMLs e no Chrome Headless (305 testes, 1 ignorado). Na SEO-03, o build gerou 73 páginas, com três avisos de CSS existentes. XML validado com 69 URLs canônicas únicas e paridade com os HTMLs. Preview HTTP local reproduziu as regras do `vercel.json` e confirmou 200 para 73 páginas e aliases, sitemap, robots e o fallback local, além de 11 respostas 404. O Chrome abriu a URL direta de um módulo v1 salvo localmente, com `noindex`. Karma executou 306 testes com sucesso e ignorou um. Os builds usaram `optimization.fonts: false` somente em cópias temporárias devido ao bloqueio de DNS do Google Fonts. Sem commit ou deploy. |
 
-**Próximos passos:** confirmar o aceite da VD-02 e conferir as respostas HTTP da SEO-01 após a publicação.
+**Próximos passos:** consolidar as alterações, conferir a SEO-01–03 após publicação,
+avançar para SEO-04 e confirmar o aceite da VD-02.
 
 ## 7. Referências técnicas da análise
 
@@ -244,4 +279,5 @@ pendentes de commit.
 - [Google Search Central — especificação de URLs canônicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - [Google Search Central — solicitar novo rastreamento](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
 - [Google Search Central — erros de rastreamento](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors/)
+- [Vercel — páginas 404 personalizadas](https://vercel.com/docs/routing/custom-404-pages)
 - [Google Search Central — Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)

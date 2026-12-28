@@ -13,14 +13,14 @@ import { normalizeMandarinProgress, DEFAULT_READING_AIDS } from '../languages/ma
 
 describe('lightweight learning index and stored state', () => {
   const label = ({ id, title }: { id: string; title: string }) => ({ id, title });
-  it('matches the actual content IDs, titles and steps; regenerate after editing content', () => {
+  it('matches the actual content IDs, titles, steps and SEO summaries; regenerate after editing content', () => {
     expect(COURSE_INDEX['calculo-teoria']).toEqual(LESSONS.map(l => ({ ...label(l), steps: l.steps.map(label) })));
     expect(COURSE_INDEX['calculo-aplicada']).toEqual(APPLIED_PROBLEMS.map(label));
     expect(COURSE_INDEX['calculo-processo']).toEqual(RC_CHARGING_PROCESS.stages.map(label));
     expect(COURSE_INDEX['fundamentos-teoria']).toEqual([{ id: FUNDAMENTOS_TEORIA_01.lessonId,
       title: FUNDAMENTOS_TEORIA_01.title, steps: FUNDAMENTOS_TEORIA_01.steps.map(label) }]);
-    expect(LAB_INDEX).toEqual(BUNDLED_LAB_MODULES.map(m => ({ ...label(m), lessons: m.lessons.map(label) })));
-    expect(MANDARIN_INDEX).toEqual(MANDARIN_TEXT_SOURCES.map(label));
+    expect(LAB_INDEX).toEqual(BUNDLED_LAB_MODULES.map(m => ({ ...label(m), lessons: m.lessons.map(l => ({ ...label(l), question: l.question })) })));
+    expect(MANDARIN_INDEX).toEqual(MANDARIN_TEXT_SOURCES.map(t => ({ ...label(t), level: t.level, teaser: t.teaser })));
     for (const lesson of LESSONS) {
       expect(new Set(lesson.steps.map(s => s.id)).size).toBe(lesson.steps.length);
       expect(lesson.steps.every(s => !!s.id)).toBeTrue();

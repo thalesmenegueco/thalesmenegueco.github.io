@@ -1,0 +1,33 @@
+:host { display: block; color: var(--color-text); }
+.tone-lab { max-width: 760px; margin: 0 auto; padding: 24px 20px 56px; }
+header, .attempt-heading, .capture { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+a { color: var(--color-study-teal); }
+.eyebrow { color: var(--color-study-teal); font-weight: 600; margin-top: 32px; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 8px 0; }
+h2 { font-size: 1.25rem; margin: 0 0 16px; }
+.intro, p { line-height: 1.6; }
+.panel { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--color-border); border-radius: 16px; background: var(--lang-card-bg); margin-top: 20px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: flex; gap: 8px; align-items: center; border: 1px solid var(--color-border); padding: 12px; border-radius: 10px; cursor: pointer; }
+.choices label.selected { background: var(--lang-teal-tint); border-color: var(--color-study-teal); }
+input { accent-color: var(--color-study-teal); }
+button { font: inherit; cursor: pointer; min-height: 44px; border-radius: 9px; padding: 10px 16px; }
+button:disabled { cursor: default; opacity: .65; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--color-study-teal); outline-offset: 3px; }
+.primary { background: var(--lang-teal-tint); color: var(--color-text); border: 1px solid var(--color-study-teal); font-weight: 600; }
+.stop { border-color: var(--color-danger); }
+.secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
+.duration { font-variant-numeric: tabular-nums; }
+.status { font-weight: 600; }
+.muted { color: var(--color-text-muted); font-size: .9rem; }
+.error { color: var(--color-danger); }
+.attempt { border-top: 1px solid var(--color-border); padding: 12px 0; }
+audio { width: 100%; margin-top: 8px; }
+
+.modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+.modes button { flex: 1 1 180px; }
+.modes button.active { background: var(--lang-teal-tint); border-color: var(--color-study-teal); font-weight: 600; }
+
+.beta-badge { display: inline-block; margin-left: 5px; padding: 2px 6px; border: 1px solid var(--color-accent-warm); border-radius: 6px; color: var(--color-accent-warm); background: var(--lang-warm-tint); font-size: .75rem; font-weight: 600; vertical-align: middle; }
