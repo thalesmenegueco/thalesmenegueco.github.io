@@ -13,8 +13,8 @@ export interface SiteNavigationItem {
  * their own hubs. The destinations do not depend on the current route.
  */
 export const SITE_NAVIGATION: readonly SiteNavigationItem[] = [
-  { id: 'calculo', label: 'Cálculo', route: '/', fragment: 'calculo' },
   { id: 'experimentos', label: 'Experimentos', route: '/experimentos' },
+  { id: 'calculo', label: 'Cálculo', route: '/', fragment: 'calculo' },
   { id: 'linguas', label: 'Línguas', route: '/linguas' },
   { id: 'outros-cursos', label: 'Outros Cursos', route: '/', fragment: 'outros-cursos' },
 ];

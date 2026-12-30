@@ -6,6 +6,10 @@ A [execução da VD-00 em 2026-12-26](#execução-da-vd-00-em-2026-12-26) regist
 comportamento observado em navegador na árvore de trabalho atual. As matrizes anteriores
 preservam o estado de verificação de cada entrega.
 
+O inventário abaixo é histórico. A HOME-04, de 2026-12-29, passou a ordenar a
+home e o menu como Experimentos → Cálculo → Línguas → Outros Cursos,
+sem modificar os destinos existentes. Ver [plano HOME](HOME_ROADMAP.md).
+
 A referência anterior às correções é a árvore de trabalho recebida, incluindo a animação da
 home e seus specs, já modificados antes desta entrega. O código da animação não foi
 alterado aqui. A inspeção foi estática, complementada por testes puros e builds executados

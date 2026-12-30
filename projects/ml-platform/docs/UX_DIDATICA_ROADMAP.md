@@ -17,6 +17,12 @@ para tornar o catálogo descobrível. Em seguida, retomar a VD-05 e integrar
 SEO-05–08 às entregas de acessibilidade (VD-07), metadados (VD-09) e conexões (VD-10),
 sem duplicar implementações nem mudar a ordem didática interna.
 
+O [plano de evolução da home](HOME_ROADMAP.md) detalha as mudanças de apresentação
+e descoberta do catálogo. Desde HOME-04 (2026-12-29), a ordem editorial vigente é
+Experimentos → Cálculo → Línguas → Outros Cursos, sem alteração dos critérios de
+acessibilidade, das rotas ou dos retornos definidos pela VD-03. A linha de base
+abaixo preserva a ordem histórica de 2026-12-19.
+
 ## 1. Diagnóstico e linha de base
 
 A análise examinou o código, os estilos, os contratos de conteúdo e os fluxos das seções,
@@ -167,13 +173,14 @@ permitir referências em issues, commits e revisões.
   - **Justificativa:** "Formas" e "Palavras" não correspondem ao catálogo atual; sete
     cartões indisponíveis competem com conteúdos utilizáveis e termos de implementação
     distraem o aluno.
-  - **Implementação:** navegação com Cálculo, Experimentos, Línguas e Outros Cursos;
+  - **Implementação:** navegação com Experimentos, Cálculo, Línguas e Outros Cursos
+    (ordem atualizada pela HOME-04);
     acesso direto a seções da home e hubs, destaque de seção atual e retorno contextual.
     Compactar módulos de ML indisponíveis sem esconder o disponível nem prometer rotas
     futuras. Corrigir as contagens de leitura para refletirem um metadado leve verificável
     por teste; manter a coleção lazy. Separar importação JSON e documentação de autoria da
     entrada principal para aprender; usar rótulos de ação em vez de vocabulário interno.
-    Preservar a ordem e o microexperimento aprovados da home.
+    Respeitar a ordem editorial vigente do plano HOME e preservar o microexperimento aprovado.
   - **Aceite:** cada seção é alcançável pelo menu em desktop/mobile e por teclado;
     links diretos e retorno funcionam; não há botões mortos; catálogos declaram com
     honestidade o que está disponível, em construção ou concluído.

@@ -15,7 +15,7 @@ lá — se este arquivo divergir de um deles, o outro está certo.
 
 - VisuaLab é um laboratório para aprender temas diversos: você experimenta antes de nomear, e a
   teoria da informação é o fio condutor, não um limite do que entra. A home apresenta, nesta ordem:
-  **Cálculo → Experimentos → Línguas → Outros Cursos** (incluindo os quatro cursos de ML).
+  **Experimentos → Cálculo → Línguas → Outros Cursos** (incluindo os quatro cursos de ML).
 - **Experimentos** (`/experimentos`): módulos JSON organizados em trilhas temáticas não exclusivas,
   sem compromisso de curso; **Línguas** (`/linguas`): leitura em mandarim com pinyin,
   simplificado/tradicional e glosas por palavra.
@@ -42,7 +42,7 @@ widget, lê um número, e só no último passo da lição a fórmula ganha nome.
 forma e design são assuntos que passam por aqui; o que os une é o método, não uma ponte entre
 disciplinas, e a teoria da informação é o fio condutor, não um limite do que entra. Um tema pode
 ter três lições ou trinta, e os cursos são só uma das formas de entrar. O hub (`studies/`) lista
-os temas na ordem **Cálculo → Experimentos → Línguas → Outros Cursos**; cada módulo é uma página.
+os temas na ordem **Experimentos → Cálculo → Línguas → Outros Cursos**; cada módulo é uma página.
 
 O cabeçalho da home contém um microexperimento (`studies/hero-motion.component.ts`): uma
 onda senoidal, um ponto com sua reta tangente e a palavra 学习 que percorre a curva. A animação
@@ -58,7 +58,7 @@ um painel de parâmetros ou exigir conhecimento de derivadas.
 O catálogo de cursos (`studies/study-catalog.ts`) continua com cinco matérias: **Cálculo**
 (no ar, com três módulos) e os **quatro cursos de ML** —
 Fundamentos Matemáticos para ML, Aprendizado Supervisionado, Redes Neurais do Zero e Aprendizado
-Não-Supervisionado. Na home, Cálculo fica em destaque e os quatro cursos de ML aparecem sob
+Não-Supervisionado. Na home, Cálculo vem logo após Experimentos e os quatro cursos de ML aparecem sob
 **Outros Cursos**, sem alteração de rotas, IDs ou progresso. A primeira lição de
 Fundamentos (vetores) é o único cartão disponível de ML. Os sete módulos planejados
 ficam numa lista recolhível, sem links mortos ou previsão de lançamento; a fonte dos
@@ -70,6 +70,16 @@ e Outros Cursos ancorados na home, acesso direto aos hubs de Experimentos e Lín
 destaque da área ativa e retornos contextuais. A apresentação dos modos explorar,
 estudar e praticar não altera a ordem das seções. A contagem de leituras vem de
 metadados leves conferidos por teste. Ver [`src/app/studies/README.md`](src/app/studies/README.md).
+
+**Evolução da home (HOME-01, 2026-12-29):** apresentação mais breve, centrada
+nas áreas disponíveis e no método de experimentar antes da teoria, preservando o
+título e o microexperimento. **HOME-02:** Explore, Estude e Pratique são atalhos
+para o catálogo de experimentos, as lições de Cálculo I e os exercícios aplicados.
+**HOME-03:** as trilhas têm cartões compactos, em duas colunas no desktop e uma
+até 720 px, com até três conceitos na home e a lista completa na trilha.
+**HOME-04:** Experimentos passa a abrir o catálogo e o menu, seguido por Cálculo,
+Línguas e Outros Cursos; as âncoras, rotas e atalhos permanecem estáveis. Ver
+[plano de evolução da página inicial](docs/HOME_ROADMAP.md).
 
 **Continuidade (VD-04, 2026-12-21):** a home oferece “Continuar aprendendo” ou
 “Retomar revisão” para a última atividade válida. O progresso local é exibido por
@@ -107,8 +117,9 @@ da ciência, da natureza ou da ficção e fazer da matemática uma ferramenta de
 não um fim em si mesma. Um módulo é um arquivo JSON autorado numa conversa;
 entra no site por importação em `/experimentos` ou fica incluído no repositório. A home agrupa os
 módulos incluídos em trilhas temáticas (um módulo pode pertencer a várias), definidas em
-`src/app/lab/lab-tracks.ts`. Os cartões mostram ícone, título, descrição, conceitos e quantidade
-de módulos e levam ao catálogo filtrado (`/experimentos?trilha=<id>`). Como a de Línguas, essa
+`src/app/lab/lab-tracks.ts`. Os cartões mostram ícone, título, descrição, até três conceitos e quantidade
+de módulos e levam ao catálogo filtrado (`/experimentos?trilha=<id>`), onde todos os conceitos
+da trilha são exibidos. Como a de Línguas, essa
 seção fica fora do pipeline de lições, e o gate dela é `src/app/lab/lab-content.spec.ts`.
 Material novo entra pela caixa de entrada `lab-inbox/`; a skill `/portar-experimento`, que mora em
 `.claude/skills/` na raiz do monorepo, faz o porte. Ver
@@ -211,6 +222,7 @@ gate no meio existe para você descobrir a fixture defasada antes do teste recla
 | [`docs/UX_DIDATICA_BASELINE.md`](docs/UX_DIDATICA_BASELINE.md) | "o que foi verificado antes/depois da primeira entrega?" — matriz de fluxos, resultados automatizados e limitações |
 | [`docs/SEO_ROADMAP.md`](docs/SEO_ROADMAP.md) | "como tornar os conteúdos públicos descobríveis na busca?" — diagnóstico, oito tarefas de SEO aprovadas, critérios de aceite e integração com UX/didática |
 | [`docs/TON_ROADMAP.md`](docs/TON_ROADMAP.md) | Laboratório de tons do mandarim — roadmap validado de TON-01 a TON-06, critérios de aceite e registro de execução |
+| [`docs/HOME_ROADMAP.md`](docs/HOME_ROADMAP.md) | Evolução da página inicial — HOME-01 a HOME-11, ordem das entregas, critérios de aceite e registro de execução |
 | [`src/app/studies/README.md`](src/app/studies/README.md) | "como a home e o menu orientam a jornada?" — âncoras, destaques, disponibilidade e metadados leves |
 | [`src/app/calculus/README.md`](src/app/calculus/README.md) | "como Cálculo distingue observação e checagem?" — formatos, correções conceituais e critérios locais |
 | [`src/app/lab/README.md`](src/app/lab/README.md) | "como funciona a seção de Experimentos?" — o que é um módulo, trilhas e filtros, o contrato JSON v1, como criar um e o registro de decisões |

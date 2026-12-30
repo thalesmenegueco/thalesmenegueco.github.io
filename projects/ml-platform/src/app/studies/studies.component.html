@@ -3,10 +3,8 @@
     <p class="hero-kicker">VisuaLab · Laboratório de aprendizagem</p>
     <h1>Primeiro você vê. Depois você nomeia.</h1>
     <p class="hero-lead">
-      Um laboratório para aprender temas diversos: matemática, línguas, forma e
-      design. O método é o mesmo para todos: você experimenta, observa o que muda e
-      só depois dá nome ao que viu. A teoria da informação é o fio condutor, não um
-      limite do que entra.
+      Explore matemática, ciência e línguas por meio de experiências interativas.
+      Manipule variáveis, descubra padrões e construa sua intuição antes de conhecer a teoria.
     </p>
   </header>
 
@@ -27,30 +25,28 @@
     <p class="storage-notice" role="status">Não foi possível salvar todo o progresso neste navegador. Parte dele pode ser perdida ao recarregar.</p>
   }
 
-  <section class="path" aria-label="Maneiras de aprender">
-    <div class="path-step">
+  <nav class="path" aria-label="Maneiras de aprender">
+    <a class="path-step" routerLink="/experimentos">
+      <img class="path-step__icon" src="icons/lab-patterns.svg" alt="" width="36" height="36" />
       <strong>Explore</strong>
+      <span class="path-step__arrow" aria-hidden="true">→</span>
       <p>Investigue uma ideia em experimentos interativos, sem ordem obrigatória.</p>
-    </div>
-    <div class="path-step">
+    </a>
+    <a class="path-step" routerLink="/calculo/teoria">
+      <img class="path-step__icon" src="icons/calculus.svg" alt="" width="36" height="36" />
       <strong>Estude</strong>
-      <p>Construa conceitos passo a passo, da observação à fórmula.</p>
-    </div>
-    <div class="path-step">
+      <span class="path-step__arrow" aria-hidden="true">→</span>
+      <p>Construa sua intuição em lições guiadas de Cálculo.</p>
+    </a>
+    <a class="path-step" routerLink="/calculo/aplicada">
+      <img class="path-step__icon" src="icons/applied-math.svg" alt="" width="36" height="36" />
       <strong>Pratique</strong>
-      <p>Aplique conhecimentos em problemas e desenvolva a leitura no seu ritmo.</p>
-    </div>
-  </section>
+      <span class="path-step__arrow" aria-hidden="true">→</span>
+      <p>Resolva problemas de Cálculo e aplique o que aprendeu.</p>
+    </a>
+  </nav>
 
   <div class="subjects">
-
-    <section class="subject home-section" id="calculo" tabindex="-1" aria-labelledby="calculus-title">
-      <header class="subject-header">
-        <h2 id="calculus-title">{{ calculus.name }}</h2>
-        <p>{{ calculus.tagline }}</p>
-      </header>
-      <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: calculus }" />
-    </section>
 
     <section class="lab home-section" id="experimentos" tabindex="-1" aria-labelledby="lab-title">
       <header class="subject-header">
@@ -64,29 +60,40 @@
         }
       </header>
 
-      <div class="module-grid">
+      <div class="module-grid lab-grid">
         @for (track of labTracks; track track.id) {
           <article class="module-card lab-track-card">
-            <div class="module-card__top">
-              <span class="module-kind module-kind--applied">
-                {{ track.moduleIds.length }} {{ track.moduleIds.length === 1 ? 'módulo' : 'módulos' }}
-              </span>
+            <div class="lab-track-header">
+              <img [src]="track.icon" alt="" width="48" height="48" />
+              <div>
+                <h3 class="module-title">{{ track.title }}</h3>
+                <span class="lab-track-count">
+                  {{ track.moduleIds.length }} {{ track.moduleIds.length === 1 ? 'módulo' : 'módulos' }}
+                </span>
+              </div>
             </div>
-            <img class="module-icon" [src]="track.icon" alt="" />
-            <h3 class="module-title">{{ track.title }}</h3>
             <p class="module-desc">{{ track.description }}</p>
-            <ul class="module-meta" aria-label="Conceitos tratados">
-              @for (concept of track.concepts; track concept) {
+            <ul class="module-meta" aria-label="Principais conceitos">
+              @for (concept of track.concepts.slice(0, 3); track concept) {
                 <li>{{ concept }}</li>
               }
             </ul>
-            <a class="module-cta" routerLink="/experimentos" [queryParams]="{ trilha: track.id }">
+            <a class="module-cta" routerLink="/experimentos" [queryParams]="{ trilha: track.id }"
+              [attr.aria-label]="'Explorar trilha: ' + track.title">
               Explorar trilha →
             </a>
           </article>
         }
       </div>
       <a class="lab-all" routerLink="/experimentos">Ver todos os experimentos →</a>
+    </section>
+
+    <section class="subject home-section" id="calculo" tabindex="-1" aria-labelledby="calculus-title">
+      <header class="subject-header">
+        <h2 id="calculus-title">{{ calculus.name }}</h2>
+        <p>{{ calculus.tagline }}</p>
+      </header>
+      <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: calculus }" />
     </section>
 
     <section class="languages home-section" id="linguas" tabindex="-1" aria-labelledby="languages-title">

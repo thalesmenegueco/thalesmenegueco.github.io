@@ -34,6 +34,22 @@ describe('lab routing and lesson flow', () => {
     expect(harness.routeNativeElement?.querySelectorAll('.card').length).toBe(
       BUNDLED_LAB_MODULES.length,
     );
+    expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
+  });
+
+  it('displays all concepts of the active track even when the home previews only three', async () => {
+    const harness = await RouterTestingHarness.create();
+    for (const track of LAB_TRACKS) {
+      await harness.navigateByUrl('/experimentos?trilha=' + track.id, LabHubComponent);
+      const concepts = harness.routeNativeElement!.querySelectorAll('.track-concepts li');
+      expect(Array.from(concepts, li => li.textContent?.trim()))
+        .withContext(track.id)
+        .toEqual(track.concepts);
+    }
+    await harness.navigateByUrl('/experimentos?trilha=desconhecida', LabHubComponent);
+    expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
+    await harness.navigateByUrl('/experimentos', LabHubComponent);
+    expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
   });
 
   it('separates import and authoring details from the learning catalogue', async () => {

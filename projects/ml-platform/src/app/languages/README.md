@@ -63,6 +63,9 @@ visualmente" para dizer "aprender visualmente".
 
 **Atualização (2026-12-19):** a home passou a ordenar as seções como Cálculo → Experimentos → Línguas → Outros Cursos. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
 
+**Atualização (2026-12-29, HOME-04):** Experimentos precede Cálculo na home e no menu.
+Línguas continua na terceira posição; não muda seu acesso direto, catálogo ou leitor.
+
 **Atualização (VD-01):** a home situa o aprendizado de palavras e caracteres no
 contexto de histórias. O hub explica que alguns caracteres têm origem pictográfica
 e que muitos combinam pistas de sentido e pronúncia. Também descreve como consultar

@@ -37,7 +37,7 @@ describe('App', () => {
     const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.site-nav__links a'));
     expect(links.map(link => link.textContent?.trim())).toEqual(SITE_NAVIGATION.map(item => item.label));
     expect(links.map(link => link.getAttribute('href'))).toEqual([
-      '/#calculo', '/experimentos', '/linguas', '/#outros-cursos',
+      '/experimentos', '/#calculo', '/linguas', '/#outros-cursos',
     ]);
     expect(links.every(link => link.tabIndex === 0)).toBeTrue();
   });
@@ -69,6 +69,10 @@ describe('App', () => {
       const active = element.querySelectorAll('.site-nav__links a[aria-current="location"]');
       expect(active.length).withContext(url).toBe(label ? 1 : 0);
       if (label) expect(active[0].textContent?.trim()).withContext(url).toBe(label);
+      if (url.startsWith('/#') && label) {
+        const anchor = element.querySelector<HTMLElement>('.subjects > #' + url.slice(2));
+        expect(anchor?.tabIndex).withContext(url).toBe(-1);
+      }
       if (url.startsWith('/calculo/') || url.startsWith('/curso/calculo/')) {
         expect(element.querySelector('.site-context a')?.getAttribute('href')).toBe('/#calculo');
       } else {

@@ -34,6 +34,43 @@ describe('StudiesComponent (hub)', () => {
     return fixture;
   }
 
+  it('introduces the available learning areas and the hands-on method before the catalogue', () => {
+    const element = render().nativeElement as HTMLElement;
+    const hero = element.querySelector('.hero')!;
+    expect(hero.querySelector('h1')?.textContent?.trim()).toBe('Primeiro você vê. Depois você nomeia.');
+    const lead = hero.querySelector('.hero-lead')?.textContent?.replace(/\s+/g, ' ').trim();
+    expect(lead).toBe('Explore matemática, ciência e línguas por meio de experiências interativas. Manipule variáveis, descubra padrões e construa sua intuição antes de conhecer a teoria.');
+    expect(hero.nextElementSibling?.tagName.toLowerCase()).toBe('app-hero-motion');
+  });
+
+  it('offers three keyboard-accessible learning paths to existing activities', () => {
+    const fixture = render();
+    const links = fixture.debugElement.queryAll(By.css('nav.path a.path-step'));
+    const nav = fixture.nativeElement.querySelector('nav.path') as HTMLElement;
+    expect(nav.getAttribute('aria-label')).toBe('Maneiras de aprender');
+
+    const expected = [
+      { label: 'Explore', route: '/experimentos', icon: 'icons/lab-patterns.svg', description: 'experimentos interativos' },
+      { label: 'Estude', route: '/calculo/teoria', icon: 'icons/calculus.svg', description: 'lições guiadas de Cálculo' },
+      { label: 'Pratique', route: '/calculo/aplicada', icon: 'icons/applied-math.svg', description: 'problemas de Cálculo' },
+    ];
+    expect(links.length).toBe(expected.length);
+    links.forEach((link, i) => {
+      const item = expected[i];
+      const anchor = link.nativeElement as HTMLAnchorElement;
+      expect(anchor.getAttribute('href')).toBe(item.route);
+      expect(routes.some(route => route.path === item.route.slice(1))).toBeTrue();
+      expect(link.injector.get(RouterLink, null)).toBeTruthy();
+      expect(anchor.tabIndex).toBe(0);
+      expect(anchor.querySelector('strong')?.textContent).toBe(item.label);
+      expect(anchor.querySelector('p')?.textContent).toContain(item.description);
+      expect(anchor.querySelector('img')?.getAttribute('src')).toBe(item.icon);
+      expect(anchor.querySelector('img')?.getAttribute('alt')).toBe('');
+      expect(anchor.querySelector('.path-step__arrow')?.getAttribute('aria-hidden')).toBe('true');
+      expect(anchor.querySelector('a, button')).toBeNull();
+    });
+  });
+
   it('keeps every subject represented by an available card or a planned list', () => {
     const element = render().nativeElement as HTMLElement;
     const subjectHeadings = Array.from(element.querySelectorAll('.subject > header > h2, .subject > header > h3, .planned-subject > h3'))
@@ -55,30 +92,42 @@ describe('StudiesComponent (hub)', () => {
     expect(element.querySelector('app-hero-motion')).toBeTruthy();
   });
 
-  it('renders each experimental track with an icon, concepts and a filtered link', () => {
+  it('renders compact experimental track previews with up to three concepts and a filtered link', () => {
     const element = render().nativeElement as HTMLElement;
-    const cards = element.querySelectorAll('.lab-track-card');
+    const cards = element.querySelectorAll('.lab-grid > .lab-track-card');
     expect(cards.length).toBe(LAB_TRACKS.length);
     LAB_TRACKS.forEach((track, index) => {
       const card = cards[index];
       expect(card.querySelector('img')?.getAttribute('src')).toBe(track.icon);
       expect(card.textContent).toContain(track.title);
       expect(card.textContent).toContain(track.description);
-      expect(card.querySelectorAll('.module-meta li').length).toBe(track.concepts.length);
-      expect(card.querySelector('a')?.getAttribute('href')).toBe('/experimentos?trilha=' + track.id);
+      expect(card.querySelector('.lab-track-count')?.textContent?.trim()).toBe(
+        track.moduleIds.length + (track.moduleIds.length === 1 ? ' módulo' : ' módulos'),
+      );
+      expect(Array.from(card.querySelectorAll('.module-meta li'), li => li.textContent?.trim()))
+        .toEqual(track.concepts.slice(0, 3));
+      const link = card.querySelector('a');
+      expect(link?.getAttribute('href')).toBe('/experimentos?trilha=' + track.id);
+      expect(link?.getAttribute('aria-label')).toBe('Explorar trilha: ' + track.title);
+      expect(link?.tabIndex).toBe(0);
     });
-    expect(element.querySelector('.lab-all')?.getAttribute('href')).toBe('/experimentos');
+    const all = element.querySelector<HTMLAnchorElement>('.lab-all');
+    expect(all?.getAttribute('href')).toBe('/experimentos');
+    expect(all?.textContent).toContain('Ver todos os experimentos');
   });
 
-  it('links an available module to its canonical path, in-app', () => {
-    const cta = render().debugElement.query(By.css('a.module-cta'));
-
-    expect(cta.nativeElement.getAttribute('href')).toBe('/calculo/teoria');
-    // The hub used to emit a plain `[href]`, which forced a full page load on
-    // every course click. `routerLink` renders the same href but routes
-    // client-side — asserted on the directive, since the rendered attribute is
-    // identical either way.
-    expect(cta.injector.get(RouterLink, null)).toBeTruthy();
+  it('keeps all three Calculus modules directly accessible under their own anchor, in-app', () => {
+    const links = render().debugElement.queryAll(By.css('#calculo a.module-cta'));
+    const paths = links.map(link => link.nativeElement.getAttribute('href'));
+    expect(paths.length).toBe(3);
+    // Assert membership, not the order of the cards (which is addressed by HOME-05).
+    expect(paths).toContain('/calculo/teoria');
+    expect(paths).toContain('/calculo/processo');
+    expect(paths).toContain('/calculo/aplicada');
+    for (const link of links) {
+      expect(link.injector.get(RouterLink, null)).toBeTruthy();
+      expect(link.nativeElement.tabIndex).toBe(0);
+    }
   });
 
   it('keeps the available ML module visible and lists planned modules without dead links', () => {

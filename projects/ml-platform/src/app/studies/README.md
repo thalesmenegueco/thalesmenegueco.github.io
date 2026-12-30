@@ -1,9 +1,59 @@
 # Home e navegação do VisuaLab
 
+## Evolução da página inicial (HOME-01, 2026-12-29)
+
+A apresentação mantém “Primeiro você vê. Depois você nomeia.” e descreve
+matemática, ciência e línguas por meio de experiências interativas em duas frases.
+A discussão sobre a teoria da informação como fio condutor permanece na
+documentação editorial e será reservada a uma futura página Sobre. A mudança
+não altera a animação, a ordem do catálogo, os links ou a retomada de atividades.
+Ver [plano HOME](../../../docs/HOME_ROADMAP.md).
+
+### HOME-02 — Maneiras de aprender (2026-12-29)
+
+As três maneiras de aprender passam a ser links diretos em uma região de
+navegação identificada como “Maneiras de aprender”. A escolha é livre, não uma
+sequência de etapas:
+
+| Atalho | Destino existente |
+| --- | --- |
+| Explore | `/experimentos` — catálogo de experimentos |
+| Estude | `/calculo/teoria` — lições guiadas de Cálculo I |
+| Pratique | `/calculo/aplicada` — exercícios aplicados de Cálculo |
+
+Os textos descrevem o destino real, inclusive ao trocar a referência à leitura
+em Pratique por exercícios de Cálculo. O cartão inteiro é um link `RouterLink`
+com ícone existente, seta decorativa, foco visível e área de toque. Os três
+cartões ficam lado a lado em telas largas e empilhados até 720 px. Não
+há mudanças em rotas, progresso, hierarquia do catálogo ou microexperimento.
+
+### HOME-03 — Cartões compactos de Experimentos (2026-12-29)
+
+As quatro trilhas ficam numa grade própria de duas colunas (2 × 2), com
+uma coluna até 720 px. Cada cartão reúne ícone de 48 px, título e quantidade
+de módulos no cabeçalho, preserva a descrição, mostra os três primeiros
+conceitos de `LabTrack.concepts` (ou menos, se houver menos) e mantém um
+link “Explorar trilha” com nome acessível específico. O catálogo filtrado
+mostra a lista completa de conceitos, sem duplicar os metadados. O link
+“Ver todos os experimentos” continua abaixo da grade. Validação visual aprovada
+pelo usuário em 2026-12-29.
+
+### HOME-04 — Hierarquia da home e menu (2026-12-29)
+
+Experimentos abre o catálogo, seguido por Cálculo, Línguas e Outros Cursos.
+A ordem do HTML e de `SITE_NAVIGATION` coincide (inclusive na leitura por
+teclado e no menu de duas colunas no celular). Os separadores são aplicados
+somente às seções que têm outra seção anterior. Experimentos e Línguas continuam
+abrindo seus hubs diretamente pelo menu; Cálculo continua acessível pelo
+link `/#calculo`, pelos atalhos Estude e Pratique e pelo retorno contextual
+dos três módulos. Não há mudança nas URLs, no progresso, no microexperimento
+ou na ordem interna dos cartões de Cálculo (HOME-05).
+
 ## Jornada essencial (VD-03, 2026-12-20)
 
-A home preserva a ordem Cálculo → Experimentos → Línguas → Outros Cursos e o
-microexperimento de onda/tangente, sem alterar seu componente. As três maneiras de
+A home respeita a ordem editorial vigente (Experimentos → Cálculo → Línguas →
+Outros Cursos desde HOME-04) e preserva o microexperimento de onda/tangente,
+sem alterar seu componente. As três maneiras de
 aprender (explorar, estudar e praticar) orientam a entrada, sem indicar uma
 sequência obrigatória nem criar mais seções no catálogo.
 
@@ -14,8 +64,8 @@ As quatro seções da home têm âncoras estáveis e foco programático (`tabind
 
 | Área | Link persistente | Retorno contextual |
 | --- | --- | --- |
-| Cálculo | `/#calculo` | Os três módulos retornam para `/#calculo`, via shell |
 | Experimentos | `/experimentos` (todos) | Hub → `/#experimentos`; lição → hub, preservando `trilha` |
+| Cálculo | `/#calculo` | Os três módulos retornam para `/#calculo`, via shell |
 | Línguas | `/linguas` | Hub → `/#linguas`; leitor → lista de textos |
 | Outros Cursos | `/#outros-cursos` | Módulo ML → `/#outros-cursos` |
 
@@ -33,7 +83,8 @@ menu oculto, e todos têm foco visível e área de toque mínima de 44 px.
 
 - Cálculo mantém três cartões disponíveis com chamadas orientadas à ação.
 - Os cartões de Experimentos continuam derivados de `lab-tracks.ts` e abrem
-  trilhas filtradas. A ação geral é “Ver todos os experimentos”; a importação
+  trilhas filtradas. Na home exibem até três conceitos; na trilha, todos.
+  A ação geral é “Ver todos os experimentos”; a importação
   não faz parte da chamada de aprendizagem na home.
 - O card de mandarim usa `LanguageTrack.readingCount` (22 nesta data), em
   `language-catalog.ts`. O gate `mandarin-content.spec.ts` compara esse número

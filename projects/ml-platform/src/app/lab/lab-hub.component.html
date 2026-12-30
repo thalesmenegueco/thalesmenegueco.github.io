@@ -14,6 +14,13 @@
         conceito e teste sua compreensão. Escolha qualquer tema, sem pré-requisitos.
       }
     </p>
+    @if (selectedTrack(); as track) {
+      <ul class="meta track-concepts" aria-label="Conceitos tratados">
+        @for (concept of track.concepts; track concept) {
+          <li>{{ concept }}</li>
+        }
+      </ul>
+    }
   </header>
 
   @if (store.storageFailed()) {

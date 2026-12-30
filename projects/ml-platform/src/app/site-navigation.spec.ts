@@ -2,9 +2,9 @@ import { SITE_NAVIGATION, activeSection, sectionForSubject } from './site-naviga
 
 describe('site navigation model', () => {
   it('uses four unique sections and stable canonical menu targets', () => {
-    expect(SITE_NAVIGATION.map(item => item.id)).toEqual(['calculo', 'experimentos', 'linguas', 'outros-cursos']);
+    expect(SITE_NAVIGATION.map(item => item.id)).toEqual(['experimentos', 'calculo', 'linguas', 'outros-cursos']);
     expect(SITE_NAVIGATION.map(item => item.route + (item.fragment ? '#' + item.fragment : ''))).toEqual([
-      '/#calculo', '/experimentos', '/linguas', '/#outros-cursos',
+      '/experimentos', '/#calculo', '/linguas', '/#outros-cursos',
     ]);
   });
 
@@ -17,6 +17,7 @@ describe('site navigation model', () => {
   it('prefers valid route section metadata, falls back to home anchors and rejects unknown sections', () => {
     expect(activeSection('linguas', 'calculo')).toBe('linguas');
     expect(activeSection(undefined, 'experimentos')).toBe('experimentos');
+    expect(activeSection(undefined, 'calculo')).toBe('calculo');
     expect(activeSection(undefined, 'outros-cursos')).toBe('outros-cursos');
     expect(activeSection(undefined, null)).toBeNull();
     expect(activeSection('unknown', 'missing')).toBeNull();

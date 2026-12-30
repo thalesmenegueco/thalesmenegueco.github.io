@@ -1,12 +1,8 @@
-@use 'plot-tokens' as plot;
-
-// Visual identity shared with the Calculus app. The palette itself lives in
-// `@shared/plotting` (`_plot-tokens.scss`), not here.
+// Inherit the shared dark palette from src/styles.scss. The light language
+// theme is removed when its last page unmounts.
 :host {
   display: block;
   min-height: 100vh;
-
-  @include plot.color-tokens();
 
   --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
   --radius: 16px;
@@ -15,18 +11,6 @@
     radial-gradient(circle at 15% 0%, rgba(79, 179, 166, 0.08), transparent 35%),
     var(--color-bg);
   color: var(--color-text);
-}
-
-// Neutralize the site's global heading hover colors within this feature.
-h1,
-h2,
-h3,
-h4 {
-  color: var(--color-text);
-
-  &:hover {
-    color: var(--color-text);
-  }
 }
 
 .studies-shell {
@@ -65,37 +49,48 @@ h4 {
   line-height: 1.65;
 }
 
-// ---------- Learning path explainer ----------
+// ---------- Learning path navigation ----------
 
 .path {
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   margin-bottom: 46px;
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: rgba(24, 32, 35, 0.6);
 }
 
 .path-step {
-  flex: 1;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 8px 10px;
   min-width: 0;
+  min-height: 44px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-.path-step + .path-step {
-  border-inline-start: 1px solid var(--color-border);
-  padding-inline-start: 14px;
+.path-step:hover,
+.path-step:focus-visible {
+  border-color: var(--color-study-teal);
+  background: var(--color-surface-hover);
 }
 
 .path-step strong {
-  display: block;
-  margin-bottom: 4px;
   color: var(--color-study-sage);
-  font-size: 0.95rem;
+  font-size: 1rem;
+}
+
+.path-step__arrow {
+  color: var(--color-accent-warm);
 }
 
 .path-step p {
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.84rem;
@@ -128,6 +123,11 @@ h4 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
+}
+
+.lab-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 // ---------- Module cards ----------
@@ -201,8 +201,6 @@ h4 {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
 }
 
 .module-meta li {
@@ -225,9 +223,28 @@ h4 {
 }
 
 .module-cta:hover {
-  color: #16100a;
   background: #ffb329;
-  text-decoration: none;
+}
+
+.lab-track-card {
+  padding: 18px;
+
+  .module-title { margin-bottom: 4px; }
+  .module-desc, .module-meta { margin-bottom: 12px; }
+  .module-cta { line-height: 22px; }
+}
+
+.lab-track-header {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lab-track-count {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
 }
 
 // The completion chip reuses `.module-meta li`'s shape, with the study teal so
@@ -263,15 +280,12 @@ h4 {
 
 // ---------- Home sections ----------
 
-.languages,
-.lab,
-.other-courses {
+.subjects > .home-section + .home-section {
   padding-top: 40px;
   border-top: 1px solid var(--color-border);
 }
 
-.languages .subject-header p,
-.lab .subject-header p {
+:is(.languages, .lab) .subject-header p {
   max-width: 680px;
   line-height: 1.6;
 }
@@ -360,6 +374,7 @@ h4 {
   }
 }
 
+.path-step:focus-visible,
 .module-cta:focus-visible,
 .lab-all:focus-visible,
 .planned-courses summary:focus-visible {
@@ -368,14 +383,24 @@ h4 {
 }
 
 @media (max-width: 720px) {
-  .path {
-    flex-direction: column;
+  .path, .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .path-step + .path-step {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-    border-top: 1px solid var(--color-border);
-    padding-top: 14px;
+  .path-step__icon {
+    grid-row: span 2;
+    align-self: start;
   }
+
+  .path-step p {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-step, .lab-track-card {
+    transition: none;
+  }
+
+  .lab-track-card:hover { transform: none; }
 }
