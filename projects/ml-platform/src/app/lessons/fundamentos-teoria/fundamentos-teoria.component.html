@@ -1,6 +1,6 @@
 <div class="module-shell">
   <header class="module-head">
-    <a class="back" routerLink="/" fragment="outros-cursos">← Outros Cursos</a>
+    <a class="back" routerLink="/" fragment="outros-cursos">← Matemática para Machine Learning</a>
     <p class="eyebrow">Fundamentos Matemáticos para ML · teoria</p>
     <h1>{{ lesson.title }}</h1>
     <p class="objective">{{ lesson.objective }}</p>
@@ -38,5 +38,27 @@
         </p>
       </details>
     </aside>
+
+    @if (plannedModuleCount > 0) {
+      <aside class="module-note" aria-labelledby="planned-title">
+        <h2 id="planned-title">O que vem depois em Machine Learning</h2>
+        <p>Além das próximas lições de Fundamentos, outros módulos estão planejados.</p>
+        <details class="planned-courses">
+          <summary>{{ plannedModuleCount }} módulos planejados · ainda indisponíveis</summary>
+          <div class="planned-list">
+            @for (subject of plannedSubjects; track subject.id) {
+              <section class="planned-subject">
+                <h3>{{ subject.name }}</h3>
+                <ul>
+                  @for (module of subject.modules; track module.id) {
+                    <li>{{ module.title }} · {{ moduleKindLabel(module.kind) }}</li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </details>
+      </aside>
+    }
   </main>
 </div>

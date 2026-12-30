@@ -6,9 +6,23 @@ A [execução da VD-00 em 2026-12-26](#execução-da-vd-00-em-2026-12-26) regist
 comportamento observado em navegador na árvore de trabalho atual. As matrizes anteriores
 preservam o estado de verificação de cada entrega.
 
-O inventário abaixo é histórico. A HOME-04, de 2026-12-29, passou a ordenar a
-home e o menu como Experimentos → Cálculo → Línguas → Outros Cursos,
-sem modificar os destinos existentes. Ver [plano HOME](HOME_ROADMAP.md).
+O inventário abaixo é histórico. A HOME-04, de 2026-12-29, reorganizou a home
+e o menu. Desde HOME-07 (2026-12-30), a ordem é Experimentos → Cálculo → Línguas →
+Matemática para Machine Learning, sem modificar os destinos existentes.
+O caso B15 da matriz de VD-03 agora deve verificar a prévia de vetores na home
+e a lista de planejados na página do curso. O caso B17 agora deve verificar a
+demonstração de HOME-09 por mouse, foco e toque, a preservação da contagem e do
+link para as histórias, e a ausência de alterações no progresso da leitura.
+O caso B01 agora também deve verificar o desafio de HOME-10: três extremos,
+feedback apenas na exploração manual, pausa/retomada, teclado/toque, movimento
+reduzido e acesso direto à lição de tangente sem conclusão automática.
+HOME-11 revisou o conjunto, reforçou os controles e registrou evidências
+técnicas e uma matriz de aceite em desktop/celular. O salto do menu para o
+conteúdo, a ordem de Tab, os nomes acessíveis dos CTAs, os alvos de 44 px,
+o contraste e a suspensão da animação em aba oculta integram os casos de
+acessibilidade da home. O usuário aprovou HOME-11 em 2026-12-30; a execução
+técnica integral da matriz em navegador real continua sem evidência registrada.
+Ver [plano HOME](HOME_ROADMAP.md).
 
 A referência anterior às correções é a árvore de trabalho recebida, incluindo a animação da
 home e seus specs, já modificados antes desta entrega. O código da animação não foi

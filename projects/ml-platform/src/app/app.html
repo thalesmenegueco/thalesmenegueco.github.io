@@ -1,3 +1,4 @@
+<a class="skip-link" href="#site-main" (click)="skipToContent($event, main)">Ir para o conteúdo</a>
 <nav class="site-nav" aria-label="Navegação principal">
   <a class="site-nav__brand" routerLink="/" aria-label="VisuaLab — início">
     Visua<span class="site-nav__brand-accent">Lab</span>
@@ -16,7 +17,7 @@
   </ul>
 </nav>
 
-<main class="site-main">
+<main class="site-main" id="site-main" tabindex="-1" #main>
   @if (!location().home && location().section === 'calculo') {
     <nav class="site-context" aria-label="Retorno">
       <a routerLink="/" fragment="calculo">← Todos os módulos de Cálculo</a>

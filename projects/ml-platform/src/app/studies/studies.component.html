@@ -12,11 +12,15 @@
 
   @if (resume(); as activity) {
     <section class="resume" aria-labelledby="resume-title">
-      <div>
+      <div class="resume-content">
         <h2 id="resume-title">{{ activity.reviewing ? 'Retomar revisão' : 'Continuar aprendendo' }}</h2>
-        <p><strong>{{ activity.title }}</strong> · {{ activity.detail }}</p>
+        <p id="resume-activity" class="resume-activity"><strong>{{ activity.title }}</strong></p>
+        <p id="resume-context">
+          {{ activity.context }}@if (activity.point) { · {{ activity.point }} }
+        </p>
       </div>
-      <a class="module-cta" [routerLink]="activity.link" [queryParams]="activity.query">
+      <a class="module-cta" [routerLink]="activity.link" [queryParams]="activity.query"
+        aria-describedby="resume-activity resume-context">
         {{ activity.reviewing ? 'Revisar atividade' : 'Retomar atividade' }} →
       </a>
     </section>
@@ -72,7 +76,7 @@
                 </span>
               </div>
             </div>
-            <p class="module-desc">{{ track.description }}</p>
+            <p class="module-desc">{{ track.question }}</p>
             <ul class="module-meta" aria-label="Principais conceitos">
               @for (concept of track.concepts.slice(0, 3); track concept) {
                 <li>{{ concept }}</li>
@@ -107,14 +111,17 @@
       <div class="module-grid">
         @for (track of languageTracks; track track.id) {
           <article class="module-card language-card">
-            <div class="module-card__top">
-              <span class="module-kind module-kind--language">Leitura guiada</span>
+            <div class="language-card__header">
+              <img [src]="track.icon" alt="" width="48" height="48" />
+              <div>
+                <h3 class="module-title">{{ track.name }} · <span lang="zh-Hans">{{ track.nameZh }}</span></h3>
+                <span class="module-kind module-kind--language">Leitura guiada</span>
+              </div>
             </div>
 
-            <img class="module-icon" [src]="track.icon" alt="" />
-
-            <h3 class="module-title">{{ track.name }} · {{ track.nameZh }}</h3>
             <p class="module-desc">{{ track.description }}</p>
+
+            <app-mandarin-preview />
 
             <ul class="module-meta">
               <li>{{ track.readingCount }} textos</li>
@@ -131,38 +138,38 @@
       </div>
     </section>
 
-    <section class="other-courses home-section" id="outros-cursos" tabindex="-1" aria-labelledby="other-courses-title">
+    <section class="ml-courses home-section" id="outros-cursos" tabindex="-1" aria-labelledby="ml-courses-title">
       <header class="subject-header">
-        <h2 id="other-courses-title">Outros Cursos</h2>
-        <p>Explore fundamentos e aplicações de aprendizado de máquina.</p>
+        <h2 id="ml-courses-title">Matemática para Machine Learning</h2>
+        <p>Área em desenvolvimento.</p>
       </header>
 
-      @for (subject of availableOtherSubjects; track subject.id) {
-        <section class="subject other-subject">
-          <header class="subject-header">
-            <h3>{{ subject.name }}</h3>
-            <p>{{ subject.tagline }}</p>
-          </header>
-          <ng-container *ngTemplateOutlet="courseModules; context: { $implicit: subject }" />
-        </section>
-      }
-      @if (plannedModuleCount > 0) {
-        <details class="planned-courses">
-          <summary>{{ plannedModuleCount }} módulos planejados · ainda indisponíveis</summary>
-          <div class="planned-list">
-            @for (subject of plannedOtherSubjects; track subject.id) {
-              <section class="planned-subject">
-                <h3>{{ subject.name }}</h3>
-                <ul>
-                  @for (module of subject.modules; track module.id) {
-                    <li>{{ module.title }} <span>· {{ moduleKindLabel(module.kind) }}</span></li>
+      <div class="ml-grid">
+        @for (subject of mlSubjects; track subject.id) {
+          @for (module of subject.modules; track module.id) {
+            <article class="module-card ml-card">
+              <img [src]="module.icon" alt="" width="48" height="48" />
+              <div class="ml-card__content">
+                <p class="ml-card__course">{{ subject.name }}</p>
+                <h3 class="module-title">{{ module.title }}</h3>
+                <p class="module-desc">{{ module.description }}</p>
+                <ul class="module-meta">
+                  @for (item of module.meta; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                  @if (completedFor(module.id) > 0) {
+                    <li class="module-meta__done">{{ progressLabel(module.id) }}</li>
                   }
                 </ul>
-              </section>
-            }
-          </div>
-        </details>
-      }
+              </div>
+              <a class="module-cta" [routerLink]="module.route"
+                [attr.aria-label]="moduleAction(module, subject.id) + ': ' + module.title">
+                {{ moduleAction(module, subject.id) }} →
+              </a>
+            </article>
+          }
+        }
+      </div>
     </section>
   </div>
 </div>
@@ -179,16 +186,15 @@
               [class.module-kind--processo]="module.kind === 'processo'"
             >
               {{ moduleKindLabel(module.kind) }}
+              @if (module.id === 'calculo-teoria' && !session.current('calculo-teoria') && completedFor(module.id) === 0) {
+                · Comece aqui
+              }
             </span>
           </div>
 
           <img class="module-icon" [src]="module.icon" alt="" />
 
-          @if (subject.id === calculus.id) {
-            <h3 class="module-title">{{ module.title }}</h3>
-          } @else {
-            <h4 class="module-title">{{ module.title }}</h4>
-          }
+          <h3 class="module-title">{{ module.title }}</h3>
           <p class="module-desc">{{ module.description }}</p>
 
           <ul class="module-meta">
@@ -200,7 +206,10 @@
             }
           </ul>
 
-          <a class="module-cta" [routerLink]="module.route">{{ moduleAction(module, subject.id) }} →</a>
+          <a class="module-cta" [routerLink]="module.route"
+            [attr.aria-label]="moduleAction(module, subject.id) + ': ' + module.title">
+            {{ moduleAction(module, subject.id) }} →
+          </a>
         </article>
       }
     }

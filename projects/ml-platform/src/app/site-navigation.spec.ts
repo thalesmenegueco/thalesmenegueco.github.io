@@ -3,6 +3,7 @@ import { SITE_NAVIGATION, activeSection, sectionForSubject } from './site-naviga
 describe('site navigation model', () => {
   it('uses four unique sections and stable canonical menu targets', () => {
     expect(SITE_NAVIGATION.map(item => item.id)).toEqual(['experimentos', 'calculo', 'linguas', 'outros-cursos']);
+    expect(SITE_NAVIGATION[3].label).toBe('Matemática para Machine Learning');
     expect(SITE_NAVIGATION.map(item => item.route + (item.fragment ? '#' + item.fragment : ''))).toEqual([
       '/experimentos', '/#calculo', '/linguas', '/#outros-cursos',
     ]);

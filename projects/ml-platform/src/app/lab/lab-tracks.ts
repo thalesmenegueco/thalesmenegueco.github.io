@@ -2,7 +2,8 @@
 export interface LabTrack {
   readonly id: string;
   readonly title: string;
-  readonly description: string;
+  /** One investigable question grounded in the bundled lessons of this track. */
+  readonly question: string;
   readonly icon: string;
   readonly concepts: readonly string[];
   readonly moduleIds: readonly string[];
@@ -13,7 +14,7 @@ export const LAB_TRACKS: readonly LabTrack[] = [
   {
     id: 'matematica-e-padroes',
     title: 'Matemática e padrões',
-    description: 'Das curvas e ondas aos sistemas caóticos: descubra como regras simples geram formas e comportamentos complexos.',
+    question: 'Como uma regra matemática pode gerar padrões regulares ou aparentemente imprevisíveis?',
     icon: 'icons/lab-patterns.svg',
     concepts: ['Funções', 'Trigonometria', 'Periodicidade', 'Sistemas dinâmicos', 'Caos'],
     moduleIds: ['natureza-das-funcoes', 'matematica-dos-ciclos', 'da-ordem-ao-caos', 'quando-o-simples-se-torna-complexo'],
@@ -21,7 +22,7 @@ export const LAB_TRACKS: readonly LabTrack[] = [
   {
     id: 'entre-a-ordem-e-a-complexidade',
     title: 'Entre a ordem e a complexidade',
-    description: 'Investigue como estruturas complexas podem surgir de regras simples, dos autômatos celulares aos sistemas caóticos.',
+    question: 'Como regras simples podem criar estruturas tão complexas?',
     icon: 'icons/lab-complexity.svg',
     concepts: ['Autômatos celulares', 'Regras locais', 'Emergência', 'Fractais', 'Caos'],
     moduleIds: ['quando-o-simples-se-torna-complexo', 'da-ordem-ao-caos'],
@@ -29,7 +30,7 @@ export const LAB_TRACKS: readonly LabTrack[] = [
   {
     id: 'informacao-e-mundo-digital',
     title: 'Informação e mundo digital',
-    description: 'De mensagens e textos a imagens digitais: explore como a informação é medida, codificada e comprimida.',
+    question: 'Quantos bits são necessários para representar uma imagem?',
     icon: 'icons/lab-information.svg',
     concepts: ['Bits', 'Probabilidade', 'Entropia', 'Pixels e RGB', 'Compressão'],
     moduleIds: ['natureza', 'realidade-em-bits', 'arquitetura-da-linguagem'],
@@ -37,7 +38,7 @@ export const LAB_TRACKS: readonly LabTrack[] = [
   {
     id: 'linguagem-e-informacao',
     title: 'Linguagem e informação',
-    description: 'Investigue a estrutura da linguagem por meio de padrões de palavras, previsões e relações de contexto.',
+    question: 'É possível prever a próxima palavra de uma frase?',
     icon: 'icons/lab-language.svg',
     concepts: ['Frequência', 'Lei de Zipf', 'Contexto', 'Redundância', 'Cadeias de Markov'],
     moduleIds: ['arquitetura-da-linguagem'],

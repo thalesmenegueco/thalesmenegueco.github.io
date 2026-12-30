@@ -1,0 +1,27 @@
+<div class="preview">
+  <div class="sentence">
+    <p class="hint" id="mandarin-preview-hint">Toque, passe o mouse ou use Tab para consultar cada palavra.</p>
+    <div class="words" role="group" aria-label="Frase em mandarim" aria-describedby="mandarin-preview-hint">
+      @for (word of words; track word.zh) {
+        <span class="word-unit">
+          <button type="button" class="word"
+            [attr.aria-pressed]="selected() === word"
+            (mouseenter)="select(word)" (focus)="select(word)" (click)="select(word)">
+            <span class="pinyin" lang="zh-Latn-pinyin">{{ word.pinyin }}</span>
+            <span class="hanzi" lang="zh-Hans">{{ word.zh }}</span>
+          </button>
+          @if ($last) { <span class="punct" lang="zh-Hans">。</span> }
+        </span>
+      }
+    </div>
+    <p class="translation">Eu gosto de aprender chinês.</p>
+  </div>
+  <div class="gloss" role="status" aria-live="polite" aria-atomic="true">
+    <span class="gloss-label">Significado</span>
+    <p class="gloss-word">
+      <strong lang="zh-Hans">{{ selected().zh }}</strong>
+      <span lang="zh-Latn-pinyin">{{ selected().pinyin }}</span>
+    </p>
+    <p class="gloss-meaning">{{ selected().meaning }}</p>
+  </div>
+</div>

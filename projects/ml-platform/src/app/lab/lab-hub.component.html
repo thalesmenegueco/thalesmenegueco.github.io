@@ -8,7 +8,7 @@
     <h1>{{ selectedTrack()?.title ?? 'Escolha um experimento' }}</h1>
     <p class="lead">
       @if (selectedTrack(); as track) {
-        {{ track.description }}
+        {{ track.question }}
       } @else {
         Cada módulo parte de uma pergunta: investigue o que acontece, descubra o
         conceito e teste sua compreensão. Escolha qualquer tema, sem pré-requisitos.

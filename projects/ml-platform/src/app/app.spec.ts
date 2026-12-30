@@ -42,6 +42,25 @@ describe('App', () => {
     expect(links.every(link => link.tabIndex === 0)).toBeTrue();
   });
 
+  it('lets keyboard users bypass the persistent menu without changing their route', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/#calculo');
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    const skip = element.querySelector<HTMLAnchorElement>('.skip-link')!;
+    const main = element.querySelector<HTMLElement>('main')!;
+    expect(element.firstElementChild).toBe(skip);
+    expect(skip.getAttribute('href')).toBe('#' + main.id);
+    expect(skip.tabIndex).toBe(0);
+    expect(main.tabIndex).toBe(-1);
+    const focus = spyOn(main, 'focus');
+    skip.click();
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(router.url).toBe('/#calculo');
+  });
+
   it('highlights section fragments, canonical and alias routes, hubs and readers', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -56,9 +75,9 @@ describe('App', () => {
       ['/experimentos/natureza/informacao', 'Experimentos'],
       ['/linguas', 'Línguas'],
       ['/linguas/mandarim/hsk1-meu-domingo', 'Línguas'],
-      ['/fundamentos/teoria', 'Outros Cursos'],
-      ['/curso/fundamentos/teoria/fundamentos-teoria', 'Outros Cursos'],
-      ['/#outros-cursos', 'Outros Cursos'],
+      ['/fundamentos/teoria', 'Matemática para Machine Learning'],
+      ['/curso/fundamentos/teoria/fundamentos-teoria', 'Matemática para Machine Learning'],
+      ['/#outros-cursos', 'Matemática para Machine Learning'],
       ['/#linguas', 'Línguas'],
       ['/#experimentos', 'Experimentos'],
       ['/#desconhecido', null],

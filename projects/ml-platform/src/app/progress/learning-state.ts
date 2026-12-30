@@ -51,7 +51,11 @@ export function normalizeLearningState(value: unknown): LearningState {
     const items: Record<string, CoursePosition> = {};
     for (const item of COURSE_INDEX[moduleId]) {
       if (Object.hasOwn(itemValues, item.id)) {
-        const position = validCoursePosition(moduleId, item.id, itemValues[item.id]);
+        // A v1 bookmark always has a checked array (empty is valid). Do not
+        // fabricate a visit from a null, primitive or incomplete item value.
+        const rawPosition = record(itemValues[item.id]);
+        if (!Array.isArray(rawPosition['checked'])) continue;
+        const position = validCoursePosition(moduleId, item.id, rawPosition);
         if (position) items[item.id] = position;
       }
     }
@@ -65,7 +69,11 @@ export function normalizeLearningState(value: unknown): LearningState {
   if (candidate['kind'] === 'course' && isCourseId(candidate['moduleId'])) {
     const moduleId = candidate['moduleId'];
     const current = courses[moduleId]?.current;
-    if (current && candidate['itemId'] === current) last = { kind: 'course', moduleId, itemId: current };
+    // Per-module recovery may choose the first valid item if "current" was
+    // lost. That fallback is not evidence of the last global activity.
+    if (current && candidate['itemId'] === current && record(courseValues[moduleId])['current'] === current) {
+      last = { kind: 'course', moduleId, itemId: current };
+    }
   } else if (candidate['kind'] === 'reading') {
     const text = MANDARIN_INDEX.find(i => i.id === candidate['textId']);
     if (text) last = { kind: 'reading', textId: text.id };

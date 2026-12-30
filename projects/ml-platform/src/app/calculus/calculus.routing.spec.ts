@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { PROGRESS_KEYS } from '@shared/progress';
 import { routes } from '../app.routes';
 import { CalculusComponent } from './calculus.component';
 import { CalculusProcessLabComponent } from '../calculus-process-lab/calculus-process-lab.component';
 import { CalculusPracticeComponent } from '../calculus-practice/calculus-practice.component';
+import { LearningSession } from '../progress/learning-session';
 
 describe('calculus precision in the learning flow', () => {
   beforeEach(() => {
@@ -112,6 +113,62 @@ describe('calculus precision in the learning flow', () => {
     expect(resumed.currentStep().id).toBe('compare-sides');
     expect(resumed.completedIds()).toEqual([]);
     expect(resumed).not.toBe(initial);
+  });
+
+  it('opens the exact lesson from the home challenge, preserving checked steps and prior progress', async () => {
+    const session = TestBed.inject(LearningSession);
+    session.saveCompleted('calculo-teoria', ['what-is-a-limit']);
+    session.visitCourse('calculo-teoria', 'secant-to-tangent', { stepId: 'decrease-h', checked: ['two-points'] });
+    session.visitCourse('calculo-teoria', 'slope-of-curve');
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/');
+    const link = harness.routeNativeElement!.querySelector<HTMLAnchorElement>('.challenge-link')!;
+    expect(link.getAttribute('href')).toBe('/calculo/teoria?licao=secant-to-tangent');
+    expect(session.current('calculo-teoria')).toBe('slope-of-curve');
+
+    const target = await harness.navigateByUrl(link.getAttribute('href')!, CalculusComponent);
+    expect(target.currentLesson().id).toBe('secant-to-tangent');
+    expect(target.currentStep().id).toBe('decrease-h');
+    expect(target.completedIds()).toEqual(['what-is-a-limit']);
+    expect(session.position('calculo-teoria', 'secant-to-tangent')?.checked).toEqual(['two-points']);
+    expect(session.position('calculo-teoria', 'slope-of-curve')).toBeTruthy();
+
+    await harness.navigateByUrl('/');
+    const resume = harness.routeNativeElement!.querySelector<HTMLAnchorElement>('.resume a')!;
+    expect(resume.getAttribute('href')).toBe('/calculo/teoria');
+    const resumed = await harness.navigateByUrl(resume.getAttribute('href')!, CalculusComponent);
+    expect(resumed.currentLesson().id).toBe('secant-to-tangent');
+    expect(resumed.currentStep().id).toBe('decrease-h');
+  });
+
+  it('opens a first visit to the related lesson without prerequisites or inferred completion', async () => {
+    const harness = await RouterTestingHarness.create();
+    const component = await harness.navigateByUrl('/calculo/teoria?licao=secant-to-tangent', CalculusComponent);
+    expect(component.currentLesson().title).toBe('Da secante à tangente');
+    expect(component.currentStep().id).toBe('two-points');
+    expect(component.completedIds()).toEqual([]);
+    expect(TestBed.inject(LearningSession).position('calculo-teoria')?.checked).toEqual([]);
+  });
+
+  it('honors valid lesson queries on reused hosts and ignores absent or unknown ones', async () => {
+    const harness = await RouterTestingHarness.create();
+    const first = await harness.navigateByUrl('/calculo/teoria?licao=removed', CalculusComponent);
+    expect(first.currentLesson().id).toBe('what-is-a-limit');
+    const reused = await harness.navigateByUrl('/calculo/teoria?licao=secant-to-tangent', CalculusComponent);
+    expect(reused).toBe(first);
+    expect(reused.currentLesson().id).toBe('secant-to-tangent');
+    await harness.navigateByUrl('/calculo/teoria?licao=removed', CalculusComponent);
+    expect(reused.currentLesson().id).toBe('secant-to-tangent');
+    await harness.navigateByUrl('/curso/calculo/teoria/calculo-teoria?licao=derivative-as-function', CalculusComponent);
+    const alias = await harness.navigateByUrl('/curso/calculo/teoria/calculo-teoria?licao=derivative-as-function&other=1', CalculusComponent);
+    expect(alias.currentLesson().id).toBe('derivative-as-function');
+    alias.selectLesson(0);
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/curso/calculo/teoria/calculo-teoria?other=1');
+    expect(alias.currentLesson().id).toBe('what-is-a-limit');
+    await harness.navigateByUrl('/');
+    const restored = await harness.navigateByUrl('/calculo/teoria?licao=removed', CalculusComponent);
+    expect(restored.currentLesson().id).toBe('what-is-a-limit');
   });
 
   it('restores exercise and process independently', async () => {

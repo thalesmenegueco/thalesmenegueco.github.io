@@ -102,11 +102,13 @@ ganhar e pergunta antes de implementar. É o item (f) de [Ideias para o futuro](
 
 Desde HOME-04, a home exibe Experimentos como primeira seção do catálogo, antes de Cálculo.
 Cada cartão de trilha mostra
-ícone SVG (em `public/icons/`, com a identidade visual do Cálculo), título, descrição, até três
+ícone SVG (em `public/icons/`, com a identidade visual do Cálculo), título, pergunta investigativa, até três
 conceitos, quantidade de módulos e o link **Explorar trilha**. Desde HOME-03, os cartões
 ocupam duas colunas no desktop e uma até 720 px; a trilha filtrada apresenta todos os seus
-conceitos no cabeçalho. Os metadados vivem em `lab-tracks.ts`:
-`id`, `title`, `description`, `icon`, `concepts` e `moduleIds`. A contagem vem de
+conceitos no cabeçalho. Desde HOME-06, a mesma pergunta abre o cartão da home e
+o cabeçalho do hub filtrado; é um convite à investigação, não uma lista de conceitos.
+Os metadados vivem em `lab-tracks.ts`:
+`id`, `title`, `question`, `icon`, `concepts` e `moduleIds`. A contagem vem de
 `moduleIds.length`; a prévia usa os primeiros três elementos de `concepts`, em ordem
 editorial. A home não importa o JSON das lições, mantendo o carregamento lazy.
 
@@ -143,9 +145,12 @@ Trilhas iniciais:
 
 **Manutenção:** para cada módulo incluído no site, registre o JSON uma única vez no catálogo e
 adicione seu ID a pelo menos uma trilha. Para criar uma trilha, adicione uma entrada em
-`LAB_TRACKS` e o respectivo ícone em `public/icons/`. O teste de conteúdo exige IDs de trilha
-únicos, ao menos um módulo por trilha, IDs de módulos válidos e sem repetição dentro da mesma
-trilha, e cobertura de todos os módulos incluídos. A associação entre trilhas admite sobreposição.
+`LAB_TRACKS` e o respectivo ícone em `public/icons/`. Escreva uma única pergunta breve
+que possa ser investigada nas lições efetivamente disponíveis, sem prometer módulos futuros.
+O teste de conteúdo exige IDs e perguntas de trilha únicos, pergunta não vazia, ao menos
+um módulo por trilha, IDs de módulos válidos e sem repetição dentro da mesma trilha, e
+cobertura de todos os módulos incluídos. A correspondência pedagógica entre a pergunta
+e as lições deve ser conferida editorialmente. A associação entre trilhas admite sobreposição.
 Desde SEO-02, regenere o [índice leve](../progress/README.md) ao alterar os IDs, títulos
 ou perguntas de abertura das lições públicas: esses campos geram os metadados sem expor
 respostas antecipadas. Módulos importados no navegador permanecem fora do SEO público.
@@ -235,7 +240,7 @@ O que cada spec cobre:
 | `lab-validator.spec.ts` | o contrato inteiro: cabeçalho, 1 a 100 lições com ID único, campos de texto, tipo de experimento desconhecido, faixa e inteiridade de `initial`, `coefficients` só no tipo function, 2 a 8 opções, `correct` como índice válido, JSON inválido e arquivo acima de 2 MB |
 | `lab-content.spec.ts` | todo módulo incluído passa por `validateLabModule`; os IDs incluídos são únicos; a fixture de funções é válida; e a fixture não colide com um ID incluído; as trilhas têm IDs válidos e cobrem todos os módulos incluídos, podendo se sobrepor |
 | `lab-store.spec.ts` | estado inicial sem progresso; marcar lição como feita e persistir; importar, persistir e recusar ID repetido (inclusive o de um incluído); remover módulo com o progresso dele, nunca um incluído; descartar módulo corrompido; sobreviver a `localStorage` ilegível |
-| `../studies/studies.component.spec.ts` | ordem das quatro seções da home, cursos de ML agrupados em Outros Cursos, cartões de trilha com ícones, até três conceitos e links filtrados |
+| `../studies/studies.component.spec.ts` | ordem das quatro seções da home, prévia compacta em Matemática para Machine Learning, cartões de trilha com ícones, até três conceitos e links filtrados |
 | `lab.routing.spec.ts` | as duas rotas são lazy; o hub sem filtro tem um card por módulo; filtros de trilha mostram o subconjunto correto e compartilham progresso; trilha inválida mostra todos; o contexto da trilha é preservado ao navegar por lições; uma lição abre com título e experimento; "Continuar" fica travado até o acerto; concluir grava o progresso e avança; módulo inexistente mostra aviso em vez de página vazia; a rotação e a frequência atualizam as visualizações e reiniciam o controle ao trocar de lição |
 
 O que o gate **não** cobre: se o conteúdo está bem explicado, se a pergunta da lição é boa, se o

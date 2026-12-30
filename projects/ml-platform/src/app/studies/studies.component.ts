@@ -7,7 +7,7 @@ import {
   moduleKindLabel as labelForModuleKind,
 } from '@shared/learning';
 import { LearningSession } from '../progress/learning-session';
-import { COURSE_INDEX, MANDARIN_INDEX, isCourseId } from '../progress/learning-index';
+import { COURSE_INDEX, isCourseId } from '../progress/learning-index';
 import { LabSummary } from '../lab/lab-summary';
 import { MandarinProgress } from '../languages/mandarin-progress';
 import {
@@ -16,36 +16,33 @@ import {
 } from '../languages/language-catalog';
 import { LAB_TRACKS } from '../lab/lab-tracks';
 import { HeroMotionComponent } from './hero-motion.component';
+import { MandarinPreviewComponent } from './mandarin-preview.component';
 import { STUDY_SUBJECTS } from './study-catalog';
+import { resolveResumeActivity } from './resume-activity';
 
 @Component({
   selector: 'app-studies',
   standalone: true,
-  imports: [HeroMotionComponent, RouterLink, NgTemplateOutlet],
+  imports: [HeroMotionComponent, MandarinPreviewComponent, RouterLink, NgTemplateOutlet],
   templateUrl: './studies.component.html',
   styleUrl: './studies.component.scss',
 })
 export class StudiesComponent {
   readonly subjects = STUDY_SUBJECTS;
   readonly calculus = STUDY_SUBJECTS.find((subject) => subject.id === 'calculo')!;
-  private readonly otherSubjects = STUDY_SUBJECTS.filter((subject) => subject.id !== 'calculo');
-  readonly availableOtherSubjects = this.otherSubjects
+  readonly mlSubjects = STUDY_SUBJECTS
+    .filter(subject => subject.id !== 'calculo')
     .map(subject => ({ ...subject, modules: subject.modules.filter(module => module.status === 'available' && module.route) }))
     .filter(subject => subject.modules.length > 0);
-  readonly plannedOtherSubjects = this.otherSubjects
-    .map(subject => ({ ...subject, modules: subject.modules.filter(module => module.status === 'coming-soon') }))
-    .filter(subject => subject.modules.length > 0);
-  readonly plannedModuleCount = this.plannedOtherSubjects.reduce((count, subject) => count + subject.modules.length, 0);
-
 
   /**
-   * The languages section — the hub's second lab, rendered after the experiments section.
+   * The languages section — a separate learning area, rendered after Cálculo.
    *
    * It is a second **kind** of learning on the same hub, so it is not a
    * `StudySubject` — different module vocabulary, different content model, and
    * its own reading progress (see `languages/README.md`). The hub still owns the
-   * front door, so it links there with a card of its own — and it imports only
-   * the track metadata, never the readings: the collection stays in the lazily
+   * front door, so it links there with a card and a small standalone sample — it
+   * imports the track metadata, never the readings: the collection stays in the lazily
    * loaded `/linguas` chunk, exactly like a course's widgets do.
    *
    * The reading count is lightweight editorial metadata checked against the
@@ -63,35 +60,7 @@ export class StudiesComponent {
   readonly lab = inject(LabSummary);
   readonly mandarin = inject(MandarinProgress);
 
-  readonly resume = computed(() => {
-    const last = this.session.last();
-    if (!last) return null;
-    if (last.kind === 'course') {
-      const module = this.subjects.flatMap(s => s.modules).find(m => m.id === last.moduleId && m.status === 'available');
-      const item = COURSE_INDEX[last.moduleId].find(i => i.id === last.itemId);
-      if (!module?.route || !item) return null;
-      const stepId = this.session.position(last.moduleId, item.id)?.stepId;
-      const step = item.steps?.find(s => s.id === stepId);
-      return {
-        title: item.title, detail: step?.title ?? module.title, link: [module.route], query: {},
-        reviewing: this.session.completed(last.moduleId).includes(item.id),
-      };
-    }
-    if (last.kind === 'reading') {
-      const text = MANDARIN_INDEX.find(t => t.id === last.textId);
-      return text ? {
-        title: text.title, detail: 'Mandarim', link: ['/linguas', 'mandarim', text.id],
-        query: {}, reviewing: this.mandarin.isRead(text.id),
-      } : null;
-    }
-    const resolved = this.lab.resolve(last.moduleId, last.lessonId, last.trackId);
-    return resolved ? {
-      title: resolved.lesson.title, detail: resolved.module.title,
-      link: ['/experimentos', resolved.module.id, resolved.lesson.id],
-      query: resolved.trackId ? { trilha: resolved.trackId } : {},
-      reviewing: this.lab.done(resolved.module.id, resolved.lesson.id),
-    } : null;
-  });
+  readonly resume = computed(() => resolveResumeActivity(this.session, this.lab, this.mandarin));
 
   completedFor(moduleId: string): number {
     return isCourseId(moduleId) ? this.session.completed(moduleId).length : 0;
@@ -111,7 +80,7 @@ export class StudiesComponent {
       if (this.completedFor(module.id) === COURSE_INDEX[module.id].length) return 'Revisar';
       if (this.session.current(module.id)) return 'Continuar';
     }
-    if (subjectId !== 'calculo') return 'Abrir módulo disponível';
+    if (subjectId !== 'calculo') return 'Estudar lição';
     switch (module.kind) {
       case 'teoria': return 'Estudar teoria';
       case 'aplicada': return 'Resolver exercícios';

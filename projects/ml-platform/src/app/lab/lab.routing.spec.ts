@@ -37,10 +37,13 @@ describe('lab routing and lesson flow', () => {
     expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
   });
 
-  it('displays all concepts of the active track even when the home previews only three', async () => {
+  it('keeps the active track question and displays all its concepts even when the home previews only three', async () => {
     const harness = await RouterTestingHarness.create();
     for (const track of LAB_TRACKS) {
       await harness.navigateByUrl('/experimentos?trilha=' + track.id, LabHubComponent);
+      expect(harness.routeNativeElement!.querySelector('.lead')?.textContent?.trim())
+        .withContext(track.id)
+        .toBe(track.question);
       const concepts = harness.routeNativeElement!.querySelectorAll('.track-concepts li');
       expect(Array.from(concepts, li => li.textContent?.trim()))
         .withContext(track.id)
@@ -48,8 +51,10 @@ describe('lab routing and lesson flow', () => {
     }
     await harness.navigateByUrl('/experimentos?trilha=desconhecida', LabHubComponent);
     expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.lead')?.textContent).toContain('Cada módulo parte de uma pergunta');
     await harness.navigateByUrl('/experimentos', LabHubComponent);
     expect(harness.routeNativeElement?.querySelector('.track-concepts')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.lead')?.textContent).toContain('Cada módulo parte de uma pergunta');
   });
 
   it('separates import and authoring details from the learning catalogue', async () => {

@@ -26,8 +26,9 @@ Dois casos, e a diferença importa:
 
 Nos dois casos, a inclusão de um módulo no repositório só fica completa quando seu ID
 está em pelo menos uma trilha de `src/app/lab/lab-tracks.ts`. Escolha as trilhas conforme
-os conceitos do módulo (podem ser várias), ou crie uma nova com título, descrição, ícone,
-conceitos e IDs dos módulos. Não duplique o JSON ou o ID para associá-lo a outra trilha.
+os conceitos do módulo (podem ser várias), ou crie uma nova com título, uma pergunta
+investigável pelas lições disponíveis (`question`), ícone, conceitos e IDs dos módulos.
+Não duplique o JSON ou o ID para associá-lo a outra trilha.
 Confira essa associação antes de executar o gate de conteúdo e registrar o porte.
 
 Para gerar um módulo em JSON num chat novo, anexe

@@ -39,6 +39,15 @@ retornam para `/#calculo`, em vez de exigir voltar ao topo da home. As rotas
 canônicas e seus aliases identificam a mesma área por metadados. Os três módulos,
 seus estados internos e seu progresso permaneceram inalterados nessa entrega.
 
+**HOME-10 (2026-12-30):** a entrada opcional `/calculo/teoria?licao=secant-to-tangent`
+abre “Da secante à tangente” no passo validado da sessão. O parâmetro `licao`
+é um pedido de entrada por ID do catálogo, aceito também no alias; um ID
+inexistente não substitui a retomada padrão ou a lição corrente. A escolha de
+outra lição ou o reset removem apenas esse parâmetro, sem nova entrada no histórico,
+preservando os demais parâmetros/fragmento. O progresso anterior é preservado,
+e a visita não equivale a conclusão. A rota e a canonical continuam as mesmas;
+os links sem parâmetro (incluindo retomada da home) não mudaram.
+
 ## Continuidade (VD-04, 2026-12-21)
 
 A última atividade de cada módulo e as etapas verificadas da lição teórica são

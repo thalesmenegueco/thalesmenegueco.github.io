@@ -1,5 +1,12 @@
 # languages — a seção de Línguas (mandarim)
 
+**HOME-09 (2026-12-30):** a home demonstra a leitura por meio de uma frase
+editorial de quatro palavras, com pinyin, tradução e glosas consultáveis por
+toque, teclado ou mouse. A prévia está isolada em `studies/mandarin-preview.component.ts`,
+não carrega a coleção/dicionário, não usa o progresso do leitor e mantém o CTA
+para `/linguas`. O Laboratório de Tons não é divulgado na home até seu aceite
+e publicação. Ver [roadmap HOME](../../../docs/HOME_ROADMAP.md).
+
 [Laboratório de tons](../../../docs/TON_ROADMAP.md) — TON-01 e TON-02 aprovadas pelo usuário; TON-03 aceita como protótipo. Acesso pela rota direta `/linguas/mandarim/tons`. O protótipo em `tones/` fica fora do hub e dos índices públicos até o aceite do piloto TON-04. Captura local de até 10 segundos, duas tentativas em memória, sem vínculo com o progresso de leitura. Cada tentativa exibe a curva estimada de F0 após decodificação local; a opção “Mostrar trajeto estimado” exibe ligações tracejadas entre trechos separados por até 600 ms, com limites de salto e de perda de sinal. Apenas a linha contínua entra na contagem das medições. O plano é independente do piloto de áudio das histórias.
 
 A TON-03 acrescenta **Ouvir contrastes**: dez rodadas de escuta com duas
@@ -61,7 +68,7 @@ O custo aceito: a home agora tem duas seções, e o título do site deixou de di
 visualmente" para dizer "aprender visualmente".
 **Atualização (2026-12-17):** a home passou a ter também Experimentos (`src/app/lab/`), e o título do site agora diz "aprender explorando".
 
-**Atualização (2026-12-19):** a home passou a ordenar as seções como Cálculo → Experimentos → Línguas → Outros Cursos. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
+**Atualização (2026-12-30):** após HOME-04 e HOME-07, a home ordena as seções como Experimentos → Cálculo → Línguas → Matemática para Machine Learning. Línguas continua uma seção independente, com o mesmo catálogo, rota e leitor.
 
 **Atualização (2026-12-29, HOME-04):** Experimentos precede Cálculo na home e no menu.
 Línguas continua na terceira posição; não muda seu acesso direto, catálogo ou leitor.

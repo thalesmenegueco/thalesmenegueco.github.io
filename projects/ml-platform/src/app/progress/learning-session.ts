@@ -16,7 +16,7 @@ export const COURSE_PROGRESS_KEYS = {
 export class LearningSession {
   private readonly progress = inject(ProgressStore);
   private readonly state = signal(normalizeLearningState(readLocal(LEARNING_STATE_KEY)));
-  private readonly completionCache = new Map<CourseId, string[]>();
+  private readonly completionCache = signal(new Map<CourseId, string[]>());
   readonly storageFailed = signal(false);
   readonly last = () => this.state().last;
 
@@ -70,12 +70,12 @@ export class LearningSession {
 
   completed(moduleId: CourseId): string[] {
     const allowed = COURSE_INDEX[moduleId].map(i => i.id);
-    return knownIds(this.completionCache.get(moduleId) ?? this.progress.load(COURSE_PROGRESS_KEYS[moduleId]), allowed);
+    return knownIds(this.completionCache().get(moduleId) ?? this.progress.load(COURSE_PROGRESS_KEYS[moduleId]), allowed);
   }
 
   saveCompleted(moduleId: CourseId, ids: string[]): void {
     const valid = knownIds(ids, COURSE_INDEX[moduleId].map(i => i.id));
-    this.completionCache.set(moduleId, valid);
+    this.completionCache.update(cache => new Map(cache).set(moduleId, valid));
     if (!writeLocal(COURSE_PROGRESS_KEYS[moduleId], valid)) this.storageFailed.set(true);
   }
 

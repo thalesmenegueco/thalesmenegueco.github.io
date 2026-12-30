@@ -18,9 +18,20 @@ SEO-05–08 às entregas de acessibilidade (VD-07), metadados (VD-09) e conexõe
 sem duplicar implementações nem mudar a ordem didática interna.
 
 O [plano de evolução da home](HOME_ROADMAP.md) detalha as mudanças de apresentação
-e descoberta do catálogo. Desde HOME-04 (2026-12-29), a ordem editorial vigente é
-Experimentos → Cálculo → Línguas → Outros Cursos, sem alteração dos critérios de
-acessibilidade, das rotas ou dos retornos definidos pela VD-03. A linha de base
+e descoberta do catálogo. Desde HOME-07 (2026-12-30), a ordem editorial vigente é
+Experimentos → Cálculo → Línguas → Matemática para Machine Learning, sem alteração
+dos critérios de acessibilidade, das rotas ou dos retornos definidos pela VD-03.
+A área de ML apresenta apenas módulos disponíveis na home; o planejamento está
+na página do curso. HOME-09 acrescenta uma amostra editorial interativa à
+entrada de Mandarim, preservando a separação entre catálogo e leitor e mantendo
+o progresso de leitura independente da demonstração. HOME-10 acrescenta o
+desafio opcional de inclinação à curva do hero, sem pontuação ou gravação na
+home, com acesso à lição existente de tangente por ID validado. HOME-11
+consolida a revisão técnica das dez entregas anteriores com melhorias de foco,
+contraste, alvos de toque, reflow e movimento. O usuário aprovou HOME-11 em
+2026-12-30, encerrando o roadmap de implementação da home. Os critérios de aceite em
+navegador ficam na matriz do plano HOME e devem complementar a VD-07, não
+substituir sua auditoria das outras páginas. A linha de base
 abaixo preserva a ordem histórica de 2026-12-19.
 
 ## 1. Diagnóstico e linha de base

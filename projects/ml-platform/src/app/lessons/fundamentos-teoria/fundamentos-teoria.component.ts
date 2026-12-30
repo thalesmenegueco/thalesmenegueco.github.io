@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { moduleKindLabel } from '@shared/learning';
+import { STUDY_SUBJECTS } from '../../studies/study-catalog';
 import { LearningSession } from '../../progress/learning-session';
 import type { CoursePosition } from '../../progress/learning-state';
 import { FUNDAMENTOS_TEORIA_01 } from './fundamentos-teoria-01';
@@ -39,6 +41,12 @@ export class FundamentosTeoriaComponent {
   protected readonly lesson = FUNDAMENTOS_TEORIA_01;
   protected readonly runtime = FUNDAMENTOS_TEORIA_01_RUNTIME;
   protected readonly plannedLessonCount = 7;
+  protected readonly plannedSubjects = STUDY_SUBJECTS
+    .filter(subject => subject.id !== 'calculo')
+    .map(subject => ({ ...subject, modules: subject.modules.filter(module => module.status === 'coming-soon') }))
+    .filter(subject => subject.modules.length > 0);
+  protected readonly plannedModuleCount = this.plannedSubjects.reduce((count, subject) => count + subject.modules.length, 0);
+  protected readonly moduleKindLabel = moduleKindLabel;
   protected readonly position = this.session.position(this.moduleId, this.lesson.lessonId);
 
   private readonly completedIds = signal<string[]>([]);

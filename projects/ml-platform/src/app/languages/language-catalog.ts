@@ -66,7 +66,7 @@ export const LANGUAGE_TRACKS: readonly LanguageTrack[] = [
     nameZh: '中文',
     tagline: 'Textos curtos com pinyin e glosas, do HSK 1 ao 5.',
     description:
-      'Histórias do dia a dia, cultura e humor em chinês, com pinyin ligável, caracteres simplificados ou tradicionais e o significado de cada palavra ao passar o mouse.',
+      'Histórias do dia a dia, cultura e humor em chinês, com pinyin ligável, caracteres simplificados ou tradicionais e consulta do significado de cada palavra.',
     readingCount: 22,
     icon: 'icons/mandarin.svg',
     route: '/linguas',

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { HeroMotionComponent } from './hero-motion.component';
 
 describe('HeroMotionComponent', () => {
@@ -15,6 +16,7 @@ describe('HeroMotionComponent', () => {
     spyOn(window, 'matchMedia').and.returnValue(preference as unknown as MediaQueryList);
     await TestBed.configureTestingModule({
       imports: [HeroMotionComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
@@ -47,6 +49,10 @@ describe('HeroMotionComponent', () => {
   function key(key: string): void {
     canvas.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     fixture.detectChanges();
+  }
+
+  function feedback(): HTMLElement {
+    return fixture.nativeElement.querySelector('.challenge-feedback');
   }
 
   it('starts playing by default and offers an accessible pause control', () => {
@@ -107,5 +113,106 @@ describe('HeroMotionComponent', () => {
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-label')).toBe('Pausar animação');
+  });
+
+  it('offers an optional question and a direct lesson link before any discovery', () => {
+    render();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('#hero-motion-hint')?.textContent).toContain('Em que ponto a reta fica horizontal?');
+    expect(feedback().textContent?.trim()).toBe('');
+    expect(feedback().getAttribute('role')).toBe('status');
+    const link = element.querySelector<HTMLAnchorElement>('.challenge-link')!;
+    expect(link.getAttribute('href')).toBe('/calculo/teoria?licao=secant-to-tangent');
+    expect(link.textContent).toContain('Descobrir o que é uma derivada');
+    expect(link.tabIndex).toBe(0);
+    expect(canvas.getAttribute('aria-describedby')).toBe('hero-motion-hint');
+  });
+
+  it('recognizes all three horizontal regions on a drag and clears success away from them', () => {
+    render();
+    pointer('pointerdown', 100);
+    expect(feedback().textContent).toContain('A reta sobe');
+    for (const x of [133, 200, 267]) {
+      pointer('pointermove', x);
+      expect(feedback().textContent).toContain('Aqui a inclinação está próxima de zero.');
+      expect(feedback().classList.contains('is-horizontal')).toBeTrue();
+      expect(canvas.getAttribute('aria-valuetext')).toContain('reta quase horizontal');
+    }
+    pointer('pointermove', 280);
+    expect(feedback().textContent).toContain('A reta desce');
+    expect(feedback().classList.contains('is-horizontal')).toBeFalse();
+    expect(canvas.getAttribute('aria-valuetext')).toContain('reta descendente');
+    pointer('pointerup', 280);
+    button.click();
+    fixture.detectChanges();
+    expect(feedback().textContent?.trim()).toBe('');
+  });
+
+  it('does not award a discovery just by starting or pausing on an extremum, including reduced motion', () => {
+    render(true);
+    expect(position()).toBe('50');
+    expect(feedback().textContent?.trim()).toBe('');
+    canvas.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    expect(feedback().textContent?.trim()).toBe('');
+    expect(canvas.getAttribute('aria-valuetext')).toContain('reta quase horizontal');
+    key('ArrowRight');
+    expect(feedback().textContent).toContain('A reta sobe');
+    key('ArrowLeft');
+    expect(feedback().classList.contains('is-horizontal')).toBeTrue();
+    button.click();
+    fixture.detectChanges();
+    expect(feedback().textContent?.trim()).toBe('');
+    button.click();
+    fixture.detectChanges();
+    expect(feedback().textContent?.trim()).toBe('');
+    key('Home');
+    for (let i = 0; i < 8; i++) key('ArrowRight');
+    expect(position()).toBe('16');
+    expect(feedback().classList.contains('is-horizontal')).toBeTrue();
+    key('ArrowRight');
+    expect(feedback().classList.contains('is-horizontal')).toBeFalse();
+  });
+
+  it('stops offscreen or in a hidden tab, resumes without a jump and respects manual pause', () => {
+    let observeVisibility!: IntersectionObserverCallback;
+    const observer = {
+      observe: jasmine.createSpy('observe'),
+      disconnect: jasmine.createSpy('disconnect'),
+    } as unknown as IntersectionObserver;
+    spyOn(window, 'IntersectionObserver').and.callFake(callback => {
+      observeVisibility = callback;
+      return observer;
+    });
+    const request = spyOn(window, 'requestAnimationFrame').and.returnValue(42);
+    const cancel = spyOn(window, 'cancelAnimationFrame');
+    const hidden = spyOnProperty(document, 'hidden', 'get').and.returnValue(false);
+    render();
+    const intersection = (visible: boolean) =>
+      observeVisibility([{ isIntersecting: visible } as IntersectionObserverEntry], observer);
+
+    expect(request).not.toHaveBeenCalled();
+    intersection(true);
+    expect(request).toHaveBeenCalledTimes(1);
+    hidden.and.returnValue(true);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(cancel).toHaveBeenCalledWith(42);
+    hidden.and.returnValue(false);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(request).toHaveBeenCalledTimes(2);
+    fixture.detectChanges();
+    expect(position()).toBe('0'); // no advance from time spent in background
+
+    intersection(false);
+    expect(cancel).toHaveBeenCalledTimes(2);
+    intersection(true);
+    expect(request).toHaveBeenCalledTimes(3);
+    button.click();
+    expect(cancel).toHaveBeenCalledTimes(3);
+    intersection(false);
+    intersection(true);
+    expect(request).toHaveBeenCalledTimes(3);
+    fixture.destroy();
+    expect(observer.disconnect).toHaveBeenCalled();
   });
 });

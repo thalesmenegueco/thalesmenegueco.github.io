@@ -135,6 +135,8 @@
 .module-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 24px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -143,9 +145,11 @@
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
-.module-card:hover {
-  border-color: rgba(79, 179, 166, 0.55);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .module-card:hover {
+    border-color: rgba(79, 179, 166, 0.55);
+    transform: translateY(-3px);
+  }
 }
 
 .module-card__top {
@@ -212,6 +216,10 @@
 }
 
 .module-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
   margin-top: auto;
   align-self: flex-start;
   padding: 11px 18px;
@@ -219,6 +227,7 @@
   color: #16100a;
   background: var(--color-accent-warm);
   font-weight: 900;
+  line-height: 22px;
   text-decoration: none;
 }
 
@@ -231,15 +240,20 @@
 
   .module-title { margin-bottom: 4px; }
   .module-desc, .module-meta { margin-bottom: 12px; }
-  .module-cta { line-height: 22px; }
 }
 
-.lab-track-header {
+.lab-track-header, .language-card__header {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
+}
+
+.language-card {
+  padding: 18px;
+  .module-title { margin-bottom: 6px; }
+  &:hover { transform: none; }
 }
 
 .lab-track-count {
@@ -268,9 +282,12 @@
   background: var(--color-surface);
   overflow-wrap: anywhere;
 
+  .resume-content { flex: 1 1 280px; min-width: 0; }
   h2 { margin: 0 0 5px; font-size: 1.1rem; }
   p { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
-  .module-cta { margin-top: 0; min-height: 44px; }
+  .resume-activity { color: var(--color-text); }
+  #resume-context { font-size: 0.9rem; }
+  .module-cta { margin-top: 0; }
 }
 
 .storage-notice, .section-progress {
@@ -290,17 +307,39 @@
   line-height: 1.6;
 }
 
-.other-subject {
-  margin-top: 32px;
+// Compact previews keep the available ML lesson prominent without a second
+// catalogue of unavailable courses on the home.
+.ml-grid {
+  display: grid;
+  gap: 16px;
 }
 
-.other-subject .subject-header h3 {
-  margin: 0 0 6px;
-  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+.ml-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 18px;
+
+  .module-title { margin-bottom: 6px; }
+  .module-desc { margin-bottom: 10px; }
+  .module-meta { margin-bottom: 0; }
+  .module-cta {
+    margin-top: 0;
+    align-self: center;
+  }
+}
+
+.ml-card__course {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
 }
 
 .lab-all {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 20px;
   color: var(--color-study-teal);
   font-size: 0.9rem;
@@ -320,64 +359,12 @@
 
 .home-section {
   scroll-margin-top: 20px;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-study-teal);
-    outline-offset: 6px;
-  }
 }
 
-.planned-courses {
-  margin-top: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: rgba(24, 32, 35, 0.45);
-
-  summary {
-    padding: 16px 20px;
-    min-height: 44px;
-    cursor: pointer;
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    font-weight: 600;
-
-    &:hover {
-      color: var(--color-text);
-    }
-  }
-}
-
-.planned-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 20px;
-  padding: 0 20px 20px;
-}
-
-.planned-subject {
-  border-top: 1px solid var(--color-border);
-  padding-top: 12px;
-
-  h3 {
-    margin: 0 0 8px;
-    font-size: 0.95rem;
-  }
-
-  li {
-    color: var(--color-text-muted);
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  li + li {
-    margin-top: 4px;
-  }
-}
-
+.home-section:focus-visible,
 .path-step:focus-visible,
 .module-cta:focus-visible,
-.lab-all:focus-visible,
-.planned-courses summary:focus-visible {
+.lab-all:focus-visible {
   outline: 2px solid var(--color-study-teal);
   outline-offset: 3px;
 }
@@ -385,6 +372,15 @@
 @media (max-width: 720px) {
   .path, .lab-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ml-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    .module-cta {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
   }
 
   .path-step__icon {
@@ -398,9 +394,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .path-step, .lab-track-card {
+  .path-step, .module-card {
     transition: none;
   }
 
-  .lab-track-card:hover { transform: none; }
+  .module-card:hover { transform: none; }
 }

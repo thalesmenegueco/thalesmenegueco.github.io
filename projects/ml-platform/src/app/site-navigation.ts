@@ -16,7 +16,8 @@ export const SITE_NAVIGATION: readonly SiteNavigationItem[] = [
   { id: 'experimentos', label: 'Experimentos', route: '/experimentos' },
   { id: 'calculo', label: 'Cálculo', route: '/', fragment: 'calculo' },
   { id: 'linguas', label: 'Línguas', route: '/linguas' },
-  { id: 'outros-cursos', label: 'Outros Cursos', route: '/', fragment: 'outros-cursos' },
+  // Keep the original fragment and section key for existing deep links.
+  { id: 'outros-cursos', label: 'Matemática para Machine Learning', route: '/', fragment: 'outros-cursos' },
 ];
 
 export function sectionForSubject(subjectId: string): SectionId {

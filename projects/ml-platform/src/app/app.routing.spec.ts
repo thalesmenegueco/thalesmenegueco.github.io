@@ -6,6 +6,8 @@ import { CalculusComponent } from './calculus/calculus.component';
 import { LAB_STORAGE_KEY } from './lab/lab-storage';
 import importedModule from './lab/testing/funcoes-exemplo.json';
 import { PageTitleStrategy } from './page-title-strategy';
+import { STUDY_SUBJECTS } from './studies/study-catalog';
+import { FundamentosTeoriaComponent } from './lessons/fundamentos-teoria/fundamentos-teoria.component';
 
 /**
  * Proves the routing contract at runtime, not just on paper: the catalogue's
@@ -43,6 +45,33 @@ describe('app routing', () => {
     );
 
     expect(component).toBeInstanceOf(CalculusComponent);
+  });
+
+  it('moves the complete ML plan to the existing course page, including its alias', async () => {
+    const harness = await RouterTestingHarness.create();
+    const subjects = STUDY_SUBJECTS.filter(subject => subject.id !== 'calculo');
+    const planned = subjects.flatMap(subject => subject.modules).filter(module => module.status === 'coming-soon');
+    for (const url of ['/fundamentos/teoria', '/curso/fundamentos/teoria/fundamentos-teoria']) {
+      await harness.navigateByUrl(url, FundamentosTeoriaComponent);
+      const page = harness.routeNativeElement!;
+      const details = page.querySelector<HTMLDetailsElement>('.planned-courses')!;
+      expect(page.querySelector('.back')?.getAttribute('href')).toBe('/#outros-cursos');
+      expect(page.querySelector('.back')?.textContent).toContain('Matemática para Machine Learning');
+      expect(page.querySelector('app-lesson-player')).toBeTruthy();
+      expect(page.querySelector('.meta')?.textContent).toContain('1 de 7 lições disponíveis');
+      expect(page.querySelector('.module-note')?.textContent).toContain('As outras 6 lições');
+      expect(details.open).toBeFalse();
+      expect(details.querySelector('summary')?.textContent).toContain(planned.length + ' módulos planejados');
+      expect(details.querySelectorAll('.planned-subject li').length).toBe(planned.length);
+      expect(details.querySelector('a, button')).toBeNull();
+      expect(details.querySelectorAll('h3').length).toBe(subjects.length);
+      for (const subject of subjects) {
+        expect(details.textContent).toContain(subject.name);
+      }
+      for (const module of planned) {
+        expect(details.textContent).withContext(module.id).toContain(module.title);
+      }
+    }
   });
 
   it('keeps the unknown path and offers links back to public content', async () => {

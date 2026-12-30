@@ -15,7 +15,7 @@ lá — se este arquivo divergir de um deles, o outro está certo.
 
 - VisuaLab é um laboratório para aprender temas diversos: você experimenta antes de nomear, e a
   teoria da informação é o fio condutor, não um limite do que entra. A home apresenta, nesta ordem:
-  **Experimentos → Cálculo → Línguas → Outros Cursos** (incluindo os quatro cursos de ML).
+  **Experimentos → Cálculo → Línguas → Matemática para Machine Learning**.
 - **Experimentos** (`/experimentos`): módulos JSON organizados em trilhas temáticas não exclusivas,
   sem compromisso de curso; **Línguas** (`/linguas`): leitura em mandarim com pinyin,
   simplificado/tradicional e glosas por palavra.
@@ -42,7 +42,7 @@ widget, lê um número, e só no último passo da lição a fórmula ganha nome.
 forma e design são assuntos que passam por aqui; o que os une é o método, não uma ponte entre
 disciplinas, e a teoria da informação é o fio condutor, não um limite do que entra. Um tema pode
 ter três lições ou trinta, e os cursos são só uma das formas de entrar. O hub (`studies/`) lista
-os temas na ordem **Experimentos → Cálculo → Línguas → Outros Cursos**; cada módulo é uma página.
+os temas na ordem **Experimentos → Cálculo → Línguas → Matemática para Machine Learning**; cada módulo disponível é uma página.
 
 O cabeçalho da home contém um microexperimento (`studies/hero-motion.component.ts`): uma
 onda senoidal, um ponto com sua reta tangente e a palavra 学习 que percorre a curva. A animação
@@ -51,22 +51,26 @@ na curva (com mouse ou toque) pausa o movimento e permite explorar a inclinaçã
 O foco por teclado também pausa; setas, Home/End e Page Up/Down movem o ponto. O botão
 Pausar/Retomar controla a animação, que continua da posição escolhida e não roda fora da tela.
 Com `prefers-reduced-motion`, a home começa estática, sem impedir a exploração manual ou uma
-reprodução explicitamente solicitada. A pista "Experimente mover o ponto." é propositalmente
-discreta: a própria home exemplifica o método de observar antes de nomear, sem acrescentar
-um painel de parâmetros ou exigir conhecimento de derivadas.
+reprodução explicitamente solicitada. Desde HOME-10, a pergunta “Em que ponto a reta fica
+horizontal?” convida a mover o ponto. A consulta manual indica se a reta sobe, desce ou
+está próxima da horizontal, sem exigir conhecimento de derivadas. A exploração é livre,
+não altera o progresso e oferece acesso direto à lição “Da secante à tangente”.
 
 O catálogo de cursos (`studies/study-catalog.ts`) continua com cinco matérias: **Cálculo**
 (no ar, com três módulos) e os **quatro cursos de ML** —
 Fundamentos Matemáticos para ML, Aprendizado Supervisionado, Redes Neurais do Zero e Aprendizado
 Não-Supervisionado. Na home, Cálculo vem logo após Experimentos e os quatro cursos de ML aparecem sob
-**Outros Cursos**, sem alteração de rotas, IDs ou progresso. A primeira lição de
-Fundamentos (vetores) é o único cartão disponível de ML. Os sete módulos planejados
-ficam numa lista recolhível, sem links mortos ou previsão de lançamento; a fonte dos
+**Matemática para Machine Learning**, área explicitamente em desenvolvimento, sem
+alteração de rotas, IDs ou progresso. A primeira lição de Fundamentos (vetores)
+é apresentada em um cartão compacto na home, com “1 de 7 lições disponíveis”.
+Os sete módulos planejados ficam numa lista recolhível na página da lição
+(`/fundamentos/teoria`), sem links mortos ou previsão de lançamento; a fonte dos
 cursos futuros (NNDL) ainda está vazia de propósito. Ver
 [`content-source/README.md`](content-source/README.md).
 
 **Navegação (VD-03, 2026-12-20):** menu persistente nas quatro áreas, com Cálculo
-e Outros Cursos ancorados na home, acesso direto aos hubs de Experimentos e Línguas,
+e Matemática para Machine Learning ancorados na home (`/#calculo` e
+`/#outros-cursos`, preservado por compatibilidade), acesso direto aos hubs de Experimentos e Línguas,
 destaque da área ativa e retornos contextuais. A apresentação dos modos explorar,
 estudar e praticar não altera a ordem das seções. A contagem de leituras vem de
 metadados leves conferidos por teste. Ver [`src/app/studies/README.md`](src/app/studies/README.md).
@@ -78,11 +82,31 @@ para o catálogo de experimentos, as lições de Cálculo I e os exercícios apl
 **HOME-03:** as trilhas têm cartões compactos, em duas colunas no desktop e uma
 até 720 px, com até três conceitos na home e a lista completa na trilha.
 **HOME-04:** Experimentos passa a abrir o catálogo e o menu, seguido por Cálculo,
-Línguas e Outros Cursos; as âncoras, rotas e atalhos permanecem estáveis. Ver
+Línguas e Outros Cursos; as âncoras, rotas e atalhos permanecem estáveis.
+**HOME-05:** Cálculo sugere a sequência Cálculo I → Cálculo em processo →
+Matemática aplicada ao Cálculo, com “Comece aqui” na teoria ainda não iniciada.
+Os três módulos continuam acessíveis independentemente. **HOME-06:** cada trilha
+de Experimentos passa a abrir com uma pergunta investigável, compartilhada entre a
+home e o catálogo filtrado e sustentada pelas lições disponíveis. **HOME-07:**
+Outros Cursos passa a se chamar Matemática para Machine Learning no menu e na
+home, com destaque compacto para vetores e o planejamento transferido para a
+página do curso. O fragmento antigo e as rotas permanecem válidos.
+**HOME-08:** a retomada reaproveita VD-04, identifica a atividade, a área e o
+ponto exato recuperável, e não oferece links para registros inválidos ou removidos.
+**HOME-09:** o cartão de Mandarim demonstra uma frase com pinyin, tradução e
+glosas por palavra consultáveis por toque, mouse e teclado, mantendo o acesso às
+histórias e sem alterar o progresso de leitura. **HOME-10:** desafio opcional na
+curva da home, com feedback de inclinação e link direto à lição relacionada, mantendo
+animação, pausa, teclado e movimento reduzido. **HOME-11:** revisão integrada de
+contraste, foco, alvos de toque, nomes acessíveis, reflow dos cartões e suspensão
+da animação em abas ocultas. Rotas e progresso foram preservados; a revisão
+técnica passou e o usuário aprovou a revisão final em 2026-12-30. O roadmap de
+implementação está encerrado; verificações técnicas pendentes continuam documentadas. Ver
 [plano de evolução da página inicial](docs/HOME_ROADMAP.md).
 
 **Continuidade (VD-04, 2026-12-21):** a home oferece “Continuar aprendendo” ou
-“Retomar revisão” para a última atividade válida. O progresso local é exibido por
+“Retomar revisão” para a última atividade válida, com título, contexto e
+posição quando aplicável (HOME-08). O progresso local é exibido por
 tipo (lições, exercícios, etapas, experimentos e textos marcados como lidos);
 não há pontuação agregada. Cálculo e ML retomam posições por IDs, Experimentos
 preserva o contexto da trilha, e o mandarim mantém filtros e apoios reversíveis.
@@ -117,8 +141,8 @@ da ciência, da natureza ou da ficção e fazer da matemática uma ferramenta de
 não um fim em si mesma. Um módulo é um arquivo JSON autorado numa conversa;
 entra no site por importação em `/experimentos` ou fica incluído no repositório. A home agrupa os
 módulos incluídos em trilhas temáticas (um módulo pode pertencer a várias), definidas em
-`src/app/lab/lab-tracks.ts`. Os cartões mostram ícone, título, descrição, até três conceitos e quantidade
-de módulos e levam ao catálogo filtrado (`/experimentos?trilha=<id>`), onde todos os conceitos
+`src/app/lab/lab-tracks.ts`. Os cartões mostram ícone, título, pergunta investigativa, até três conceitos e quantidade
+de módulos e levam ao catálogo filtrado (`/experimentos?trilha=<id>`), onde a mesma pergunta e todos os conceitos
 da trilha são exibidos. Como a de Línguas, essa
 seção fica fora do pipeline de lições, e o gate dela é `src/app/lab/lab-content.spec.ts`.
 Material novo entra pela caixa de entrada `lab-inbox/`; a skill `/portar-experimento`, que mora em

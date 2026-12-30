@@ -1,4 +1,7 @@
 import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { distinctUntilChanged, map, skip } from 'rxjs';
 import { LESSONS } from './lesson-data';
 import { Lesson } from './calculus.types';
 import { formulaChoiceFeedback, validateStep, validationMessage } from './calculus.engine';
@@ -79,11 +82,21 @@ export class CalculusComponent {
 
   private readonly moduleId = 'calculo-teoria';
   private checked: string[] = [];
-  constructor(private session: LearningSession) {
+  constructor(private session: LearningSession, private route: ActivatedRoute, private router: Router) {
     this.completedIds.set(this.session.completed(this.moduleId));
+    const requested = this.lessons.findIndex(l => l.id === this.route.snapshot.queryParamMap.get('licao'));
     const saved = this.session.current(this.moduleId);
     const index = this.lessons.findIndex(l => l.id === saved);
-    this.selectLesson(index >= 0 ? index : Math.max(0, this.lessons.findIndex(l => !this.completedIds().includes(l.id))));
+    this.openLesson(requested >= 0 ? requested : index >= 0 ? index : Math.max(0, this.lessons.findIndex(l => !this.completedIds().includes(l.id))));
+
+    // An explicit link can also target a lesson while Angular reuses this host.
+    // Invalid/removed IDs never displace an already open lesson.
+    this.route.queryParamMap.pipe(
+      map(params => params.get('licao')), distinctUntilChanged(), skip(1), takeUntilDestroyed(),
+    ).subscribe(id => {
+      const target = this.lessons.findIndex(lesson => lesson.id === id);
+      if (target >= 0 && target !== this.currentLessonIndex()) this.openLesson(target);
+    });
   }
 
   started(id: string): boolean { return this.session.started(this.moduleId, id); }
@@ -95,6 +108,25 @@ export class CalculusComponent {
   }
 
   selectLesson(index: number): void {
+    if (!this.lessons[index]) return;
+    this.openLesson(index);
+    // The query is an entry intent, not a lock on the course. Once the learner
+    // chooses another item, refresh and the ordinary module link must resume it.
+    if (this.route.snapshot.queryParamMap.get('licao') !== this.currentLesson().id) this.clearLessonEntry();
+  }
+
+  private clearLessonEntry(): void {
+    if (!this.route.snapshot.queryParamMap.has('licao')) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { licao: null },
+      queryParamsHandling: 'merge',
+      preserveFragment: true,
+      replaceUrl: true,
+    });
+  }
+
+  private openLesson(index: number): void {
     const lesson = this.lessons[index];
     if (!lesson) return;
     const position = this.session.position(this.moduleId, lesson.id);
@@ -172,6 +204,7 @@ export class CalculusComponent {
     this.currentLessonIndex.set(0);
     this.currentStepIndex.set(0);
     this.resetStepState();
+    this.clearLessonEntry();
   }
 
   private resetStepState(): void {

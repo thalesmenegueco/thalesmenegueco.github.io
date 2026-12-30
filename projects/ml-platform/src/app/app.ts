@@ -21,6 +21,13 @@ export class App {
   readonly navigation = SITE_NAVIGATION;
   readonly session = inject(LearningSession);
 
+  skipToContent(event: MouseEvent, main: HTMLElement): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Bypass the persistent menu without changing the current route/fragment.
+    event.preventDefault();
+    main.focus();
+  }
+
   private readLocation() {
     const route = this.router.routerState.snapshot.root.firstChild;
     const isHome = route?.routeConfig?.path === '';

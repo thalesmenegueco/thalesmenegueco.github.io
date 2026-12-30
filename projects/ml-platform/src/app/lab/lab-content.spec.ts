@@ -34,6 +34,16 @@ describe('lab content', () => {
     expect(assignedIds).toEqual(bundledIds);
   });
 
+  it('introduces each track with its own single, nonempty investigative question', () => {
+    const questions = LAB_TRACKS.map(track => track.question);
+    expect(new Set(questions).size).toBe(LAB_TRACKS.length);
+    for (const track of LAB_TRACKS) {
+      expect(track.question).withContext(track.id).toMatch(/^[^?]+\?$/);
+      expect(track.question).withContext(track.id).toBe(track.question.trim());
+      expect(track.question.slice(0, -1).trim().length).withContext(track.id).toBeGreaterThan(0);
+    }
+  });
+
   for (const module of BUNDLED_LAB_MODULES) {
     it(`module "${module.id}" satisfies the v1 contract`, () => {
       expect(() => validateLabModule(module)).not.toThrow();

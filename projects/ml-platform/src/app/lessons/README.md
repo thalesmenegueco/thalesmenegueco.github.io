@@ -5,11 +5,15 @@ Conteúdo gerado da Camada 3, o runtime que o acompanha, e o player que exibe os
 ## Entrada para o aluno (VD-03, 2026-12-20)
 
 A home identifica o piloto de Fundamentos como “Vetores: a matéria-prima dos dados”
-e anuncia 1 de 7 lições disponíveis; os demais módulos planejados aparecem em uma
-lista recolhível, sem links inativos. Na página da lição, o retorno aponta para
-`/#outros-cursos`. A nota sobre as seis lições futuras continua explícita, mas os
-detalhes de contratos, arquivos e autoria ficam em um painel recolhível após o
-player. Nenhum manifesto, conteúdo auditado, runtime ou chave de progresso mudou.
+e anuncia 1 de 7 lições disponíveis. Desde HOME-07 (2026-12-30), a home chama a
+área de Matemática para Machine Learning, identifica seu estágio de desenvolvimento
+e mostra um cartão compacto, sem módulos indisponíveis. Na página da lição, o
+retorno aponta para `/#outros-cursos` com o novo nome da área. A nota sobre as
+seis lições futuras de Fundamentos continua explícita, e os detalhes de autoria
+e validação permanecem recolhidos após o player. Depois dessa nota, o painel
+“O que vem depois em Machine Learning” lista os sete módulos planejados dos
+quatro cursos, derivados de `STUDY_SUBJECTS`, recolhidos por padrão e sem links
+inativos. Nenhum manifesto, conteúdo auditado, runtime ou chave de progresso mudou.
 
 ## A decisão: forma (b), em 2026-10-05
 

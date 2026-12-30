@@ -6,6 +6,8 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { HERO_CURVE_CYCLES, normalizedSlope, tangentDirection } from './curve-challenge';
 
 /**
  * A subtle, interactive "two scripts, one curve" emblem for the studies hero.
@@ -25,7 +27,6 @@ import {
  */
 
 const LOOP_SECONDS = 9;
-const CYCLES = 1.5;
 
 /**
  * The sled's own period, deliberately not a multiple of `LOOP_SECONDS`: the
@@ -48,7 +49,7 @@ const CJK_FONT =
 const PALETTE = {
   axis: 'rgba(151, 166, 161, 0.22)',
   curve: '#4fb3a6',
-  tangent: 'rgba(255, 163, 0, 0.55)',
+  tangent: 'rgba(255, 163, 0, 0.8)',
   point: '#ffa300',
   word: '#7cc9bd',
 } as const;
@@ -56,6 +57,7 @@ const PALETTE = {
 @Component({
   selector: 'app-hero-motion',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <div class="wrap" #wrap>
       <canvas
@@ -67,7 +69,7 @@ const PALETTE = {
         aria-valuemin="0"
         aria-valuemax="100"
         [attr.aria-valuenow]="positionPercent"
-        [attr.aria-valuetext]="positionPercent + '% da curva'"
+        [attr.aria-valuetext]="positionDescription"
         (focus)="pause()"
         (keydown)="onKeyDown($event)"
         (pointerdown)="onPointerDown($event)"
@@ -78,7 +80,14 @@ const PALETTE = {
       ></canvas>
     </div>
     <div class="controls">
-      <p id="hero-motion-hint">Experimente mover o ponto.</p>
+      <div class="challenge">
+        <p id="hero-motion-hint">
+          <strong>Em que ponto a reta fica horizontal?</strong>
+          Mova o ponto laranja ou use as setas com a curva em foco.
+        </p>
+        <p class="challenge-feedback" role="status" aria-live="polite" aria-atomic="true"
+          [class.is-horizontal]="challengeFound">{{ challengeFeedback }}</p>
+      </div>
       <button
         type="button"
         class="play-toggle"
@@ -88,6 +97,9 @@ const PALETTE = {
         <span aria-hidden="true" class="play-icon" [class.play-icon--paused]="!playing"></span>
         {{ playing ? 'Pausar' : 'Retomar' }}
       </button>
+      <a class="challenge-link" routerLink="/calculo/teoria" [queryParams]="{ licao: 'secant-to-tangent' }">
+        Descobrir o que é uma derivada <span aria-hidden="true">→</span>
+      </a>
     </div>
   `,
   styleUrl: './hero-motion.component.scss',
@@ -107,10 +119,34 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   private sledTime = 0;
   private pointPosition = 0;
   private dragPointer: number | null = null;
+  private explored = false;
   playing = true;
 
   get positionPercent(): number {
     return Math.round(this.pointPosition * 100);
+  }
+
+  get positionDescription(): string {
+    const position = `${this.positionPercent}% da curva`;
+    if (this.playing) return position;
+    const direction = tangentDirection(this.pointPosition);
+    const label = direction === 'horizontal' ? 'reta quase horizontal' :
+      direction === 'rising' ? 'reta ascendente' : 'reta descendente';
+    return `${position}, ${label}`;
+  }
+
+  get challengeFound(): boolean {
+    return this.explored && !this.playing && tangentDirection(this.pointPosition) === 'horizontal';
+  }
+
+  get challengeFeedback(): string {
+    // Passing an extremum during automatic playback is not a discovery by the learner.
+    if (!this.explored || this.playing) return '';
+    switch (tangentDirection(this.pointPosition)) {
+      case 'horizontal': return 'Aqui a inclinação está próxima de zero.';
+      case 'rising': return 'A reta sobe da esquerda para a direita.';
+      case 'falling': return 'A reta desce da esquerda para a direita.';
+    }
   }
 
   ngOnInit(): void {
@@ -140,6 +176,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
       this.syncLoop();
     });
     this.visibilityObserver.observe(this.canvas.nativeElement);
+    document.addEventListener('visibilitychange', this.onDocumentVisibilityChange);
 
     this.redraw();
     this.syncLoop();
@@ -150,6 +187,9 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
     this.resizeObserver?.disconnect();
     this.visibilityObserver?.disconnect();
     this.motionPreference?.removeEventListener('change', this.onMotionPreferenceChange);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.onDocumentVisibilityChange);
+    }
   }
 
   pause(): void {
@@ -161,6 +201,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
 
   togglePlayback(): void {
     this.playing = !this.playing;
+    if (this.playing) this.explored = false;
     this.syncLoop();
   }
 
@@ -219,6 +260,8 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
     if (event.matches) this.pause();
   };
 
+  private readonly onDocumentVisibilityChange = (): void => this.syncLoop();
+
   private moveToPointer(event: PointerEvent): void {
     const rect = this.canvas.nativeElement.getBoundingClientRect();
     if (rect.width > 0) this.movePoint((event.clientX - rect.left) / rect.width);
@@ -227,6 +270,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   private movePoint(position: number): void {
     this.pause();
     this.pointPosition = Math.max(0, Math.min(1, position));
+    this.explored = true;
     this.redraw();
   }
 
@@ -252,7 +296,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private syncLoop(): void {
-    if (this.visible && this.playing) {
+    if (this.visible && this.playing && !document.hidden) {
       if (this.rafId === null) {
         this.lastFrameAt = performance.now();
         this.rafId = requestAnimationFrame(this.tick);
@@ -279,7 +323,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
     this.pointPosition = (this.pointPosition + elapsed / LOOP_SECONDS) % 1;
     this.redraw();
 
-    if (this.visible && this.playing) {
+    if (this.visible && this.playing && !document.hidden) {
       this.rafId = requestAnimationFrame(this.tick);
     }
   };
@@ -297,7 +341,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
     // that, or the bottom half of the band would be empty air.
     const centerY = height * 0.58;
     const amplitude = height * 0.22;
-    const k = (2 * Math.PI * CYCLES) / width;
+    const k = (2 * Math.PI * HERO_CURVE_CYCLES) / width;
 
     // Horizontal axis.
     ctx.strokeStyle = PALETTE.axis;
@@ -326,7 +370,7 @@ export class HeroMotionComponent implements OnInit, AfterViewInit, OnDestroy {
     // Point + tangent (the "movement").
     const xp = this.pointPosition * width;
     const yp = centerY - amplitude * Math.sin(k * xp);
-    const slope = -amplitude * k * Math.cos(k * xp);
+    const slope = -amplitude * k * normalizedSlope(this.pointPosition);
 
     const half = Math.min(90, width * 0.12);
     const invLength = 1 / Math.hypot(1, slope);

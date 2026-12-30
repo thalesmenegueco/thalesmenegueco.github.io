@@ -3,10 +3,11 @@ import { StudySubject } from '@shared/learning';
 /**
  * The VisuaLab study catalogue.
  *
- * Each subject exposes its learning moments — Teoria, Matemática aplicada and
- * Processo — so a student understands the concept, applies it, and then follows
- * it through a complete chain. Adding a course is adding an entry here: the hub
- * renders whatever this array holds, and `app.routes.ts` generates a lazy route
+ * Each subject exposes its learning moments — Teoria, Processo and Matemática
+ * aplicada — so a student can understand the concept, follow a worked problem
+ * and apply it independently. This is a suggested order, not a prerequisite.
+ * Adding a course is adding an entry here: the hub previews available modules,
+ * the ML course page lists planned modules, and `app.routes.ts` generates a lazy route
  * for every module that has a component to render. That is the whole point of
  * the data model — a new course is data, not routing work.
  *
@@ -61,17 +62,6 @@ export const STUDY_SUBJECTS: StudySubject[] = [
         meta: ['7 lições', 'Aprendizagem por descoberta'],
       },
       {
-        id: 'calculo-aplicada',
-        kind: 'aplicada',
-        status: 'available',
-        title: 'Matemática aplicada ao Cálculo',
-        description:
-          'Use o que aprendeu para resolver problemas de movimento, otimização e taxas de variação em situações reais.',
-        route: '/calculo/aplicada',
-        icon: 'icons/applied-math.svg',
-        meta: ['6 exercícios', 'Resposta numérica'],
-      },
-      {
         id: 'calculo-processo',
         kind: 'processo',
         status: 'available',
@@ -81,6 +71,17 @@ export const STUDY_SUBJECTS: StudySubject[] = [
         route: '/calculo/processo',
         icon: 'icons/process.svg',
         meta: ['8 etapas', '1 problema completo'],
+      },
+      {
+        id: 'calculo-aplicada',
+        kind: 'aplicada',
+        status: 'available',
+        title: 'Matemática aplicada ao Cálculo',
+        description:
+          'Use o que aprendeu para resolver problemas de movimento, otimização e taxas de variação em situações reais.',
+        route: '/calculo/aplicada',
+        icon: 'icons/applied-math.svg',
+        meta: ['6 exercícios', 'Resposta numérica'],
       },
     ],
   },

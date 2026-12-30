@@ -67,6 +67,30 @@ describe('lightweight learning index and stored state', () => {
     expect(normalizeLearningState({ last: { kind: 'lab', moduleId: '../bad', lessonId: 'ok' } }).last).toBeNull();
   });
 
+  it('does not manufacture a visit from corrupt or incomplete stored course items', () => {
+    const item = COURSE_INDEX['calculo-teoria'][0];
+    const ref = { kind: 'course', moduleId: 'calculo-teoria', itemId: item.id } as const;
+    const stateWithItem = (value: unknown, current: unknown = item.id) => normalizeLearningState({
+      last: ref, courses: { 'calculo-teoria': { current, items: { [item.id]: value } } },
+    });
+    for (const invalid of [null, false, 42, 'invalid', [], {}, { checked: 'invalid' }]) {
+      expect(stateWithItem(invalid).last).withContext(JSON.stringify(invalid)).toBeNull();
+      expect(stateWithItem(invalid).courses).toEqual({});
+    }
+    const valid = { stepId: item.steps![1].id, checked: [item.steps![0].id] };
+    expect(stateWithItem(valid).last).toEqual(ref);
+    // Course navigation may recover the valid item; the global resume must
+    // not pretend the invalid current reference is a recorded last visit.
+    expect(stateWithItem(valid, 'removed').courses['calculo-teoria']?.current).toBe(item.id);
+    expect(stateWithItem(valid, 'removed').last).toBeNull();
+    expect(stateWithItem(valid, null).last).toBeNull();
+    const exercise = COURSE_INDEX['calculo-aplicada'][0];
+    expect(normalizeLearningState({
+      last: { kind: 'course', moduleId: 'calculo-aplicada', itemId: exercise.id },
+      courses: { 'calculo-aplicada': { current: exercise.id, items: { [exercise.id]: { checked: [] } } } },
+    }).last).toEqual({ kind: 'course', moduleId: 'calculo-aplicada', itemId: exercise.id });
+  });
+
   it('keeps valid reading aids and filters independently; visiting is not reading', () => {
     expect(normalizeMandarinProgress(null).aids).toEqual(DEFAULT_READING_AIDS);
     const id = MANDARIN_INDEX[0].id;

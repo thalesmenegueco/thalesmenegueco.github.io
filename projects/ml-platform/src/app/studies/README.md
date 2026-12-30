@@ -46,14 +46,126 @@ teclado e no menu de duas colunas no celular). Os separadores são aplicados
 somente às seções que têm outra seção anterior. Experimentos e Línguas continuam
 abrindo seus hubs diretamente pelo menu; Cálculo continua acessível pelo
 link `/#calculo`, pelos atalhos Estude e Pratique e pelo retorno contextual
-dos três módulos. Não há mudança nas URLs, no progresso, no microexperimento
-ou na ordem interna dos cartões de Cálculo (HOME-05).
+dos três módulos. Não houve mudança nas URLs, no progresso ou no microexperimento.
+
+### HOME-05 — Ordem sugerida de Cálculo (2026-12-29)
+
+O catálogo de Cálculo passa a seguir Cálculo I (conceitos) → Cálculo em processo
+(problema guiado completo) → Matemática aplicada ao Cálculo (prática independente).
+A ordem é definida em `study-catalog.ts`, portanto também vale para leitura e
+foco por teclado e para cartões empilhados. O selo da teoria mostra “Comece aqui”
+somente quando o módulo não tem posição nem lições concluídas registradas.
+A sugestão não cria pré-requisitos entre módulos. Os três CTAs, as rotas
+canônicas e aliases, os IDs, o progresso e as chamadas Continuar/Revisar
+permanecem independentes.
+
+### HOME-06 — Perguntas investigativas nas trilhas (2026-12-29)
+
+O texto descritivo de cada cartão dá lugar a uma pergunta breve e específica,
+definida em `LabTrack.question` e sustentada pelos experimentos existentes.
+O hub filtrado reapresenta a mesma pergunta acima de todos os conceitos.
+Assim, a promessa de investigação é a mesma antes e depois do clique.
+Os ícones, a contagem de módulos, a grade, as prévias de conceitos, os links
+e a navegação independente permanecem iguais. Ver a correspondência entre
+perguntas e lições no [roadmap](../../../docs/HOME_ROADMAP.md#home-06--2026-12-29).
+
+### HOME-07 — Matemática para Machine Learning (2026-12-30)
+
+Outros Cursos passa a se chamar “Matemática para Machine Learning” na home, no
+menu e no retorno da página de Fundamentos. O fragmento/ID interno
+`outros-cursos` permanece estável para não quebrar links. A seção identifica a
+área como em desenvolvimento e mostra somente módulos disponíveis. O cartão
+de vetores reúne ícone de 48 px, nome do curso, título, descrição, disponibilidade
+e progresso no mesmo bloco; o CTA fica ao lado em telas largas e abaixo até
+720 px. A lista recolhível dos sete módulos planejados foi transferida para
+`/fundamentos/teoria`, após o player, derivada do mesmo catálogo e separada da
+nota sobre as seis lições restantes. Não foram criadas rotas ou chaves de progresso.
+
+### HOME-08 — Continuidade da aprendizagem (2026-12-30)
+
+A retomada existente de VD-04 permanece entre o microexperimento e os atalhos
+Explore, Estude e Pratique. `resolveResumeActivity` usa os índices leves e os
+serviços já existentes para exibir **uma** última atividade válida: título,
+área/curso e posição recuperável (etapa ou exercício de Cálculo, passo de ML,
+lição de Experimentos ou texto de mandarim, com nível HSK). “Retomar revisão”
+e “Revisar atividade” indicam que o item está concluído/marcado como lido;
+a visita por si só não conta como conclusão. O link nativo tem foco e descrição
+associada ao título/contexto. Em telas estreitas, o CTA pode ficar abaixo do
+conteúdo, sem corte de títulos.
+
+Os cursos mantêm suas URLs canônicas; ao abrir o módulo, o host restaura o item
+corrente e o passo validado da sessão local. Experimentos e mandarim abrem a URL
+exata da lição/texto, com `trilha` somente quando aplicável. A home não importa
+o conteúdo das lições. Um histórico apenas de conclusões legadas, sem referência
+global válida, não produz uma atividade inventada. Registros ausentes, inválidos,
+inconsistentes ou itens removidos ocultam o bloco sem deixar um espaço vazio.
+Uma visita válida mantida em memória funciona mesmo quando a gravação falha,
+com o aviso existente de armazenamento. Nenhuma chave nova, inferência de
+progresso, sincronização ou restauração de rolagem/widgets foi adicionada.
+
+### HOME-09 — Demonstração interativa de mandarim (2026-12-30)
+
+O cartão de Mandarim contém `MandarinPreviewComponent`, uma amostra editorial
+autônoma com a frase 我喜欢学习中文。 (“Eu gosto de aprender chinês.”),
+quatro palavras, pinyin e uma glosa por vez. O painel começa em 我 (eu) e
+atualiza ao passar o mouse, focar com Tab ou ativar o botão (toque, clique,
+Enter/Espaço). A seleção é indicada visualmente e por `aria-pressed`, o painel
+anuncia a glosa e permanece visível até outra consulta. Os botões têm foco
+visível e área mínima de 44 px; a frase quebra entre palavras e a glosa aparece
+abaixo em telas de até 820 px.
+
+A amostra não importa o dicionário nem a coleção, não grava preferências e
+não é uma atividade retomável ou concluída. A contagem, o progresso e o CTA
+“Ler textos” continuam no cartão e abrem o hub `/linguas`. O Laboratório de Tons
+fica fora da home enquanto aguarda o piloto/publicação de TON-04.
+
+### HOME-10 — Desafio opcional na curva (2026-12-30)
+
+O `HeroMotionComponent` mantém a curva original e propõe descobrir quando a
+reta tangente fica horizontal. A inclinação relativa é calculada pela mesma
+fase do desenho (`curve-challenge.ts`, `cos(3πu)`, com `u` em 0–1). O limiar
+absoluto de 0,12 vale para qualquer largura e altura e permite alcançar os três
+extremos, inclusive com as setas (passos de 2% da curva).
+
+Ao mover o ponto, o feedback textual informa se a reta sobe, desce ou está
+com inclinação próxima de zero. O status é anunciado e o slider descreve sua
+direção quando pausado. Focar ou pausar sem mover não dispara a descoberta;
+retomar limpa o feedback. A animação conserva seus períodos, a pausa fora da
+tela e a preferência por movimento reduzido. Não há pontuação, conclusão ou
+gravação de progresso. Os controles se reorganizam até 540 px.
+
+O link “Descobrir o que é uma derivada” existe antes de qualquer interação e
+leva para `/calculo/teoria?licao=secant-to-tangent`, que abre a lição existente
+“Da secante à tangente” no passo recuperável. Ver [Cálculo](../calculus/README.md).
+
+### HOME-11 — Revisão integrada (2026-12-30)
+
+O primeiro Tab do shell oferece “Ir para o conteúdo”, que leva o foco ao
+`main` sem alterar a rota. O salto aparece somente quando focado; o rodapé,
+a marca, o link geral do lab e os CTAs usam alvos com altura mínima de 44 px.
+Os CTAs de Cálculo e ML incluem o título do módulo no nome acessível, mesmo
+quando várias ações têm o rótulo visível “Continuar” ou “Revisar”. A ordem de
+leitura/foco mantém os mesmos destinos e não depende de reordenação via CSS.
+
+A revisão reforça a borda dos botões de consulta e a legibilidade da reta
+tangente. Os cartões podem encolher e quebrar texto longo em telas estreitas;
+somente dispositivos com hover e ponteiro fino mostram a elevação dos cartões.
+Em movimento reduzido, todos os cartões e atalhos ficam sem transição/deslocamento.
+A animação pausa seu agendamento quando está fora da tela ou a aba fica oculta,
+e retorna da posição anterior se ainda estiver em reprodução. A escolha manual
+de pausa continua soberana. Nenhuma dessas interações altera o progresso.
+
+Verificações técnicas aprovadas e critérios de aceite em navegador estão
+registrados na [HOME-11](../../../docs/HOME_ROADMAP.md#home-11--2026-12-30).
+O usuário aprovou HOME-11 em 2026-12-30, encerrando o roadmap de implementação.
+As verificações técnicas em dispositivo real e a comparação da altura da página
+permanecem sem evidência registrada neste ambiente.
 
 ## Jornada essencial (VD-03, 2026-12-20)
 
 A home respeita a ordem editorial vigente (Experimentos → Cálculo → Línguas →
-Outros Cursos desde HOME-04) e preserva o microexperimento de onda/tangente,
-sem alterar seu componente. As três maneiras de
+Matemática para Machine Learning desde HOME-07) e preserva o microexperimento de onda/tangente,
+com desafio opcional desde HOME-10. As três maneiras de
 aprender (explorar, estudar e praticar) orientam a entrada, sem indicar uma
 sequência obrigatória nem criar mais seções no catálogo.
 
@@ -67,7 +179,7 @@ As quatro seções da home têm âncoras estáveis e foco programático (`tabind
 | Experimentos | `/experimentos` (todos) | Hub → `/#experimentos`; lição → hub, preservando `trilha` |
 | Cálculo | `/#calculo` | Os três módulos retornam para `/#calculo`, via shell |
 | Línguas | `/linguas` | Hub → `/#linguas`; leitor → lista de textos |
-| Outros Cursos | `/#outros-cursos` | Módulo ML → `/#outros-cursos` |
+| Matemática para Machine Learning | `/#outros-cursos` | Módulo ML → `/#outros-cursos` |
 
 Os destinos do menu são os mesmos em qualquer página. Na home, as quatro âncoras
 são endereçáveis; os cartões de trilha e mandarim também levam aos respectivos
@@ -81,21 +193,24 @@ menu oculto, e todos têm foco visível e área de toque mínima de 44 px.
 
 ### Catálogo e disponibilidade
 
-- Cálculo mantém três cartões disponíveis com chamadas orientadas à ação.
+- Cálculo mantém três cartões disponíveis com chamadas orientadas à ação,
+  na ordem teoria → processo → aplicação sugerida pela HOME-05.
 - Os cartões de Experimentos continuam derivados de `lab-tracks.ts` e abrem
-  trilhas filtradas. Na home exibem até três conceitos; na trilha, todos.
+  trilhas filtradas. A pergunta investigativa é compartilhada; na home exibem
+  até três conceitos; na trilha, todos.
   A ação geral é “Ver todos os experimentos”; a importação
   não faz parte da chamada de aprendizagem na home.
 - O card de mandarim usa `LanguageTrack.readingCount` (22 nesta data), em
   `language-catalog.ts`. O gate `mandarin-content.spec.ts` compara esse número
   com a coleção real. Atualizar os metadados ao acrescentar textos; não importar
-  a coleção ou o dicionário na home.
-- Outros Cursos exibe primeiro módulos disponíveis com rota. A lição auditada
-  de Fundamentos (vetores) é o único cartão disponível atualmente, com “1 de 7
-  lições disponíveis”. Os sete módulos de ML planejados ficam numa lista nativa
-  recolhível, sem CTAs inativos ou datas de entrega prometidas. Cursos que
-  tenham tanto módulos disponíveis quanto planejados aparecem nos dois grupos,
-  com as respectivas atividades. O agrupamento é derivado de `STUDY_SUBJECTS`.
+  a coleção ou o dicionário na home. Desde HOME-09, uma frase editorial isolada
+  exemplifica a leitura guiada sem carregar os textos.
+- Matemática para Machine Learning exibe somente módulos disponíveis com rota.
+  A lição auditada de Fundamentos (vetores) é o único cartão de ML atualmente,
+  com “1 de 7 lições disponíveis” e os estados de progresso e retomada preservados.
+  Os sete módulos de ML planejados foram transferidos para o painel recolhível
+  na página da lição, sem CTAs inativos ou datas prometidas. Tanto a prévia
+  quanto o planejamento são derivados de `STUDY_SUBJECTS`.
 - VD-04 mantém as chaves locais legadas, mas substitui o agregado por medidas
   específicas: lições de Cálculo/ML, exercícios, etapas de processo, lições de
   Experimentos únicas e textos marcados como lidos. Não há medida de domínio geral.
@@ -103,8 +218,11 @@ menu oculto, e todos têm foco visível e área de toque mínima de 44 px.
   aprendizagem, com “Retomar atividade” ou “Revisar atividade” conforme o estado.
   O catálogo mantém seus links e rotas. A retomada de curso é por módulo; o link para
   Experimentos leva à lição e ao contexto de trilha se válido; o de Línguas leva ao texto.
-  IDs removidos não produzem links mortos. Ver [contrato](../progress/README.md).
+  HOME-08 explicita o ponto de retorno e valida a consistência entre a última
+  atividade e o item corrente; IDs removidos não produzem links mortos.
+  Ver [contrato](../progress/README.md).
 
 Testes: `site-navigation.spec.ts`, `app.spec.ts`, `app.routes.spec.ts`,
-`studies.component.spec.ts`, gates e testes de rotas dos hubs. Resultados e
+`studies.component.spec.ts`, `resume-activity.spec.ts`, `resume.routing.spec.ts`,
+gates e testes de rotas dos hubs. Resultados e
 casos ainda não verificados: [linha de base de UX/didática](../../../docs/UX_DIDATICA_BASELINE.md#entrega-vd-03--navegação-e-hierarquia).

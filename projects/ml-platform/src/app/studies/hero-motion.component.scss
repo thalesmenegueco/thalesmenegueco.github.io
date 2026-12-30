@@ -22,20 +22,55 @@ canvas {
 }
 
 .controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'challenge play' 'link link';
+  align-items: start;
+  gap: 0 12px;
   color: var(--color-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
+}
+
+.challenge {
+  grid-area: challenge;
+  min-width: 0;
+  line-height: 1.55;
+
+  strong { color: var(--color-text); }
+}
+
+.challenge-feedback {
+  color: var(--color-text-muted);
+
+  &.is-horizontal {
+    color: var(--color-study-teal);
+    font-weight: 600;
+  }
+}
+
+.challenge-link {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--color-study-teal);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover { color: var(--color-text); }
 }
 
 .play-toggle {
+  grid-area: play;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 8px 10px;
-  min-height: 36px;
+  min-height: 44px;
   font: inherit;
   color: inherit;
   background: transparent;
@@ -50,7 +85,8 @@ canvas {
 }
 
 canvas:focus-visible,
-.play-toggle:focus-visible {
+.play-toggle:focus-visible,
+.challenge-link:focus-visible {
   outline: 2px solid var(--color-study-teal);
   outline-offset: 3px;
 }
@@ -71,5 +107,14 @@ canvas:focus-visible,
 @media (max-width: 720px) {
   .wrap {
     height: 132px;
+  }
+}
+
+@media (max-width: 540px) {
+  .controls {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'challenge challenge' 'play link';
+    gap: 4px 8px;
+    align-items: center;
   }
 }
